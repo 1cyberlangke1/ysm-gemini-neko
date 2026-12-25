@@ -1,0 +1,54 @@
+{
+  "spec": 2,
+  "metadata": {
+    "name": "gemini",
+    "tips": "1.6 blocks · 黑色猫耳连帽衫\n彩虹像素星 / base 蓝紫星两种材质可选\n叉腰坏笑、歪头、眨眼、偷笑、摇摆等九组专属动作",
+    "license": {
+      "type": "Custom",
+      "desc": "按用户提供的角色参考制作；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
+    },
+    "authors": [
+      {
+        "name": "GPT-6-Astra",
+        "role": "模型 / 贴图 / 骨骼 / 动画",
+        "comment": "按三视图与表情参考制作 gemini"
+      }
+    ]
+  },
+  "properties": {
+    "height_scale": 1.0,
+    "width_scale": 1.0,
+    "preview_animation": "gui",
+    "default_texture": "pixel",
+    "extra_animation": {
+      "extra0": "叉腰 · 杂鱼～",
+      "extra1": "歪头 · 你就这？",
+      "extra2": "眨眼 · 略略",
+      "extra3": "捂嘴 · 偷笑",
+      "extra4": "得意 · 摇摆",
+      "extra5": "挥手 · 招呼",
+      "extra6": "抱臂 · 不服",
+      "extra7": "转身 · 展示",
+      "extra8": "蹲下 · 观察"
+    }
+  },
+  "files": {
+    "player": {
+      "model": {
+        "main": "models/main.json",
+        "arm": "models/arm.json"
+      },
+      "animation": {
+        "main": "animations/main.animation.json",
+        "arm": "animations/arm.animation.json",
+        "extra": "animations/extra.animation.json",
+        "fp_arm": "animations/fp.arm.animation.json"
+      },
+      "texture": [
+        "textures/pixel.png",
+        "textures/base.png"
+      ]
+    },
+    "language_path": "lang"
+  }
+}
