@@ -1,0 +1,52 @@
+{
+  "target_blocks": 1.6,
+  "geometry_units": 25.6,
+  "pixels_per_unit": 24.375,
+  "foot_y_px": 697.0,
+  "top_y_px": 73.0,
+  "front_center_px": 326.5,
+  "back_center_px": 1039.5,
+  "side_z0_px": 690.5,
+  "landmarks": {
+    "ear_top": {
+      "reference_y": 73,
+      "world_y": 25.6
+    },
+    "hood_peak": {
+      "reference_y": 81,
+      "world_y": 25.271795
+    },
+    "chin": {
+      "reference_y": 234,
+      "world_y": 18.994872
+    },
+    "shoulder": {
+      "reference_y": 253,
+      "world_y": 18.215385
+    },
+    "elbow": {
+      "reference_y": 341,
+      "world_y": 14.605128
+    },
+    "hem": {
+      "reference_y": 446,
+      "world_y": 10.297436
+    },
+    "sock_top": {
+      "reference_y": 487,
+      "world_y": 8.615385
+    },
+    "knee": {
+      "reference_y": 559,
+      "world_y": 5.661538
+    },
+    "ground": {
+      "reference_y": 697,
+      "world_y": 0.0
+    }
+  },
+  "star_variants": [
+    "pixel rainbow",
+    "base cyan-blue-purple"
+  ]
+}
