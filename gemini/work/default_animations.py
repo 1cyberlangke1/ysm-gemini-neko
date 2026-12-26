@@ -26,7 +26,7 @@ BONE_MAP = {
     "AllBody": ("Waist",),
     "UpBody": ("Body",),
     "UpperBody": ("Body",),
-    "Arm": ("LeftArm", "RightArm"),
+    "Arm": ("Arm",),
     "DownBody": ("LeftLeg", "RightLeg", "HoodieHem"),
     "Leg": ("LeftLeg", "RightLeg"),
     "Skirt": ("HoodieHem",),
@@ -441,9 +441,8 @@ def runtime_channels() -> dict:
         "StarBase": {"scale": STAR_BASE_VISIBILITY},
     }
     # 官方默认 height_scale=0.7 会连带缩放挂点上的手持物、鞘翅、背包与肩部挂件；gemini 为 1.0，故统一补偿 0.7 倍喵。
+    # 左右手挂点不能放进常驻 parallel1，否则会覆盖官方拉弓等自带的挂点缩放动画（弓会变大）喵。
     for locator in (
-        "RightHandLocator",
-        "LeftHandLocator",
         "ElytraLocator",
         "BackpackLocator",
         "RifleLocator",
@@ -469,19 +468,6 @@ def runtime_channels() -> dict:
             ]
         }
     return channels
-
-
-def scale_held_item_channels(animations: dict, factor: float = HELD_ITEM_SCALE) -> None:
-    """输入持物动画表，将左右 HandLocator 缩放按官方默认 0.7 比例缩小，避免手持物相对角色过大喵。"""
-    for clip in animations.values():
-        for bone in ("RightHandLocator", "LeftHandLocator"):
-            tracks = clip.get("bones", {}).get(bone)
-            if not tracks or "scale" not in tracks:
-                continue
-            tracks["scale"] = _map_channel(
-                tracks["scale"],
-                lambda value: [_scale_component(component, factor) for component in _as_vec3(value)],
-            )
 
 
 def apply_runtime_overrides(animations: dict) -> None:

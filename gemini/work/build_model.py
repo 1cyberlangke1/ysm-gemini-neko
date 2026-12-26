@@ -264,8 +264,10 @@ class _Gemini:
         self.bone("AllHead","Body",FRONT_X,252.8,679.5)
         self.bone("Head","AllHead",FRONT_X,234,679.5)
         self.bone("ViewLocator","Head",FRONT_X,193,618)
+        # 对照官方默认骨架补上双臂父骨 Arm，官方拉弓/盾牌/长矛等对 Arm 的瞄准旋转可直接生效喵。
+        self.bone("Arm","Body",FRONT_X,255,690)
         for side,sgn in (("Right",-1),("Left",1)):
-            self.bone(side+"Arm","Body",FRONT_X+sgn*64.5,255,690)
+            self.bone(side+"Arm","Arm",FRONT_X+sgn*64.5,255,690)
             self.bone(side+"ForeArm",side+"Arm",FRONT_X+sgn*87,338,690)
             self.bone(side+"ElbowFabric",side+"Arm",FRONT_X+sgn*87,338,690)
             self.bone(side+"Hand",side+"ForeArm",FRONT_X+sgn*112,425,686)
@@ -290,7 +292,7 @@ class _Gemini:
             self.model.bones["Drawstring"+side]["parent"]="Drawstring"+side+"Physics"
             self.model.bones["Drawstring"+side]["pivot"]=list(_world(center,264,646))
             self.bone("Drawstring"+side+"Lower","Drawstring"+side,center,303,620)
-        for name,x,y in (("EyeRightClosed",294,194),("EyeLeftClosed",356,194),("MouthSmile",326,220),("MouthTaunt",326,220),("Nose",327,208),("CheekRight",292,211),("CheekLeft",361,211)):
+        for name,x,y in (("EyeRightClosed",294,194),("EyeLeftClosed",356,194),("MouthSmile",326,220),("MouthTaunt",326,220),("CheekRight",292,211),("CheekLeft",361,211)):
             self.bone(name,"Head",x,y,621)
         for side,cx in (("Right",295),("Left",357)):
             self.bone("Eye"+side,"Head",cx,195,620)
@@ -387,13 +389,9 @@ class _Gemini:
             self.cube(bone,left,top,right,bottom,depth,628,"hair",name="SculptedBangsTip")
         self.limb_box("HairRight",(267,157),(266,231),16,619,637,"hair","RightCheekLock")
         self.limb_box("HairLeft",(385,157),(384,232),17,619,637,"hair","LeftCheekLock")
-        for bone,left,top,right,bottom in (("HairRight",276,210,286,221),("HairRight",273,221,278,235),("HairRight",264,229,278,255),("HairRight",276,241,283,255),("HairRight",264,253,274,266),("HairLeft",366,209,378,221),("HairLeft",375,221,381,235),("HairLeft",375,229,388,255),("HairLeft",369,246,378,266)):
+        # 去掉脸颊两侧多余的小方块头发，只保留垂下的侧发锁块与发梢喵。
+        for bone,left,top,right,bottom in (("HairRight",264,229,278,255),("HairRight",276,241,283,255),("HairRight",264,253,274,266),("HairLeft",375,229,388,255),("HairLeft",369,246,378,266)):
             self.cube(bone,left,top,right,bottom,619,637,"hair",name="BlueTippedLock")
-        for bone,start,end in (("HairRight",(286,221),(278,224)),("HairLeft",(375,224),(366,221))):
-            start=np.array(start,dtype=float); end=np.array(end,dtype=float)
-            delta=end-start
-            normal=np.array([-delta[1],delta[0]])/np.linalg.norm(delta)
-            self.limb_box(bone,start+normal*4.5,end+normal*4.5,9,619,637,"hair","CheekLockAngledEdge")
         # 兜帽前沿采用真正旋转的细长实体覆边，消除切片外轮廓的楼梯状折线喵。
         opening=[(254,229),(252,163),(271,123),(299,111),(354,111),(382,125),(401,163),(401,229),(384,241)]
         self.contour_frame("Hood",opening,side_profile,1.25,"piping","HoodBluePiping",forward=6.1)
@@ -454,7 +452,6 @@ class _Gemini:
             self.solid(lid,left-1,182.7,right+1,204.5,627,629,skin,"EyelidVolume")
             self.solid(lid,left+1,192.8,cx,194.8,626.35,627.1,lash,"ClosedLashA",[0,0,4])
             self.solid(lid,cx,192.5,right,194.5,626.3,627.1,lash,"ClosedLashB",[0,0,-4])
-        self.solid("Nose",325.4,207.1,327.6,209.1,620.65,621.2,(241,207,186),"NoseTip")
         self.solid("Head",278,232.7,375,233.8,620.8,622.5,(226,189,170),"ChinSoftBevel")
         for side,start in (("Right",288),("Left",354)):
             for j in range(3):

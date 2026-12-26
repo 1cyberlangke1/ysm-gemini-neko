@@ -1,8 +1,8 @@
 {
   "front": {
     "silhouette_iou": 0.925044047319406,
-    "overlap_rgb_mean_absolute_error": 14.183300682049047,
-    "overlap_pixels_within_12_rgb_mean": 0.6403352198519808,
+    "overlap_rgb_mean_absolute_error": 14.516975039907123,
+    "overlap_pixels_within_12_rgb_mean": 0.6400522420548541,
     "reference_pixels": 98946,
     "model_pixels": 92259,
     "segmentation_note": "Background/color threshold plus manually traced white stocking; not a claim of exact pixel equality."

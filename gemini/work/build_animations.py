@@ -7,14 +7,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from ysm_engine.renderer import BedrockScene, evaluate_animation
+from ysm_engine.renderer import BedrockScene, bedrock_rot_matrix, evaluate_animation
 
 WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 sys.path.insert(0,str(WORK))
 from default_animations import (
     GROUNDED_MAIN_CLIPS,
-    HELD_ITEM_SCALE,
     STAR_BASE_VISIBILITY,
     STAR_VISIBILITY,
     apply_runtime_overrides,
@@ -22,7 +21,6 @@ from default_animations import (
     load_default_templates,
     load_extra_template,
     retarget_animation_set,
-    scale_held_item_channels,
     set_centered_gui,
     shift_root_y,
 )
@@ -220,7 +218,6 @@ def build() -> None:
             _ground_clip(scene,main["animations"][clip_name],clip_name)
     arms=retarget_animation_set(default_arm,target_bones)
     close_loop_seams(arms["animations"])
-    scale_held_item_channels(arms["animations"])
     fp=retarget_animation_set(default_fp,target_bones)
     close_loop_seams(fp["animations"])
     _apply_first_person_animations(fp)
@@ -318,13 +315,11 @@ def build() -> None:
         "star_toggle":STAR_VISIBILITY,
         "star_base_toggle":STAR_BASE_VISIBILITY,
         "star_style_var":"v.roaming.gemini_star_style",
-        "held_item_scale":HELD_ITEM_SCALE,
-        "attachment_locators_scaled_0_7":["RightHandLocator","LeftHandLocator","ElytraLocator","BackpackLocator","RifleLocator","LeftShoulderLocator","RightShoulderLocator"],
         "hair_mapping":"Official LongHair/FLongHair/MLongHair channels dropped; gentle second-order sway on HairRightWind/HairLeftWind only",
         "first_person_overlay":"None: official default fp.arm template kept empty so first-person arms stay steady",
         "first_person_arm_frame":"Official default arm.json coordinate frame (y=16.8..30.95)",
         "runtime_expressions":7,
-        "runtime_note":"Default actions are retargeted from the official CC0 template; star style toggle, held-item locator scale, head tracking (YSM built-in, no duplicate Head channel), and gentle second-order hair/drawstring physics remain runtime expressions requiring game verification.",
+        "runtime_note":"Default actions are retargeted from the official CC0 template; star style toggle, attachment locator scale, head tracking (YSM built-in, no duplicate Head channel), and gentle second-order hair/drawstring physics remain runtime expressions requiring game verification.",
     }
     _write(WORK/"reports/animation_inventory.json",report)
     print(json.dumps(report,ensure_ascii=False,indent=2))

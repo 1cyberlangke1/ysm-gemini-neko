@@ -16,7 +16,6 @@ from default_animations import (
     close_loop_seams,
     load_default_templates,
     retarget_animation_set,
-    scale_held_item_channels,
     set_centered_gui,
     shift_root_y,
 )
@@ -124,14 +123,14 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertEqual(result["LeftArm"]["rotation"], ["(v.qh==1?(0)) + (v.jump?(0))", 0, 0])
 
     def test_runtime_overrides_grounding_and_gui(self):
-        """实时层必须写入双星切换、持物缩放、鬓发与抽绳，不得重复叠加 Head 跟随喵。"""
+        """实时层必须写入双星切换、附件挂点缩放、鬓发与抽绳，不得重复叠加 Head 跟随喵。"""
         animations = {"parallel1": {"loop": True, "bones": {"Star": {"scale": "old"}}}}
         apply_runtime_overrides(animations)
         parallel = animations["parallel1"]["bones"]
         self.assertEqual(parallel["Star"]["scale"], STAR_VISIBILITY)
         self.assertEqual(parallel["StarBase"]["scale"], STAR_BASE_VISIBILITY)
-        self.assertEqual(parallel["RightHandLocator"]["scale"], HELD_ITEM_SCALE)
-        self.assertEqual(parallel["LeftHandLocator"]["scale"], HELD_ITEM_SCALE)
+        self.assertNotIn("RightHandLocator", parallel)
+        self.assertNotIn("LeftHandLocator", parallel)
         for locator in ("ElytraLocator", "BackpackLocator", "RifleLocator", "LeftShoulderLocator", "RightShoulderLocator"):
             self.assertEqual(parallel[locator]["scale"], HELD_ITEM_SCALE)
         self.assertNotIn("ViewLocator", parallel)
@@ -140,11 +139,6 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertIn("HairLeftWind", parallel)
         self.assertIn("DrawstringRightPhysics", parallel)
         self.assertIn("DrawstringLeftPhysics", parallel)
-
-        held = {"clip": {"bones": {"RightHandLocator": {"scale": {"0.0": [1, 1, 1], "0.5": {"post": [2, 2, 2], "lerp_mode": "catmullrom"}}}}}}
-        scale_held_item_channels(held)
-        self.assertEqual(held["clip"]["bones"]["RightHandLocator"]["scale"]["0.0"], [0.7, 0.7, 0.7])
-        self.assertEqual(held["clip"]["bones"]["RightHandLocator"]["scale"]["0.5"]["post"], [1.4, 1.4, 1.4])
 
         clip = {
             "loop": True,

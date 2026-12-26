@@ -82,19 +82,9 @@
   "star_toggle": "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)",
   "star_base_toggle": "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)",
   "star_style_var": "v.roaming.gemini_star_style",
-  "held_item_scale": 0.7,
-  "attachment_locators_scaled_0_7": [
-    "RightHandLocator",
-    "LeftHandLocator",
-    "ElytraLocator",
-    "BackpackLocator",
-    "RifleLocator",
-    "LeftShoulderLocator",
-    "RightShoulderLocator"
-  ],
   "hair_mapping": "Official LongHair/FLongHair/MLongHair channels dropped; gentle second-order sway on HairRightWind/HairLeftWind only",
   "first_person_overlay": "None: official default fp.arm template kept empty so first-person arms stay steady",
   "first_person_arm_frame": "Official default arm.json coordinate frame (y=16.8..30.95)",
   "runtime_expressions": 7,
-  "runtime_note": "Default actions are retargeted from the official CC0 template; star style toggle, held-item locator scale, head tracking (YSM built-in, no duplicate Head channel), and gentle second-order hair/drawstring physics remain runtime expressions requiring game verification."
+  "runtime_note": "Default actions are retargeted from the official CC0 template; star style toggle, attachment locator scale, head tracking (YSM built-in, no duplicate Head channel), and gentle second-order hair/drawstring physics remain runtime expressions requiring game verification."
 }

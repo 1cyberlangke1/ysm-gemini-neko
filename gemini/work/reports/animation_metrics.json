@@ -575,8 +575,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -587,8 +586,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -612,8 +610,7 @@
       "name": "use_mainhand:shield",
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -630,8 +627,7 @@
       "name": "use_offhand:shield",
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -642,8 +638,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -654,8 +649,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -702,8 +696,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -714,8 +707,7 @@
       "runtime_status": "not_executed_offline",
       "unverified_molang_channels": [
         "Waist.rotation",
-        "LeftArm.rotation",
-        "RightArm.rotation",
+        "Arm.rotation",
         "Head.rotation",
         "Body.rotation"
       ]
@@ -906,14 +898,14 @@
       "name": "use_mainhand$minecraft:goat_horn",
       "duration": 4.0,
       "loop": null,
-      "loop_matrix_max_delta": 0.0
+      "loop_matrix_max_delta": 0.6257765706516389
     },
     {
       "file": "arm",
       "name": "use_offhand$minecraft:goat_horn",
       "duration": 4.0,
       "loop": null,
-      "loop_matrix_max_delta": 0.0
+      "loop_matrix_max_delta": 0.6257972156250675
     },
     {
       "file": "fp.arm",
@@ -1009,42 +1001,34 @@
     "arm/swing:sword/RightHand.rotation",
     "arm/swing:sword/Body.rotation",
     "arm/use_mainhand:bow/Waist.rotation",
-    "arm/use_mainhand:bow/LeftArm.rotation",
-    "arm/use_mainhand:bow/RightArm.rotation",
+    "arm/use_mainhand:bow/Arm.rotation",
     "arm/use_mainhand:bow/Head.rotation",
     "arm/use_mainhand:bow/Body.rotation",
     "arm/use_offhand:bow/Waist.rotation",
-    "arm/use_offhand:bow/LeftArm.rotation",
-    "arm/use_offhand:bow/RightArm.rotation",
+    "arm/use_offhand:bow/Arm.rotation",
     "arm/use_offhand:bow/Head.rotation",
     "arm/use_offhand:bow/Body.rotation",
-    "arm/use_mainhand:shield/LeftArm.rotation",
-    "arm/use_mainhand:shield/RightArm.rotation",
+    "arm/use_mainhand:shield/Arm.rotation",
     "arm/use_mainhand:shield/Head.rotation",
     "arm/use_mainhand:shield/Body.rotation",
-    "arm/use_offhand:shield/LeftArm.rotation",
-    "arm/use_offhand:shield/RightArm.rotation",
+    "arm/use_offhand:shield/Arm.rotation",
     "arm/use_offhand:shield/Head.rotation",
     "arm/use_offhand:shield/Body.rotation",
     "arm/use_mainhand:spear/Waist.rotation",
-    "arm/use_mainhand:spear/LeftArm.rotation",
-    "arm/use_mainhand:spear/RightArm.rotation",
+    "arm/use_mainhand:spear/Arm.rotation",
     "arm/use_mainhand:spear/Head.rotation",
     "arm/use_mainhand:spear/Body.rotation",
     "arm/use_offhand:spear/Waist.rotation",
-    "arm/use_offhand:spear/LeftArm.rotation",
-    "arm/use_offhand:spear/RightArm.rotation",
+    "arm/use_offhand:spear/Arm.rotation",
     "arm/use_offhand:spear/Head.rotation",
     "arm/use_offhand:spear/Body.rotation",
     "arm/swing:spear/RightArm.rotation",
     "arm/hold_mainhand:charged_crossbow/Waist.rotation",
-    "arm/hold_mainhand:charged_crossbow/LeftArm.rotation",
-    "arm/hold_mainhand:charged_crossbow/RightArm.rotation",
+    "arm/hold_mainhand:charged_crossbow/Arm.rotation",
     "arm/hold_mainhand:charged_crossbow/Head.rotation",
     "arm/hold_mainhand:charged_crossbow/Body.rotation",
     "arm/hold_offhand:charged_crossbow/Waist.rotation",
-    "arm/hold_offhand:charged_crossbow/LeftArm.rotation",
-    "arm/hold_offhand:charged_crossbow/RightArm.rotation",
+    "arm/hold_offhand:charged_crossbow/Arm.rotation",
     "arm/hold_offhand:charged_crossbow/Head.rotation",
     "arm/hold_offhand:charged_crossbow/Body.rotation",
     "arm/hold_mainhand$minecraft:mace/RightArm.rotation",

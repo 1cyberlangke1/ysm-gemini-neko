@@ -5,7 +5,7 @@
   "counts": {
     "errors": 0,
     "warnings": 5,
-    "unverified_molang_channels": 497
+    "unverified_molang_channels": 412
   },
   "errors": [],
   "warnings": [
@@ -16,7 +16,7 @@
     "animations/main.animation.json: Molang spring key '鞘翅yaw' reused across multiple channels in 'swim': ['animations/main.animation.json:swim.Waist.rotation[1]', 'animations/main.animation.json:swim.Waist.rotation[2]']"
   ],
   "degraded_reasons": [
-    "Static Molang checks cannot execute live physics; 497 Molang channel(s) require in-game verification"
+    "Static Molang checks cannot execute live physics; 412 Molang channel(s) require in-game verification"
   ],
   "unverified_molang_channels": [
     "animations/main.animation.json:run.All.rotation[2]",
@@ -79,7 +79,7 @@
     "main_model": {
       "file": "models/main.json",
       "bones": 70,
-      "cubes": 4409,
+      "cubes": 4402,
       "zfight_candidates": [
         {
           "a": "EarRight[317]",
