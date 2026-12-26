@@ -74,6 +74,8 @@ class _Gemini:
         self.model=YSMModel(identifier="geometry.gemini",texture_width=2048,texture_height=2048,texels_per_unit=PPU,visible_bounds_width=2.4,visible_bounds_height=2.2,visible_bounds_offset=(0,.8,0))
         self.star_uv=[]
         self.parts=[]
+        # 输入空，输出第一人称 arm.json 几何缓存；在 export 前按官方默认坐标框构建喵。
+        self.fp_arm_geo=None
 
     def bone(self,name,parent,x,y,z=SIDE_Z):
         """输入骨名、父级和参考枢轴，创建唯一可动画骨骼喵。"""
@@ -257,9 +259,10 @@ class _Gemini:
         self.bone("All",None,FRONT_X,FLOOR)
         self.bone("Waist","All",FRONT_X,441)
         self.bone("Body","Waist",FRONT_X,378)
-        self.bone("Neck","Body",FRONT_X,245,670)
-        self.bone("AllHead","Body",FRONT_X,240,670)
-        self.bone("Head","AllHead",FRONT_X,237,668)
+        # 按官方默认结构：AllHead 挂唯一颈部方块，Head 的 pivot 在头方块底面中心、脖子轴线上；不再用第二个皮肤方块遮盖喵。
+        # 脖子轴线对齐躯干中段中心 z=-0.45，不再贴在最前面喵。
+        self.bone("AllHead","Body",FRONT_X,252.8,679.5)
+        self.bone("Head","AllHead",FRONT_X,234,679.5)
         self.bone("ViewLocator","Head",FRONT_X,193,618)
         for side,sgn in (("Right",-1),("Left",1)):
             self.bone(side+"Arm","Body",FRONT_X+sgn*64.5,255,690)
@@ -273,9 +276,10 @@ class _Gemini:
             self.bone(side+"Foot",side+"LowerLeg",FRONT_X+sgn*35,669,684)
             self.bone(side+"AnkleFabric",side+"LowerLeg",FRONT_X+sgn*35,669,684)
             self.bone(side+"ShoulderLocator","Body",FRONT_X+sgn*53,251,690)
-        for name,y,z in (("ElytraLocator",266,728),("BackpackLocator",307,727),("RifleLocator",319,730)):
+        # 官方默认挂点贴在上背表面；旧坐标 z=1.5+ 悬在背后 0.6 单位导致鞘翅/背包看起来没穿上喵。
+        for name,y,z in (("ElytraLocator",264,709),("BackpackLocator",272,709),("RifleLocator",282,716)):
             self.bone(name,"Body",FRONT_X,y,z)
-        for name,parent,x,y,z in (("Hood","Head",FRONT_X,220,690),("EarRight","Head",271,137,686),("EarLeft","Head",383,137,686),("Hair","Head",FRONT_X,134,623),("BangsCenter","Hair",327,121,618),("BangsRight","Hair",283,127,620),("BangsLeft","Hair",365,127,620),("HairRight","Hair",267,184,627),("HairLeft","Hair",384,184,627),("HoodieHem","Waist",FRONT_X,385,691),("DrawstringRight","Body",290,265,641),("DrawstringLeft","Body",364,265,641),("Star","Hair",376,149,615)):
+        for name,parent,x,y,z in (("Hood","Head",FRONT_X,220,690),("EarRight","Head",271,137,686),("EarLeft","Head",383,137,686),("Hair","Head",FRONT_X,134,623),("BangsCenter","Hair",327,121,618),("BangsRight","Hair",283,127,620),("BangsLeft","Hair",365,127,620),("HairRight","Hair",267,184,627),("HairLeft","Hair",384,184,627),("HoodieHem","Waist",FRONT_X,385,691),("DrawstringRight","Body",290,265,641),("DrawstringLeft","Body",364,265,641),("Star","Hair",376,149,615),("StarBase","Hair",376,149,615)):
             self.bone(name,parent,x,y,z)
         for name in ("HairRight","HairLeft","EarRight","EarLeft"):
             source=self.model.bones[name]
@@ -286,7 +290,7 @@ class _Gemini:
             self.model.bones["Drawstring"+side]["parent"]="Drawstring"+side+"Physics"
             self.model.bones["Drawstring"+side]["pivot"]=list(_world(center,264,646))
             self.bone("Drawstring"+side+"Lower","Drawstring"+side,center,303,620)
-        for name,x,y in (("EyeRightClosed",294,194),("EyeLeftClosed",356,194),("MouthSmile",326,220),("MouthTaunt",326,220),("MouthOpen",326,220),("MouthPout",326,220),("Nose",327,208),("CheekRight",292,211),("CheekLeft",361,211)):
+        for name,x,y in (("EyeRightClosed",294,194),("EyeLeftClosed",356,194),("MouthSmile",326,220),("MouthTaunt",326,220),("Nose",327,208),("CheekRight",292,211),("CheekLeft",361,211)):
             self.bone(name,"Head",x,y,621)
         for side,cx in (("Right",295),("Left",357)):
             self.bone("Eye"+side,"Head",cx,195,620)
@@ -296,8 +300,8 @@ class _Gemini:
 
     def body(self):
         """用旋转长方体构成纤细躯干与胸腰胯曲线，主要轮廓不使用逐行薄切片喵。"""
-        self.cube("Neck",307,216,346,260,637,691,"skin",modes={f:"solid" for f in ("north","south","east","west")},name="ConnectedNeck")
-        self.cube("Head",309,220,344,245,640,686,"skin",modes={f:"solid" for f in ("north","south","east","west")},name="HeadNeckSocket")
+        # 对照官方默认：脖子是 AllHead 上的单个实心方块，插在躯干中轴线（z 居中 -0.45）里，向下入躯干、向上入头方块喵。
+        self.cube("AllHead",312.5,214,340.5,265,660,699,"skin",modes={f:"solid" for f in ("north","south","east","west")},name="ConnectedNeck")
         self.profile_volume("Body",[(287,249),(366,249),(327,277)],[(655,249),(700,249),(700,277),(642,277)],"skin","VNeckSkin")
         self.cube("Body",280,256,374,294,662,710,"cloth",name="ShoulderCore")
         collar=[(277,253),(287,250),(327,277),(274,281)]
@@ -351,7 +355,10 @@ class _Gemini:
         for index,(normal,points) in enumerate(profile_faces(outline,side_profile)):
             if normal[2]>=-.01:
                 self.surface("Hood",points,normal,"hood",f"FittedHoodSurface{index}_",thickness=5)
-        self.contour_frame("Hood",outline+outline[:1],side_profile,14,"hood","HoodContinuousFacing",forward=5.3,depth=8)
+        # 兜帽底边覆边在脖子处留出开口，避免前沿横在脖子前方挡住皮肤喵。
+        hood_paths=(outline[:5]+[(350,252)],[(303,252)]+outline[5:]+outline[:1])
+        for index,path in enumerate(hood_paths):
+            self.contour_frame("Hood",path,side_profile,14,"hood",f"HoodContinuousFacing{index}",forward=5.3,depth=8)
         ear_side=[(674,73),(684,73),(711,109),(697,140),(675,143),(665,103)]
         for name,sign in (("EarRight",-1),("EarLeft",1)):
             ear_front=[(244,73),(251,73),(306,95),(258,140),(238,90)]
@@ -371,6 +378,8 @@ class _Gemini:
         self.cube("Head",273,153.6,381,234,621,681,"skin",modes={f:"solid" for f in ("north","south","east","west")})
         for left,top,right,bottom in ((268,110,383,125),(257,125,396,146),(254,146,398,154.2)):
             self.cube("Hair",left,top,right,bottom,619.8,636,"hair",modes={"south":"solid","east":"solid","west":"solid"},name="HairCrownInsideHood")
+        # 星形发饰隐藏后原位置会露出脸部肤色缺口，用纯色头发块填满星形下方喵。
+        self.cube("Hair",366,152,398,172,620,636,"hair",modes={"north":"solid","south":"solid","east":"solid","west":"solid"},name="HairUnderStar")
         self.limb_box("BangsRight",(282,120),(279.5,165),36,617,628,"hair","RightBangsBroadSheet")
         self.limb_box("BangsRight",(307,116),(308.5,177),12,616.5,628,"hair","RightBangsInnerSheet")
         self.limb_box("BangsLeft",(361,117),(364,166),24,617,628,"hair","LeftBangsBroadSheet")
@@ -453,23 +462,20 @@ class _Gemini:
         self.solid("MouthSmile",315.5,219,336.5,221,619.7,621.2,(193,126,115),"SmileLowerLip")
         self.solid("MouthSmile",313.6,217.4,316.2,220,619.65,621.2,(191,123,112),"SmileRightCorner")
         self.solid("MouthSmile",335.8,217.0,338.2,219.4,619.65,621.2,(191,123,112),"SmileLeftCorner")
-        for bone,depth in (("MouthTaunt",626), ("MouthOpen",627), ("MouthPout",628)):
-            if bone=="MouthPout":
-                self.solid(bone,321,218,332,220,depth,depth+1.5,(167,98,89),"PoutUpper",[0,0,-10])
-                self.solid(bone,322,221,332,223,depth,depth+1.5,(190,113,99),"PoutLower",[0,0,10])
-                continue
+        # 轮盘只保留叉腰坏笑，仅保留它使用的 MouthTaunt 嘴腔，删除多余口型几何喵。
+        for bone,depth in (("MouthTaunt",626),):
             self.solid(bone,315,216.5,337.5,224,depth,depth+2.8,(145,72,74),"MouthCavity")
             self.solid(bone,318,221,334.5,223.8,depth-.2,depth+1.2,(214,128,124),"Tongue")
             self.solid(bone,314,215.5,338,217.1,depth-.35,depth+1.8,(181,109,98),"UpperLip",[0,0,-5])
-            if bone=="MouthTaunt":
-                self.solid(bone,318,222.8,334.5,224.6,depth-.3,depth+.7,(204,121,111),"SmileLowerContour")
+            self.solid(bone,318,222.8,334.5,224.6,depth-.3,depth+.7,(204,121,111),"SmileLowerContour")
 
     def _star(self):
-        """逐像素实体填满四角星，任何一行连续实心；第二材质只改同一组实体的颜色喵。"""
+        """逐像素实体填满四角星；Star 为像素彩虹版，StarBase 为 base 蓝紫版，供轮盘设置切换喵。"""
         widths=[0,0,0,1,1,2,3,4,7,5,3,2,1,1,0,0,0]
-        self.model.bones["Star"]["rotation"]=[0,0,-6]
         cell=2.5
-        self.solid("Star",371.5,144,378,150,614.4,619.3,MATERIAL["hair"],"StarMount")
+        for bone in ("Star","StarBase"):
+            self.model.bones[bone]["rotation"]=[0,0,-6]
+            self.solid(bone,371.5,144,378,150,614.4,619.3,MATERIAL["hair"],"StarMount")
         for row,half in enumerate(widths):
             for col in range(-half,half+1):
                 left=375+(col-.5)*cell; top=127.5+row*cell
@@ -478,10 +484,42 @@ class _Gemini:
                 colors=np.array([(250,51,40),(35,179,249),(43,190,65),(255,224,47),(122,230,125)])
                 rgb=(weights[:,None]*colors).sum(axis=0)/weights.sum()
                 cube=self.solid("Star",left,top,left+cell,top+cell,612.5,614.6,tuple(int(v) for v in rgb),"SolidPixelStar")
-                # 蓝紫原版色向右下过渡至青蓝，使用同样的实体像素轮廓喵。
+                # 蓝紫原版色向右下过渡至青蓝，使用同样的实体像素轮廓并放在独立骨骼上喵。
                 t=np.clip(.58*(col+7)/14+.42*row/16,0,1)
                 base=np.rint(np.array([130,75,202])*(1-t)+np.array([36,187,240])*t).astype(int).tolist()
+                self.solid("StarBase",left,top,left+cell,top+cell,612.5,614.6,tuple(base),"SolidPixelStarBase")
                 self.star_uv.append({"row":row,"column":col,"faces":cube["uv"],"base_color":base})
+
+    def first_person_arm(self):
+        """按官方默认 arm.json 的坐标框生成独立第一人称手臂，使用自绘黑袖、蓝袖口与肤色喵。"""
+        bones=[]
+        for side,sign in (("Left",1),("Right",-1)):
+            temp={"Arm":"Fp"+side+"Arm","ForeArm":"Fp"+side+"ForeArm","HandLocator":"Fp"+side+"HandLocator"}
+            self.model.add_bone(temp["Arm"],None,pivot=(0,0,0))
+            self.model.add_bone(temp["ForeArm"],temp["Arm"],pivot=(0,0,0))
+            self.model.add_bone(temp["HandLocator"],temp["ForeArm"],pivot=(0,0,0))
+            def add(key,origin,size,material,name):
+                """输入左侧坐标与材质，输出按左右镜像后的实体 cubic 喵。"""
+                ox,oy,oz=origin; sx,sy,sz=size
+                if sign<0: ox=-(ox+sx)
+                return self.model.add_cube(temp[key],(ox,oy,oz),size,solid_color=MATERIAL[material],face_dims_override={f:(2,2) for f in ("north","south","east","west","up","down")},name=name)
+            # 上袖、前袖、蓝罗纹袖口与肤色手部都落在官方默认手臂的 y=16.8..30.95 坐标框内喵。
+            upper=add("Arm",(0.2,23.65,-1.7),(3.25,7.3,3.4),"sleeve",side+"FpUpperSleeve")
+            fore=add("ForeArm",(0.375,19.4,-1.475),(3.0,4.4,3.0),"sleeve",side+"FpLowerSleeve")
+            cuff=add("ForeArm",(0.3,18.25,-1.55),(3.15,1.15,3.1),"blue",side+"FpRibbedCuff")
+            hand=add("HandLocator",(0.75,17.5,-1.2),(2.25,1.6,2.45),"skin",side+"FpHand")
+            arm_pivot=[round(sign*1.15,4),29.775,0]
+            fore_pivot=[round(sign*1.875,4),23.825,0.025]
+            loc_pivot=[round(sign*1.875,4),18.325,0.025]
+            bones.extend([
+                {"name":side+"Arm","pivot":arm_pivot,"cubes":[upper]},
+                {"name":side+"ForeArm","parent":side+"Arm","pivot":fore_pivot,"cubes":[fore,cuff]},
+                {"name":side+"HandLocator","parent":side+"ForeArm","pivot":loc_pivot,"cubes":[hand]},
+            ])
+        for name in [n for n in self.model.bone_order if n.startswith("Fp")]:
+            del self.model.bones[name]
+            self.model.bone_order.remove(name)
+        self.fp_arm_geo={"format_version":"1.12.0","minecraft:geometry":[{"description":{"identifier":"geometry.gemini","texture_width":2048,"texture_height":2048,"visible_bounds_width":3.0,"visible_bounds_height":4.5,"visible_bounds_offset":[0.0,1.75,0.0]},"bones":bones}]}
 
     def export(self):
         """输出完整主模型、手臂、双配色贴图和模型度量，不改动原始参考与社区模型喵。"""
@@ -490,18 +528,15 @@ class _Gemini:
         (PACK/"models").mkdir(parents=True,exist_ok=True)
         (PACK/"textures").mkdir(exist_ok=True)
         self.model.export_main_json(PACK/"models/main.json")
-        self.model.export_arm_json(PACK/"models/arm.json")
+        (PACK/"models/arm.json").write_text(json.dumps(self.fp_arm_geo,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         self.model.export_texture(PACK/"textures/pixel.png")
+        # 两套星形实体都已进入同一图集，base.png 保留为同样含双星的可选贴图喵。
         alt=self.model.atlas.copy()
-        for pixel in self.star_uv:
-            for uv in pixel["faces"].values():
-                u,v=uv["uv"]; w,h=uv["uv_size"]
-                alt[v:v+h,u:u+w,:3]=pixel["base_color"]
         self.model.packer.bleed(alt)
         Image.fromarray(alt,"RGBA").save(PACK/"textures/base.png")
         scene=BedrockScene(PACK/"models/main.json",PACK/"textures/pixel.png")
         low,high=scene.compute_bounds()
-        report={"name":"gemini","author":"GPT-6-Astra, deepseek v4.1 flash","authors":["GPT-6-Astra","deepseek v4.1 flash"],"geometry_height_units":float(high[1]-low[1]),"height_scale":1.0,"effective_height_blocks":float((high[1]-low[1])/16),"bounds_min":low.tolist(),"bounds_max":high.tolist(),"bones":len(self.model.bones),"cubes":sum(len(b["cubes"]) for b in self.model.bones.values()),"internal_faces_removed":hidden_faces,"star_uv":self.star_uv,"atlas_size":[2048,2048],"parts":self.parts}
+        report={"name":"gemini","author":"GPT-6-Astra, deepseek-v4.1-flash","authors":["GPT-6-Astra","deepseek-v4.1-flash"],"geometry_height_units":float(high[1]-low[1]),"height_scale":1.0,"effective_height_blocks":float((high[1]-low[1])/16),"bounds_min":low.tolist(),"bounds_max":high.tolist(),"bones":len(self.model.bones),"cubes":sum(len(b["cubes"]) for b in self.model.bones.values()),"internal_faces_removed":hidden_faces,"star_uv":self.star_uv,"atlas_size":[2048,2048],"parts":self.parts}
         (WORK/"reports").mkdir(exist_ok=True)
         (WORK/"reports/model_measurements.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         print(json.dumps({k:v for k,v in report.items() if k not in ("parts","star_uv")},indent=2))
@@ -553,7 +588,7 @@ class _Gemini:
 def build() -> None:
     """输入工作区三张参考；输出主模型/手臂/双色贴图，任何阶段失败立即报告喵。"""
     character=_Gemini()
-    character.skeleton(); character.body(); character.head(); character.details(); character.export()
+    character.skeleton(); character.body(); character.head(); character.details(); character.first_person_arm(); character.export()
     # 用户要求每次建模都同步生成预览；这一步直接渲染刚导出的真实几何喵。
     from render_model import render
     render()

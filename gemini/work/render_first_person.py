@@ -72,8 +72,8 @@ def render() -> Path:
     draw = ImageDraw.Draw(sheet)
     for row, (side, root_bone, target, yaw_deg) in enumerate(
         (
-            ("RIGHT", "RightArm", (3.4, 14.6, 0), -18),
-            ("LEFT", "LeftArm", (-3.4, 14.6, 0), 18),
+            ("RIGHT", "RightArm", (3.4, 24.4, 0), -18),
+            ("LEFT", "LeftArm", (-3.4, 24.4, 0), 18),
         )
     ):
         scene = _subtree_scene(base, root_bone)
@@ -87,7 +87,7 @@ def render() -> Path:
                 pitch_deg=5,
                 distance=1000,
                 target=target,
-                ortho_scale=11,
+                ortho_scale=15,
                 anim_pose=pose,
                 bg_color=(233, 236, 241),
                 ssao=False,

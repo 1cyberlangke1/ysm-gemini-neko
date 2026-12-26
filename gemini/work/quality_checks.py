@@ -18,14 +18,18 @@ from reference_analysis import FLOOR,PPU,FRONT_PARTS,SIDE_LEG
 from motion_geometry import FrontSurface,PoseGeometry,box_overlap
 
 
+# 基岩动画插值模式也是字符串，不能误判成需要游戏执行的 Molang 表达式喵。
+_INTERPOLATION_MODES={"catmullrom","linear","step","smooth"}
+
+
 def _contains_expression(value):
     """识别变换通道中的 Molang 字符串，避免上游将不支持的表达式回退为零后产生假通过喵。"""
     if isinstance(value,str):
-        return True
+        return value.strip().lower() not in _INTERPOLATION_MODES
     if isinstance(value,list):
         return any(_contains_expression(item) for item in value)
     if isinstance(value,dict):
-        return any(_contains_expression(item) for item in value.values())
+        return any(_contains_expression(item) for key,item in value.items() if key!="lerp_mode")
     return False
 
 
@@ -91,9 +95,9 @@ def animation_metrics():
             item={"file":filename,"name":name,"duration":duration,"loop":clip.get("loop"),"loop_matrix_max_delta":seam}
             if clip.get("loop") is True and seam>.002:
                 report["errors"].append(f"{filename}/{name}: loop seam {seam:.5f}")
-            if filename=="extra" or name in ("idle","gui","walk","run","sneaking","sneak","climb","climbing"):
+            if filename=="extra" or name in ("idle","walk","run","sneaking","sneak","climb","climbing"):
                 floors=[]
-                for t in np.linspace(0,duration,13,endpoint=False):
+                for t in np.linspace(0,duration,25,endpoint=False):
                     pose=evaluate_animation(data,name,float(t))
                     low,high=geometry.bounds(pose)
                     floors.append(float(low[1]))
@@ -101,8 +105,11 @@ def animation_metrics():
                         report["errors"].append(f"{filename}/{name}: nonfinite geometry")
                 item["floor_min_units"]=min(floors)
                 item["floor_max_units"]=max(floors)
-                if min(floors)<-.06 or max(floors)>.10:
-                    report["errors"].append(f"{filename}/{name}: floor range {min(floors):.4f}..{max(floors):.4f}")
+                # 行走、攀爬和官方轮盘动作会抬脚或跳跃，只检查不穿地；待机与潜行站立要求双脚贴地喵。
+                if min(floors)<-.06:
+                    report["errors"].append(f"{filename}/{name}: floor min {min(floors):.4f}")
+                if filename=="main" and name in ("idle","sneaking") and max(floors)>.10:
+                    report["errors"].append(f"{filename}/{name}: floor max {max(floors):.4f}")
             report["clips"].append(item)
     (WORK/"reports/animation_metrics.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     return {"clips":len(report["clips"]),"errors":report["errors"],"unverified_molang_channels":report["unverified_molang_channels"]}
@@ -130,8 +137,8 @@ def _cord_samples(geometry):
 
 
 def _neck_overlap(geometry,pose):
-    """比较真实 Head 与 Neck 的旋转方块，返回最深的一处连接量喵。"""
-    return max(box_overlap(neck,head) for neck in geometry.boxes("Neck",pose) for head in geometry.boxes("Head",pose))
+    """比较真实 Head 与 AllHead 上单个颈部方块的旋转方块，返回最深的一处连接量喵。"""
+    return max(box_overlap(neck,head) for neck in geometry.boxes("AllHead",pose) for head in geometry.boxes("Head",pose))
 
 
 def _cord_clearance(scene,surface,samples,pose):
@@ -156,7 +163,7 @@ def _attachment_metrics():
     geometry=PoseGeometry(scene)
     surface=FrontSurface(scene,"Body")
     samples=_cord_samples(geometry)
-    body_connection=max(box_overlap(neck,body) for neck in geometry.boxes("Neck") for body in geometry.boxes("Body"))
+    body_connection=max(box_overlap(neck,body) for neck in geometry.boxes("AllHead") for body in geometry.boxes("Body"))
     report={"sample_fps":24,"neck_body_overlap_units":body_connection,"frames":0,"gaze_samples":0,"spring_envelope_samples":0,"unverified_runtime_clips":[],"minimum_neck_overlap_units":float("inf"),"minimum_cord_clearance_units":float("inf"),"surface_hits":0,"clips":[],"errors":[],"scope":"Exported geometry and numeric clips; sampled gaze +/-30 pitch, +/-50 yaw and cord spring pitch [-3,0], roll +/-0.45. Upper 4 reference pixels at drawstring eyelets are attachment contact. No claim of live game transitions or runtime Molang execution."}
     if body_connection<=0:
         report["errors"].append("Neck does not intersect the body geometry")
@@ -179,9 +186,11 @@ def _attachment_metrics():
                 if clearance<worst_cord:
                     worst_cord=clearance; worst_time=time
                 if index in {0,count//4,count//2,3*count//4,count}:
-                    for pitch,yaw in itertools.product((-30,0,30),(-50,0,50)):
+                    for pitch,yaw in itertools.product((-45,-25,0,25,45),(-50,0,50)):
+                        # 游戏会自动给 Head 组叠加视角跟随旋转；在动画自身 Head 旋转上相加，模拟实机俯视/仰视喵。
+                        base=pose.get("Head",{}).get("rotation",np.zeros(3))
                         looking=dict(pose)
-                        looking["Head"]={"rotation":np.array([pitch,yaw,0],dtype=float)}
+                        looking["Head"]={"rotation":np.asarray(base,dtype=float)+np.array([pitch,yaw,0],dtype=float)}
                         worst_neck=min(worst_neck,_neck_overlap(geometry,looking))
                         report["gaze_samples"]+=1
                     for pitch,roll in itertools.product((-3,0),(-.45,0,.45)):

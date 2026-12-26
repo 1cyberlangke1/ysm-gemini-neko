@@ -1,26 +1,26 @@
 {
   "front": {
-    "silhouette_iou": 0.9250339793606847,
-    "overlap_rgb_mean_absolute_error": 14.400573943265961,
-    "overlap_pixels_within_12_rgb_mean": 0.638622536161691,
+    "silhouette_iou": 0.925044047319406,
+    "overlap_rgb_mean_absolute_error": 14.183300682049047,
+    "overlap_pixels_within_12_rgb_mean": 0.6403352198519808,
     "reference_pixels": 98946,
-    "model_pixels": 92258,
+    "model_pixels": 92259,
     "segmentation_note": "Background/color threshold plus manually traced white stocking; not a claim of exact pixel equality."
   },
   "side": {
-    "silhouette_iou": 0.9188012158486943,
-    "overlap_rgb_mean_absolute_error": 11.277950821257908,
-    "overlap_pixels_within_12_rgb_mean": 0.8006539108901314,
+    "silhouette_iou": 0.9148165894692009,
+    "overlap_rgb_mean_absolute_error": 10.718998751996484,
+    "overlap_pixels_within_12_rgb_mean": 0.8040505150439388,
     "reference_pixels": 54100,
-    "model_pixels": 53846,
+    "model_pixels": 53798,
     "segmentation_note": "Background/color threshold plus manually traced white stocking; not a claim of exact pixel equality."
   },
   "back": {
-    "silhouette_iou": 0.9249703618863906,
-    "overlap_rgb_mean_absolute_error": 9.457186511126075,
-    "overlap_pixels_within_12_rgb_mean": 0.8039558577542198,
+    "silhouette_iou": 0.9249804087045632,
+    "overlap_rgb_mean_absolute_error": 9.457188786427276,
+    "overlap_pixels_within_12_rgb_mean": 0.8039579871180771,
     "reference_pixels": 99343,
-    "model_pixels": 92257,
+    "model_pixels": 92258,
     "segmentation_note": "Background/color threshold plus manually traced white stocking; not a claim of exact pixel equality."
   }
 }

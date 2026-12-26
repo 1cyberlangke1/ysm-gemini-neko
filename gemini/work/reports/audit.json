@@ -4,8 +4,8 @@
   "mode": "ysm-pack",
   "counts": {
     "errors": 0,
-    "warnings": 8,
-    "unverified_molang_channels": 500
+    "warnings": 5,
+    "unverified_molang_channels": 497
   },
   "errors": [],
   "warnings": [
@@ -13,34 +13,38 @@
     "animations/main.animation.json: Molang spring key '鞘翅yaw' reused across multiple channels in 'elytra_fly': ['animations/main.animation.json:elytra_fly.Waist.rotation[1]', 'animations/main.animation.json:elytra_fly.Waist.rotation[2]']",
     "animations/main.animation.json: Molang spring key '眼睛pitch' reused across multiple channels in 'parallel0': ['animations/main.animation.json:parallel0.EyeLeft.position[1]', 'animations/main.animation.json:parallel0.EyeRight.position[1]']",
     "animations/main.animation.json: Molang spring key '眼睛yaw' reused across multiple channels in 'parallel0': ['animations/main.animation.json:parallel0.EyeLeft.position[0]', 'animations/main.animation.json:parallel0.EyeRight.position[0]']",
-    "animations/main.animation.json: Molang spring key '头发垂直' reused across multiple channels in 'pre_parallel0': ['animations/main.animation.json:pre_parallel0.ElytraLocator.rotation[0]', 'animations/main.animation.json:pre_parallel0.HairLeftWind.rotation[0]']",
-    "animations/main.animation.json: Molang spring key '头发水平' reused across multiple channels in 'pre_parallel0': ['animations/main.animation.json:pre_parallel0.ElytraLocator.rotation[0]', 'animations/main.animation.json:pre_parallel0.HairLeftWind.rotation[0]']",
-    "animations/main.animation.json: Molang spring key '头发角速度' reused across multiple channels in 'pre_parallel0': ['animations/main.animation.json:pre_parallel0.ElytraLocator.rotation[2]', 'animations/main.animation.json:pre_parallel0.HairLeftWind.rotation[2]']",
     "animations/main.animation.json: Molang spring key '鞘翅yaw' reused across multiple channels in 'swim': ['animations/main.animation.json:swim.Waist.rotation[1]', 'animations/main.animation.json:swim.Waist.rotation[2]']"
   ],
   "degraded_reasons": [
-    "Static Molang checks cannot execute live physics; 500 Molang channel(s) require in-game verification"
+    "Static Molang checks cannot execute live physics; 497 Molang channel(s) require in-game verification"
   ],
   "unverified_molang_channels": [
     "animations/main.animation.json:run.All.rotation[2]",
     "animations/main.animation.json:swim.Waist.rotation[0]",
     "animations/main.animation.json:swim.Waist.rotation[1]",
     "animations/main.animation.json:swim.Waist.rotation[2]",
+    "animations/main.animation.json:swim.Head.rotation[0]",
+    "animations/main.animation.json:swim.Head.rotation[1]",
     "animations/main.animation.json:elytra_fly.Waist.rotation[0]",
     "animations/main.animation.json:elytra_fly.Waist.rotation[1]",
     "animations/main.animation.json:elytra_fly.Waist.rotation[2]",
+    "animations/main.animation.json:elytra_fly.Head.rotation[0]",
+    "animations/main.animation.json:elytra_fly.Head.rotation[1]",
     "animations/main.animation.json:elytra_fly.LeftArm.rotation[2]",
     "animations/main.animation.json:elytra_fly.RightArm.rotation[2]",
     "animations/main.animation.json:ride.Head.rotation[0]",
-    "animations/main.animation.json:ride.HairRight.rotation[0]",
-    "animations/main.animation.json:ride.HairLeft.rotation[0]",
     "animations/main.animation.json:ride.Body.rotation[0]",
+    "animations/main.animation.json:climb.Head.rotation@0.0.post[1]",
+    "animations/main.animation.json:climb.Head.rotation@0.5.post[1]",
+    "animations/main.animation.json:climb.Head.rotation@1.0.pre[1]",
+    "animations/main.animation.json:climb.Head.rotation@1.0.post[1]",
     "animations/main.animation.json:climb.Body.rotation@0.0.post[2]",
     "animations/main.animation.json:climb.Body.rotation@0.25.post[2]",
     "animations/main.animation.json:climb.Body.rotation@0.5.post[2]",
     "animations/main.animation.json:climb.Body.rotation@0.75.post[2]",
     "animations/main.animation.json:climb.Body.rotation@1.0.pre[2]",
     "animations/main.animation.json:climb.Body.rotation@1.0.post[2]",
+    "animations/main.animation.json:climbing.Head.rotation[1]",
     "animations/main.animation.json:climbing.Body.rotation[2]",
     "animations/main.animation.json:riptide.Waist.rotation@0.0[0]",
     "animations/main.animation.json:riptide.Waist.rotation@0.0[1]",
@@ -54,24 +58,17 @@
     "animations/main.animation.json:parallel0.EyeRight.position[1]",
     "animations/main.animation.json:pre_parallel0.ElytraLocator.rotation[0]",
     "animations/main.animation.json:pre_parallel0.ElytraLocator.rotation[2]",
-    "animations/main.animation.json:pre_parallel0.HairRightWind.rotation[0]",
-    "animations/main.animation.json:pre_parallel0.HairLeftWind.rotation[0]",
-    "animations/main.animation.json:pre_parallel0.HairLeftWind.rotation[2]",
     "animations/main.animation.json:parallel1.Star.scale",
-    "animations/main.animation.json:parallel1.Head.rotation[0]",
-    "animations/main.animation.json:parallel1.Head.rotation[1]",
+    "animations/main.animation.json:parallel1.StarBase.scale",
+    "animations/main.animation.json:parallel1.HairRightWind.rotation[0]",
+    "animations/main.animation.json:parallel1.HairRightWind.rotation[2]",
     "animations/main.animation.json:parallel1.DrawstringRightPhysics.rotation[0]",
     "animations/main.animation.json:parallel1.DrawstringRightPhysics.rotation[2]",
+    "animations/main.animation.json:parallel1.HairLeftWind.rotation[0]",
+    "animations/main.animation.json:parallel1.HairLeftWind.rotation[2]",
     "animations/main.animation.json:parallel1.DrawstringLeftPhysics.rotation[0]",
     "animations/main.animation.json:parallel1.DrawstringLeftPhysics.rotation[2]",
-    "animations/arm.animation.json:use_mainhand:spyglass.Head.rotation[0]",
-    "animations/arm.animation.json:use_mainhand:spyglass.Head.rotation[1]",
-    "animations/arm.animation.json:use_mainhand:spyglass.RightArm.rotation[0]",
-    "animations/arm.animation.json:use_mainhand:spyglass.RightArm.rotation[1]",
-    "animations/arm.animation.json:use_mainhand:spyglass.Body.rotation[0]",
-    "animations/arm.animation.json:use_mainhand:spyglass.Body.rotation[1]",
-    "animations/arm.animation.json:use_offhand:spyglass.Head.rotation[0]",
-    "animations/arm.animation.json:use_offhand:spyglass.Head.rotation[1]"
+    "animations/arm.animation.json:use_mainhand:spyglass.Head.rotation[0]"
   ],
   "details": {
     "spec": 2,
@@ -81,8 +78,8 @@
     ],
     "main_model": {
       "file": "models/main.json",
-      "bones": 72,
-      "cubes": 4335,
+      "bones": 70,
+      "cubes": 4409,
       "zfight_candidates": [
         {
           "a": "EarRight[317]",
@@ -120,27 +117,6 @@
           "plane_gap": 0.0082
         },
         {
-          "a": "MouthOpen[1]",
-          "b": "MouthTaunt[0]",
-          "face": "down",
-          "overlap_area": 0.0389,
-          "plane_gap": 0.0082
-        },
-        {
-          "a": "MouthOpen[1]",
-          "b": "MouthOpen[0]",
-          "face": "down",
-          "overlap_area": 0.0333,
-          "plane_gap": 0.0082
-        },
-        {
-          "a": "MouthTaunt[0]",
-          "b": "MouthOpen[0]",
-          "face": "down",
-          "overlap_area": 0.0681,
-          "plane_gap": 0.0
-        },
-        {
           "a": "Hood[215]",
           "b": "Hood[225]",
           "face": "up",
@@ -153,13 +129,34 @@
           "face": "up",
           "overlap_area": 0.9647,
           "plane_gap": 0.0
+        },
+        {
+          "a": "Hood[215]",
+          "b": "Hood[227]",
+          "face": "up",
+          "overlap_area": 0.9656,
+          "plane_gap": 0.0
+        },
+        {
+          "a": "Hood[225]",
+          "b": "Hood[226]",
+          "face": "down",
+          "overlap_area": 0.9771,
+          "plane_gap": 0.0
+        },
+        {
+          "a": "Hood[225]",
+          "b": "Hood[227]",
+          "face": "down",
+          "overlap_area": 0.9761,
+          "plane_gap": 0.0
         }
       ]
     },
     "arm_model": {
       "file": "models/arm.json",
-      "bones": 10,
-      "cubes": 10,
+      "bones": 6,
+      "cubes": 8,
       "zfight_candidates": []
     },
     "animations": [
@@ -290,8 +287,7 @@
           "extra4",
           "extra5",
           "extra6",
-          "extra7",
-          "extra8"
+          "extra7"
         ]
       },
       {

@@ -13,7 +13,7 @@ WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 PACK=ROOT/"models/gemini"
 sys.path.insert(0,str(WORK))
-LABELS=["Smug / hands on hips","Head tilt / teasing","Wink / cheeky","Giggle / hand to mouth","Confident sway","Greeting wave","Arms crossed / pout","Turnaround","Crouch / curious"]
+LABELS=["Hands on hips / Zako~","Wave","Clap","YES","NO","Yep","Swing","Dance"]
 
 
 def _frame(scene,animations,name,t,width=340,height=540,yaw=-18,face=False):
@@ -57,7 +57,7 @@ def render(animated=False):
         ImageDraw.Draw(motions).text((x+8,y+8),name,fill=(35,40,53))
     motions.save(out/"base_animation_poses.png")
     expression=Image.new("RGB",(1280,430),(246,247,249))
-    for i,name in enumerate(("extra0","extra2","extra3","extra6")):
+    for i,name in enumerate(("extra0",)):
         im=_frame(scene,extra,name,.6,320,400,yaw=0,face=True)
         expression.paste(im,(320*i,26))
         ImageDraw.Draw(expression).text((320*i+8,8),name,fill=(35,40,53))
@@ -72,7 +72,9 @@ def render(animated=False):
     from render_first_person import render as render_first_person
     render_first_person()
     if animated:
-        for name,data in (("extra0",extra),("extra2",extra),("extra3",extra),("extra4",extra),("extra5",extra),("extra7",extra),("walk",main),("run",main),("idle",main)):
+        for name,data in (("extra0",extra),("extra1",extra),("extra2",extra),("extra6",extra),("extra7",extra),("walk",main),("run",main),("idle",main)):
+            if name not in data["animations"]:
+                continue
             duration=float(data["animations"][name]["animation_length"])
             count=max(12,round(duration*12))
             frames=[_frame(scene,data,name,i*duration/count,320,480,yaw=-22) for i in range(count)]

@@ -13,7 +13,11 @@ TEMPLATE_DIR = WORK / "templates/ysm-default"
 # 官方默认模型基准身高约 40u，gemini 为 25.6u；0.6 保留根位移幅度并避免水平姿态飞出角色中心喵。
 TRANSLATION_SCALE = 0.6
 EYE_CLOSE_DEPTH = -0.42
-STAR_VISIBILITY = "v.roaming.gemini_star_headdress??1"
+# 官方默认 height_scale=0.7 会连带缩放挂点手持物；gemini 为 1.0，故在挂点骨上补偿同样的 0.7 倍喵。
+HELD_ITEM_SCALE = 0.7
+# 轮盘设置用 v.roaming.gemini_star_style 在像素彩虹星(0)与 base 蓝紫星(1)之间切换喵。
+STAR_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)"
+STAR_BASE_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)"
 
 # 输入官方默认骨骼名，输出 gemini 对应骨骼列表；空列表表示该模板骨骼在当前骨架没有等价物喵。
 BONE_MAP = {
@@ -26,9 +30,10 @@ BONE_MAP = {
     "DownBody": ("LeftLeg", "RightLeg", "HoodieHem"),
     "Leg": ("LeftLeg", "RightLeg"),
     "Skirt": ("HoodieHem",),
-    "LongHair": ("HairRight", "HairLeft"),
-    "FLongHair": ("HairRightWind",),
-    "MLongHair": ("HairLeftWind",),
+    # gemini 没有官方默认的后发骨，HairRight/HairLeft 是脸侧鬓发；不能套用官方后发的大幅摆动以免穿脸喵。
+    "LongHair": (),
+    "FLongHair": (),
+    "MLongHair": (),
     "Ribbon": ("Star",),
     "RightEyesBase": ("EyeRight",),
     "LeftEyesBase": ("EyeLeft",),
@@ -316,18 +321,6 @@ def _scale_position(channel):
     )
 
 
-def _sanitize_head_channel(channel):
-    """输入 Head 通道，输出去掉重复头部追踪表达式的通道，交给 gemini 实时并行层处理喵。"""
-    pattern = re.compile(r"\bysm\.head_(?:pitch|yaw)\b")
-
-    def clean(value):
-        if isinstance(value, str):
-            return pattern.sub("0", value)
-        return value
-
-    return _map_channel(channel, lambda value: [clean(part) for part in _as_vec3(value)])
-
-
 def _rewrite_roaming_channel(channel):
     """输入模板 roaming 通道，输出改用 gemini 星形发饰变量名的通道喵。"""
     return _map_channel(
@@ -411,8 +404,6 @@ def retarget_animation_set(source: dict, target_bones: set[str]) -> dict:
                     raise ValueError(f"重定向目标骨骼不存在：{target_bone} 喵")
                 for channel_name, channel_value in source_tracks.items():
                     value = copy.deepcopy(channel_value)
-                    if source_bone == "Head" and channel_name == "rotation":
-                        value = _sanitize_head_channel(value)
                     if source_bone == "Ribbon":
                         value = _rewrite_roaming_channel(value)
                     if channel_name == "position":
@@ -435,20 +426,41 @@ def load_default_templates() -> tuple[dict, dict, dict]:
     return loaded[0], loaded[1], loaded[2]
 
 
+def load_extra_template() -> dict:
+    """输入空，输出工作区内保存的官方默认轮盘动画对象喵。"""
+    path = TEMPLATE_DIR / "extra.animation.json"
+    if not path.is_file():
+        raise FileNotFoundError(f"缺少官方默认轮盘动画模板：{path} 喵")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def runtime_channels() -> dict:
-    """输入空，输出 gemini 的星形开关、头部追踪与双抽绳二阶物理并行通道喵。"""
+    """输入空，输出双星形切换、穿戴/手持挂点 0.7 缩放、鬓发轻摆与双抽绳二阶物理并行通道喵。"""
     channels = {
         "Star": {"scale": STAR_VISIBILITY},
-        "Head": {
-            "rotation": [
-                "(query.is_sleeping || ctrl.playing_extra_animation) ? 0 : math.clamp(ysm.head_pitch,-30,30)",
-                "(query.is_sleeping || ctrl.playing_extra_animation) ? 0 : math.clamp(ysm.head_yaw,-50,50)",
-                0,
-            ]
-        },
+        "StarBase": {"scale": STAR_BASE_VISIBILITY},
     }
+    # 官方默认 height_scale=0.7 会连带缩放挂点上的手持物、鞘翅、背包与肩部挂件；gemini 为 1.0，故统一补偿 0.7 倍喵。
+    for locator in (
+        "RightHandLocator",
+        "LeftHandLocator",
+        "ElytraLocator",
+        "BackpackLocator",
+        "RifleLocator",
+        "LeftShoulderLocator",
+        "RightShoulderLocator",
+    ):
+        channels[locator] = {"scale": HELD_ITEM_SCALE}
+    # YSM 会自带 Head 跟随视角旋转；这里不再叠加 head_pitch/head_yaw，避免头部朝向翻倍异常喵。
     for side, sign in (("Right", 1), ("Left", -1)):
         key = side.lower()
+        channels[f"Hair{side}Wind"] = {
+            "rotation": [
+                f"math.clamp(ysm.second_order('gemini_hair_{key}_pitch',-q.ground_speed*0.35+q.vertical_speed*0.25,2.6,0.65,0),-2.5,2.5)",
+                0,
+                f"math.clamp(ysm.second_order('gemini_hair_{key}_roll',ysm.input_horizontal*{sign*0.15},2.8,0.7,0),-1.5,1.5)",
+            ]
+        }
         channels[f"Drawstring{side}Physics"] = {
             "rotation": [
                 f"math.clamp(ysm.second_order('gemini_cord_{key}_pitch',-ysm.ground_speed2*0.65,2.7,0.7,0),-3,0)",
@@ -457,6 +469,19 @@ def runtime_channels() -> dict:
             ]
         }
     return channels
+
+
+def scale_held_item_channels(animations: dict, factor: float = HELD_ITEM_SCALE) -> None:
+    """输入持物动画表，将左右 HandLocator 缩放按官方默认 0.7 比例缩小，避免手持物相对角色过大喵。"""
+    for clip in animations.values():
+        for bone in ("RightHandLocator", "LeftHandLocator"):
+            tracks = clip.get("bones", {}).get(bone)
+            if not tracks or "scale" not in tracks:
+                continue
+            tracks["scale"] = _map_channel(
+                tracks["scale"],
+                lambda value: [_scale_component(component, factor) for component in _as_vec3(value)],
+            )
 
 
 def apply_runtime_overrides(animations: dict) -> None:

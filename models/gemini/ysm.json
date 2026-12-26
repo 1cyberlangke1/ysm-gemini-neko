@@ -2,7 +2,7 @@
   "spec": 2,
   "metadata": {
     "name": "gemini",
-    "tips": "1.6 blocks · 黑色猫耳连帽衫\n彩虹像素星 / base 蓝紫星两种材质可选\nYSM 默认基础动作 + 九组专属轮盘动作\n轮盘设置可切换星形头饰显示",
+    "tips": "1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换像素彩虹星 / base 蓝紫星两种发饰样式与显示\nYSM 官方默认基础动作与轮盘动作 + 专属叉腰动作",
     "license": {
       "type": "Custom",
       "desc": "按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
@@ -14,7 +14,7 @@
         "comment": "按三视图与表情参考制作 gemini，并适配官方默认动作"
       },
       {
-        "name": "deepseek v4.1 flash",
+        "name": "deepseek-v4.1-flash",
         "role": "动画 / 协作",
         "comment": "协助默认动作接入、轮盘设置与收尾校验"
       }
@@ -27,14 +27,13 @@
     "default_texture": "pixel",
     "extra_animation": {
       "extra0": "叉腰 · 杂鱼～",
-      "extra1": "歪头 · 你就这？",
-      "extra2": "眨眼 · 略略",
-      "extra3": "捂嘴 · 偷笑",
-      "extra4": "得意 · 摇摆",
-      "extra5": "挥手 · 招呼",
-      "extra6": "抱臂 · 不服",
-      "extra7": "转身 · 展示",
-      "extra8": "蹲下 · 观察",
+      "extra1": "挥手",
+      "extra2": "拍手",
+      "extra3": "YES",
+      "extra4": "NO",
+      "extra5": "耶",
+      "extra6": "摆手",
+      "extra7": "跳舞",
       "extra9": "#gemini_settings"
     },
     "extra_animation_buttons": [
@@ -47,6 +46,16 @@
             "title": "显示星形发饰",
             "description": "显示或隐藏头顶的像素星形头饰",
             "value": "v.roaming.gemini_star_headdress"
+          },
+          {
+            "type": "radio",
+            "title": "星形发饰样式",
+            "description": "在像素彩虹星与 base 蓝紫星之间切换",
+            "value": "v.roaming.gemini_star_style",
+            "labels": {
+              "像素彩虹星": "v.roaming.gemini_star_style=0;",
+              "base蓝紫星": "v.roaming.gemini_star_style=1;"
+            }
           }
         ]
       }

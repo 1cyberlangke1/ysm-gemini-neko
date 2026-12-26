@@ -1,333 +1,410 @@
 {
   "sample_fps": 24,
-  "neck_body_overlap_units": 0.45129999999999937,
-  "frames": 2299,
-  "gaze_samples": 1800,
-  "minimum_neck_overlap_units": 1.3702422727941421,
-  "minimum_cord_clearance_units": 0.004332178138085618,
-  "surface_hits": 1126510,
+  "neck_body_overlap_units": 0.6564000000000014,
+  "frames": 1499,
+  "gaze_samples": 3600,
+  "spring_envelope_samples": 1440,
+  "unverified_runtime_clips": [
+    "main/run",
+    "main/swim",
+    "main/elytra_fly",
+    "main/ride",
+    "main/climb",
+    "main/climbing",
+    "main/riptide",
+    "main/parallel0",
+    "main/pre_parallel0",
+    "main/parallel1"
+  ],
+  "minimum_neck_overlap_units": 0.6506622543151748,
+  "minimum_cord_clearance_units": 0.0038260851028462106,
+  "surface_hits": 1440110,
   "clips": [
     {
       "file": "main",
-      "name": "empty",
+      "name": "gui",
       "frames": 25,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
+      "minimum_neck_overlap_units": 1.641,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
       "name": "idle",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.4069693932203164,
-      "minimum_cord_clearance_units": 0.005061544962605247,
-      "worst_cord_time": 3.0
-    },
-    {
-      "file": "main",
-      "name": "gui",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.4868853290774076,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 3.0
+      "frames": 73,
+      "minimum_neck_overlap_units": 0.8204999999999965,
+      "minimum_cord_clearance_units": 0.003826085102848209,
+      "worst_cord_time": 0.75
     },
     {
       "file": "main",
       "name": "walk",
-      "frames": 24,
-      "minimum_neck_overlap_units": 1.405477735474661,
-      "minimum_cord_clearance_units": 0.004798448654713239,
-      "worst_cord_time": 0.8260869565217391
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8439811529761947,
+      "minimum_cord_clearance_units": 0.003826085102847987,
+      "worst_cord_time": 0.75
     },
     {
       "file": "main",
-      "name": "run",
-      "frames": 16,
-      "minimum_neck_overlap_units": 1.4568796977749823,
-      "minimum_cord_clearance_units": 0.005298925078490724,
-      "worst_cord_time": 0.5373333333333333
-    },
-    {
-      "file": "main",
-      "name": "sneaking",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.5375321671655833,
-      "minimum_cord_clearance_units": 0.016545313142612095,
+      "name": "jump",
+      "frames": 19,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
       "name": "sneak",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.513785000350258,
-      "minimum_cord_clearance_units": 0.004802638461340214,
-      "worst_cord_time": 0.41379310344827586
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8753602821338633,
+      "minimum_cord_clearance_units": 0.003826085102847321,
+      "worst_cord_time": 0.0
     },
     {
       "file": "main",
-      "name": "sit",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.3947999999999927,
-      "minimum_cord_clearance_units": 0.004332178138085618,
-      "worst_cord_time": 1.5416666666666667
-    },
-    {
-      "file": "main",
-      "name": "boat",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.3947999999999927,
-      "minimum_cord_clearance_units": 0.004332178138085618,
-      "worst_cord_time": 1.5416666666666667
-    },
-    {
-      "file": "main",
-      "name": "ride",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.3947999999999927,
-      "minimum_cord_clearance_units": 0.004332178138085618,
-      "worst_cord_time": 1.5416666666666667
-    },
-    {
-      "file": "main",
-      "name": "ride_pig",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.3947999999999927,
-      "minimum_cord_clearance_units": 0.004332178138085618,
-      "worst_cord_time": 1.5416666666666667
-    },
-    {
-      "file": "main",
-      "name": "swim",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.4622332680863022,
-      "minimum_cord_clearance_units": 0.004332178138089615,
+      "name": "sneaking",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8820439400114615,
+      "minimum_cord_clearance_units": 0.003826085102847543,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
       "name": "swim_stand",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.5137850003502575,
-      "minimum_cord_clearance_units": 0.004332178138087839,
-      "worst_cord_time": 0.49655172413793097
-    },
-    {
-      "file": "main",
-      "name": "climb",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.4622332680863022,
-      "minimum_cord_clearance_units": 0.004332178138088283,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "climbing",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.4622332680863022,
-      "minimum_cord_clearance_units": 0.004332178138088283,
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
       "name": "fly",
-      "frames": 49,
-      "minimum_neck_overlap_units": 1.4764550881286178,
-      "minimum_cord_clearance_units": 0.004332178138091836,
+      "frames": 19,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
-      "name": "elytra_fly",
-      "frames": 49,
-      "minimum_neck_overlap_units": 1.3702422727941421,
-      "minimum_cord_clearance_units": 0.004332178138090725,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "ladder_up",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.5137850003502615,
-      "minimum_cord_clearance_units": 0.004332178138088283,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "ladder_down",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.5137850003502615,
-      "minimum_cord_clearance_units": 0.004332178138088283,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "ladder_stillness",
-      "frames": 30,
-      "minimum_neck_overlap_units": 1.5137850003502615,
-      "minimum_cord_clearance_units": 0.004332178138088283,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "swing_hand",
-      "frames": 11,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "swing_offhand",
-      "frames": 11,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "use_mainhand",
-      "frames": 11,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "use_offhand",
-      "frames": 11,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
-      "worst_cord_time": 0.0
-    },
-    {
-      "file": "main",
-      "name": "jump",
+      "name": "sit",
       "frames": 25,
-      "minimum_neck_overlap_units": 1.394799999999996,
-      "minimum_cord_clearance_units": 0.00433217813808584,
-      "worst_cord_time": 0.625
+      "minimum_neck_overlap_units": 0.836417371273801,
+      "minimum_cord_clearance_units": 0.003826085102848875,
+      "worst_cord_time": 0.0
     },
     {
       "file": "main",
-      "name": "sleep",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
+      "name": "ride_pig",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.8285273608215307,
+      "minimum_cord_clearance_units": 0.0038260851028493192,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "boat",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.823182592322967,
+      "minimum_cord_clearance_units": 0.0038260851028506515,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
       "name": "attacked",
-      "frames": 11,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138087173,
-      "worst_cord_time": 0.12000000000000002
+      "frames": 12,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028462106,
+      "worst_cord_time": 0.3333090909090909
     },
     {
       "file": "main",
       "name": "death",
       "frames": 25,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138088283,
+      "minimum_neck_overlap_units": 0.8053600781789791,
+      "minimum_cord_clearance_units": 0.003826085102848653,
+      "worst_cord_time": 0.75
+    },
+    {
+      "file": "main",
+      "name": "sleep",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.7840168144684208,
+      "minimum_cord_clearance_units": 0.0038260851028493192,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "use_mainhand",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "use_offhand",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swing_hand",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swing_offhand",
+      "frames": 10,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ladder_up",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8204999999999929,
+      "minimum_cord_clearance_units": 0.0038260851028462106,
+      "worst_cord_time": 0.75
+    },
+    {
+      "file": "main",
+      "name": "ladder_stillness",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8204999999999942,
+      "minimum_cord_clearance_units": 0.003826085102847987,
       "worst_cord_time": 0.25
     },
     {
       "file": "main",
-      "name": "riptide",
+      "name": "ladder_down",
       "frames": 25,
-      "minimum_neck_overlap_units": 1.4764550881286183,
-      "minimum_cord_clearance_units": 0.004332178138089393,
+      "minimum_neck_overlap_units": 0.8204999999999958,
+      "minimum_cord_clearance_units": 0.003826085102847765,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
-      "name": "pre_parallel0",
-      "frames": 116,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
+      "name": "passenger$touhou_little_maid:maid",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8352749508355899,
+      "minimum_cord_clearance_units": 0.003826085102847987,
       "worst_cord_time": 0.0
     },
     {
       "file": "main",
-      "name": "parallel0",
-      "frames": 73,
-      "minimum_neck_overlap_units": 1.3948000000000023,
-      "minimum_cord_clearance_units": 0.004332178138089393,
+      "name": "\u2014\u2014\u7269\u7406\u6a21\u62df\u2014\u2014",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "\u2014\u2014\u7728\u773c\u52a8\u753b\u2014\u2014",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel1",
+      "frames": 97,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "\u2014\u2014\u5e76\u884c\u52a8\u753b\u2014\u2014",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel2",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel3",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel4",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel5",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel6",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel7",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "\u2014\u2014\u4f4e\u4f18\u5148\u7ea7\u5e76\u884c\u52a8\u753b\u2014\u2014",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel2",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel3",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel4",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel5",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel6",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel7",
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
+      "worst_cord_time": 0.0
+    },
+    {
+      "file": "main",
+      "name": "empty",
+      "frames": 49,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028495413,
       "worst_cord_time": 0.0
     },
     {
       "file": "extra",
       "name": "extra0",
       "frames": 97,
-      "minimum_neck_overlap_units": 1.4868853290774076,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 3.0
+      "minimum_neck_overlap_units": 0.8204999999999956,
+      "minimum_cord_clearance_units": 0.0043122769821262175,
+      "worst_cord_time": 1.0
     },
     {
       "file": "extra",
       "name": "extra1",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.5069873553219142,
-      "minimum_cord_clearance_units": 0.004818371189240445,
-      "worst_cord_time": 3.0
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.003826085102848209,
+      "worst_cord_time": 0.5
     },
     {
       "file": "extra",
       "name": "extra2",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.549622004530088,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 3.0
+      "frames": 37,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028462106,
+      "worst_cord_time": 0.75
     },
     {
       "file": "extra",
       "name": "extra3",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.5224159784099496,
-      "minimum_cord_clearance_units": 0.004818371189240889,
-      "worst_cord_time": 3.0
+      "frames": 37,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028493192,
+      "worst_cord_time": 0.375
     },
     {
       "file": "extra",
       "name": "extra4",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.4507180418016987,
-      "minimum_cord_clearance_units": 0.004818371189240889,
-      "worst_cord_time": 3.0
+      "frames": 37,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.0038260851028493192,
+      "worst_cord_time": 0.375
     },
     {
       "file": "extra",
       "name": "extra5",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.492022382905451,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 3.0
+      "frames": 25,
+      "minimum_neck_overlap_units": 0.8205,
+      "minimum_cord_clearance_units": 0.003826085102847987,
+      "worst_cord_time": 0.5
     },
     {
       "file": "extra",
       "name": "extra6",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.5168376714857583,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 3.0
+      "frames": 31,
+      "minimum_neck_overlap_units": 0.8406460039067944,
+      "minimum_cord_clearance_units": 0.003826085102847099,
+      "worst_cord_time": 0.0
     },
     {
       "file": "extra",
       "name": "extra7",
-      "frames": 145,
-      "minimum_neck_overlap_units": 1.4868853290774076,
-      "minimum_cord_clearance_units": 0.00481837118923889,
-      "worst_cord_time": 4.5
-    },
-    {
-      "file": "extra",
-      "name": "extra8",
-      "frames": 97,
-      "minimum_neck_overlap_units": 1.5610400980705295,
-      "minimum_cord_clearance_units": 0.016545313142612095,
-      "worst_cord_time": 0.0
+      "frames": 181,
+      "minimum_neck_overlap_units": 0.6506622543151748,
+      "minimum_cord_clearance_units": 0.003826085102847987,
+      "worst_cord_time": 5.625
     }
   ],
   "errors": [],
-  "scope": "Exported geometry and numeric clips; gaze envelope +/-30 pitch, +/-50 yaw. Upper 4 reference pixels at drawstring eyelets are attachment contact. No claim of live game transitions or runtime Molang execution."
+  "scope": "Exported geometry and numeric clips; sampled gaze +/-30 pitch, +/-50 yaw and cord spring pitch [-3,0], roll +/-0.45. Upper 4 reference pixels at drawstring eyelets are attachment contact. No claim of live game transitions or runtime Molang execution."
 }

@@ -1,0 +1,70 @@
+{
+  "model": "gemini",
+  "author": "GPT-6-Astra, deepseek-v4.1-flash",
+  "authors": [
+    "GPT-6-Astra",
+    "deepseek-v4.1-flash"
+  ],
+  "directory": "C:\\Users\\35317\\Desktop\\YSM\\gemini\\dist\\review-20261226-192125",
+  "status": "review_build_runtime_unverified",
+  "stable_archive": {
+    "path": "gemini/dist/gemini.zip",
+    "sha256": "3be5e98c8ddae31172e383799544ad7f47c8bc989744a10537d42b70696b7f87"
+  },
+  "projects": [
+    {
+      "file": "gemini.bbmodel",
+      "elements": 4409,
+      "animations": 115,
+      "corrected_animation_components": 16198
+    },
+    {
+      "file": "gemini-base.bbmodel",
+      "elements": 4409,
+      "animations": 115,
+      "corrected_animation_components": 16198
+    },
+    {
+      "file": "gemini-arms.bbmodel",
+      "elements": 8,
+      "animations": 8,
+      "corrected_animation_components": 0
+    }
+  ],
+  "files": [
+    {
+      "name": "gemini.zip",
+      "bytes": 515201,
+      "sha256": "3be5e98c8ddae31172e383799544ad7f47c8bc989744a10537d42b70696b7f87"
+    },
+    {
+      "name": "gemini.bbmodel",
+      "bytes": 11613775,
+      "sha256": "9d1640a0587ae876228ddf79974434b1fb3eb266929a6593fc0502503f42c2e3"
+    },
+    {
+      "name": "gemini-base.bbmodel",
+      "bytes": 11613773,
+      "sha256": "57a34861015d66c0130ad16b6e6fd854cc6dff9ec49e54bbdbc59e5464515dff"
+    },
+    {
+      "name": "gemini-arms.bbmodel",
+      "bytes": 102764,
+      "sha256": "07f71a416dc98292ee202c88c74a4cd7e71a652ab677b32f2e3aa3d77d3494a2"
+    }
+  ],
+  "input_sha256": {
+    "animations/arm.animation.json": "31f8a660b979409616ebb4070485796d5d201feedcfe0e403697d9e3d328bbe4",
+    "animations/extra.animation.json": "2f5dd87e99d6fb33cf3971af774081d8c3356106b4cd6ac280914cbc64fdd3eb",
+    "animations/fp.arm.animation.json": "0db1795c4a109ab6c009caa7c176ef958ac8fe7bbbcd6a5bd7a83cb1e29ff322",
+    "animations/main.animation.json": "60e18c5bcf5c903c95b5b561443b80f38bca16c738a3217112a9cefb8370d9b8",
+    "lang/en_us.json": "89f695280f33254a532af4f2424ba1d72a3f1f28ae52752e769985dd586cc6fb",
+    "lang/zh_cn.json": "0f26ad3e1618b446a84f2391ddb0f030bb277c791d4d09371d7562b4c742914e",
+    "models/arm.json": "4d6b413e5763cd3c03169230603f4b0595e9e4831243190445feaf00314c0078",
+    "models/main.json": "6d3fdcbc86bd37c605ed31b9329d88e3f6e3c5a0efecee7bdbecfef98adffda4",
+    "textures/base.png": "86823913c3ef65de2366c0af579a9f31edadb54ff65c61a30d6e29d485590946",
+    "textures/pixel.png": "86823913c3ef65de2366c0af579a9f31edadb54ff65c61a30d6e29d485590946",
+    "ysm.json": "1437cc97312cb047ca712d88ecb1b7c077f81e5c4fbdda7f3016a15c690d7d62"
+  },
+  "coordinate_reference": "https://github.com/JannisX11/blockbench/blob/master/js/formats/bedrock/bedrock_animation.js"
+}
