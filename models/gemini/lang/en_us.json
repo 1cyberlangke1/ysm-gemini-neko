@@ -1,5 +1,24 @@
 {
   "metadata.name": "gemini",
-  "texture.pixel": "Pixel rainbow star",
-  "texture.base": "Original blue-violet star"
+  "metadata.tips": "1.6 blocks · Black cat-ear hoodie\nRainbow pixel star / Original blue-violet star\nYSM default base actions + nine custom roulette actions\nRoulette settings can toggle the star headdress",
+  "metadata.authors.0.name": "GPT-6-Astra",
+  "metadata.authors.0.role": "Model / Texture / Rig / Animation",
+  "metadata.authors.0.comment": "Built gemini from the reference views and adapted the official default animations",
+  "metadata.authors.1.name": "deepseek v4.1 flash",
+  "metadata.authors.1.role": "Animation / Collaboration",
+  "metadata.authors.1.comment": "Helped integrate the default actions, roulette setting, and final checks",
+  "properties.extra_animation.extra0": "Hands on hips · Zako~",
+  "properties.extra_animation.extra1": "Head tilt · Is that all?",
+  "properties.extra_animation.extra2": "Wink · Bleh",
+  "properties.extra_animation.extra3": "Cover mouth · Giggle",
+  "properties.extra_animation.extra4": "Smug sway",
+  "properties.extra_animation.extra5": "Wave · Greeting",
+  "properties.extra_animation.extra6": "Arms crossed · Pout",
+  "properties.extra_animation.extra7": "Turnaround · Showcase",
+  "properties.extra_animation.extra8": "Crouch · Observe",
+  "properties.extra_animation.extra9": "Settings · Star headdress toggle",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.0.title": "Show star headdress",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.0.description": "Show or hide the pixel star ornament on the hood",
+  "files.player.texture.pixel": "Pixel reference · Rainbow star",
+  "files.player.texture.base": "Original base · Blue-violet star"
 }

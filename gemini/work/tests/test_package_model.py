@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from package_model import _correct_project,_negative
+from package_model import AUTHORS,AUTHOR,_correct_project,_negative
 
 
 class PackageModelTests(unittest.TestCase):
@@ -35,7 +35,8 @@ class PackageModelTests(unittest.TestCase):
         self.assertEqual(project["elements"][0]["from"],[-3,25.500123456,-2])
         self.assertAlmostEqual(project["elements"][0]["to"][1],25.6,places=10)
         self.assertEqual(geometry,unchanged)
-        self.assertEqual(project["credit"],"GPT-6-Astra")
+        self.assertEqual(project["credit"],AUTHOR)
+        self.assertEqual(AUTHORS,["GPT-6-Astra","deepseek v4.1 flash"])
 
     def test_rejects_duplicate_names_and_missing_geometry(self):
         """重名剪辑或几何数量不一致时不生成看似有效的工程喵。"""

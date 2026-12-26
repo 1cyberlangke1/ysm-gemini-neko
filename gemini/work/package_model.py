@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -13,7 +14,8 @@ from ysm_engine.package import package_all
 WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 PACK=ROOT/"models/gemini"
-AUTHOR="GPT-6-Astra"
+AUTHORS=["GPT-6-Astra","deepseek v4.1 flash"]
+AUTHOR=", ".join(AUTHORS)
 
 
 def _negative(value):
@@ -72,13 +74,15 @@ def package():
     destination=ROOT/"gemini/dist"/datetime.now().strftime("review-%Y%m%d-%H%M%S")
     destination.mkdir(parents=True,exist_ok=False)
     archive,_=package_all(PACK,destination,export_bb=False)
+    stable=ROOT/"gemini/dist/gemini.zip"
+    shutil.copyfile(archive,stable)
     clips=[PACK/f"animations/{name}.animation.json" for name in ("main","extra","arm")]
     projects=[]
     for texture,filename in (("pixel","gemini.bbmodel"),("base","gemini-base.bbmodel")):
         projects.append(_export_project(PACK/"models/main.json",PACK/f"textures/{texture}.png",clips,destination/filename))
     projects.append(_export_project(PACK/"models/arm.json",PACK/"textures/pixel.png",[PACK/"animations/fp.arm.animation.json"],destination/"gemini-arms.bbmodel"))
     files=[archive,*[destination/project["file"] for project in projects]]
-    report={"model":"gemini","author":AUTHOR,"directory":str(destination),"status":"review_build_runtime_unverified","projects":projects,"files":[{"name":path.name,"bytes":path.stat().st_size,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()} for path in files],"input_sha256":{path.relative_to(PACK).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(PACK.rglob("*")) if path.is_file()},"coordinate_reference":"https://github.com/JannisX11/blockbench/blob/master/js/formats/bedrock/bedrock_animation.js"}
+    report={"model":"gemini","author":AUTHOR,"authors":AUTHORS,"directory":str(destination),"status":"review_build_runtime_unverified","stable_archive":{"path":str(stable.relative_to(ROOT)).replace("\\","/"),"sha256":hashlib.sha256(stable.read_bytes()).hexdigest()},"projects":projects,"files":[{"name":path.name,"bytes":path.stat().st_size,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()} for path in files],"input_sha256":{path.relative_to(PACK).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(PACK.rglob("*")) if path.is_file()},"coordinate_reference":"https://github.com/JannisX11/blockbench/blob/master/js/formats/bedrock/bedrock_animation.js"}
     text=json.dumps(report,ensure_ascii=False,indent=2)+"\n"
     (destination/"delivery.json").write_text(text,encoding="utf-8")
     (WORK/"reports/latest_delivery.json").write_text(text,encoding="utf-8")

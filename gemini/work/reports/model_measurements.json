@@ -1,6 +1,10 @@
 {
   "name": "gemini",
-  "author": "GPT-6-Astra",
+  "author": "GPT-6-Astra, deepseek v4.1 flash",
+  "authors": [
+    "GPT-6-Astra",
+    "deepseek v4.1 flash"
+  ],
   "geometry_height_units": 25.600000000000005,
   "height_scale": 1.0,
   "effective_height_blocks": 1.6000000000000003,

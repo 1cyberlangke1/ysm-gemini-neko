@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -11,6 +12,7 @@ from ysm_engine.renderer import BedrockScene, evaluate_animation, render_view
 WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 PACK=ROOT/"models/gemini"
+sys.path.insert(0,str(WORK))
 LABELS=["Smug / hands on hips","Head tilt / teasing","Wink / cheeky","Giggle / hand to mouth","Confident sway","Greeting wave","Arms crossed / pout","Turnaround","Crouch / curious"]
 
 
@@ -67,6 +69,8 @@ def render(animated=False):
         variants.paste(im,(i*500,26))
         ImageDraw.Draw(variants).text((i*500+8,8),name,fill=(35,40,53))
     variants.save(out/"star_variants.png")
+    from render_first_person import render as render_first_person
+    render_first_person()
     if animated:
         for name,data in (("extra0",extra),("extra2",extra),("extra3",extra),("extra4",extra),("extra5",extra),("extra7",extra),("walk",main),("run",main),("idle",main)):
             duration=float(data["animations"][name]["animation_length"])

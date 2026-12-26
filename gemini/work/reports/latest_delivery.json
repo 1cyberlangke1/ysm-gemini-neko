@@ -1,62 +1,70 @@
 {
   "model": "gemini",
-  "author": "GPT-6-Astra",
-  "directory": "C:\\Users\\35317\\Desktop\\YSM\\gemini\\dist\\review-20261226-124507",
+  "author": "GPT-6-Astra, deepseek v4.1 flash",
+  "authors": [
+    "GPT-6-Astra",
+    "deepseek v4.1 flash"
+  ],
+  "directory": "C:\\Users\\35317\\Desktop\\YSM\\gemini\\dist\\review-20261226-163524",
   "status": "review_build_runtime_unverified",
+  "stable_archive": {
+    "path": "gemini/dist/gemini.zip",
+    "sha256": "d0cb139e8af2316aad8267567c8e94d4a73b7865ad070f1adafc5cf9246adeaf"
+  },
   "projects": [
     {
       "file": "gemini.bbmodel",
       "elements": 4335,
-      "animations": 77,
-      "corrected_animation_components": 25361
+      "animations": 116,
+      "corrected_animation_components": 22014
     },
     {
       "file": "gemini-base.bbmodel",
       "elements": 4335,
-      "animations": 77,
-      "corrected_animation_components": 25361
+      "animations": 116,
+      "corrected_animation_components": 22014
     },
     {
       "file": "gemini-arms.bbmodel",
       "elements": 10,
-      "animations": 1,
-      "corrected_animation_components": 392
+      "animations": 8,
+      "corrected_animation_components": 16
     }
   ],
   "files": [
     {
       "name": "gemini.zip",
-      "bytes": 511554,
-      "sha256": "518aa992d224ccf8932680c858b5e85ce2fbdac80beab5bb76481b3b78eaadeb"
+      "bytes": 520021,
+      "sha256": "d0cb139e8af2316aad8267567c8e94d4a73b7865ad070f1adafc5cf9246adeaf"
     },
     {
       "name": "gemini.bbmodel",
-      "bytes": 13072075,
-      "sha256": "1b037afa2393f86b93fb721bc490a878f1965e7ce255f0f47a3ed7bc19039a06"
+      "bytes": 12624992,
+      "sha256": "962647f647829253e40d86975a2f519b9de6d69f93ec5581709742e7737726fb"
     },
     {
       "name": "gemini-base.bbmodel",
-      "bytes": 13073129,
-      "sha256": "67b95849808635a6c06adf86d884d376845bdae53cc04802e44865b2e3463929"
+      "bytes": 12626046,
+      "sha256": "05836152413f5e8ab19c8163425c6c27ea2b59a73612281219f4c79802c862be"
     },
     {
       "name": "gemini-arms.bbmodel",
-      "bytes": 187164,
-      "sha256": "fccaaf1de2c05bb51600c0468a9ab65deb4b28f2ef98d44b36693f73273f5ff2"
+      "bytes": 113504,
+      "sha256": "2b74056406725aecbf0ca48092d3fd61acbc133554078df43ca9b0f996005251"
     }
   ],
   "input_sha256": {
-    "animations/arm.animation.json": "8edc4bdb0c65364b6928757ea6770dac285332b3ffa92ec3436a779e61942d9f",
+    "animations/arm.animation.json": "0f8ca6bb5cfa230ec7754a089cce0e1b4d5bb0c9c7728ed8b59eb19eec849fc3",
     "animations/extra.animation.json": "19e253e2e12f471623a763c69815574e93ceb3d3fe387f28691b5d44becaabf4",
-    "animations/fp.arm.animation.json": "b8acacfc24f83361b1342d2ab0953b99cc798acf163fdb239e13b1f3b078a964",
-    "animations/main.animation.json": "79c14a003cf2e88356d8d72ef45a6c53246614a24cfee85a97f7753501065cb7",
-    "lang/en_us.json": "87df1d1ee4a3e538df70f0087a9db898ebe082742e9442bba6a6827a4b71b957",
-    "lang/zh_cn.json": "3fab584c320ce667f08f7e353111f12cd1946e6315e1e713e0326020a221bc79",
+    "animations/fp.arm.animation.json": "481835b08683827b201b4c708ce3481170d89b9407c3f804947a325116949128",
+    "animations/main.animation.json": "23ce8069f7be3804fdf03bf7d53d02bf74746fea0736b158a9bb9903e2b024bb",
+    "lang/en_us.json": "35c91b8abffcf4243f45c551178ec04a3144f8142451e2bfd2231d4083ab329d",
+    "lang/zh_cn.json": "2f29d35b3267657045ff119aeca56d5e52cc9972af51224181d66455d823b8ef",
     "models/arm.json": "01c475b394ba3a7c757be273d9829284bb0f03319c1eb171278c9e3761f4e724",
     "models/main.json": "c647d34e2bbc6a4120caab7f85e507ed9416aa383b6805d0549e70f22ada91b6",
     "textures/base.png": "ab5ff059ef4d2020bfd7667f29ea1354453dd0552538851e64e2755622e2346b",
     "textures/pixel.png": "9c0f94f31659a61129db2bb6020c0978066ee7f6a21b29a295c9d183fc99178b",
-    "ysm.json": "456ef9e07484c55515658784799218b0a7bbf1c10104c85d183149cb50a14fda"
+    "ysm.json": "7843ee4c1522a46db9aafafaa39a4e960be1e48200a9df3efeba450b80631f75"
   },
   "coordinate_reference": "https://github.com/JannisX11/blockbench/blob/master/js/formats/bedrock/bedrock_animation.js"
 }

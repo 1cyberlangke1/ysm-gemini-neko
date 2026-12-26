@@ -1,22 +1,38 @@
-"""输入 gemini 骨架，输出原创基础动作、表情轮盘、持物与第一人称动画及清单喵。"""
+"""输入 gemini 骨架，重定向 YSM 官方默认动作并输出专属轮盘动作、持物、第一人称动画及清单喵。"""
 from __future__ import annotations
 
-import copy
 import json
 import math
 import sys
 from pathlib import Path
 
 import numpy as np
-from ysm_engine.renderer import BedrockScene
+from ysm_engine.renderer import BedrockScene, evaluate_animation
 
 WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 sys.path.insert(0,str(WORK))
+from default_animations import (
+    GROUNDED_MAIN_CLIPS,
+    STAR_VISIBILITY,
+    apply_runtime_overrides,
+    close_loop_seams,
+    load_default_templates,
+    retarget_animation_set,
+    set_centered_gui,
+    shift_root_y,
+)
 from motion_geometry import PoseGeometry
 PACK=ROOT/"models/gemini"
 TAU=math.tau
 EXTRA_NAMES={"extra0":"叉腰 · 杂鱼～","extra1":"歪头 · 你就这？","extra2":"眨眼 · 略略","extra3":"捂嘴 · 偷笑","extra4":"得意 · 摇摆","extra5":"挥手 · 招呼","extra6":"抱臂 · 不服","extra7":"转身 · 展示","extra8":"蹲下 · 观察"}
+SETTINGS_ID="gemini_settings"
+ROULETTE_LABELS={**EXTRA_NAMES,"extra9":"设置 · 头饰开关"}
+ROULETTE_ENTRIES={**EXTRA_NAMES,"extra9":f"#{SETTINGS_ID}"}
+AUTHORS=[
+    {"name":"GPT-6-Astra","role":"模型 / 贴图 / 骨骼 / 动画","comment":"按三视图与表情参考制作 gemini，并适配官方默认动作"},
+    {"name":"deepseek v4.1 flash","role":"动画 / 协作","comment":"协助默认动作接入、轮盘设置与收尾校验"},
+]
 
 
 def _r(x=0,y=0,z=0):
@@ -47,35 +63,6 @@ def _smug(t=0):
     return _face({"Waist":_r(0,0,-3+.4*s),"Body":_r(-1,0,3+1.2*s),"AllHead":_r(-3,-4,-8+1.4*s),"RightLeg":_r(0,0,3-.4*s),"LeftLeg":_r(-4,0,1),"LeftLowerLeg":_r(5),"LeftFoot":_r(-1),"RightArm":_r(-5,-5,22),"RightForeArm":_r(-12,-5,-61),"RightHand":_r(0,0,5),"LeftArm":_r(-9,6,-17),"LeftForeArm":_r(-7,7,58),"LeftHand":_r(0,0,-4),"EarRight":_r(0,0,-1.5*s),"EarLeft":_r(0,0,1.2*s),"DrawstringRight":_r(-.4-.3*s),"DrawstringLeft":_r(-.4+.3*s),"DrawstringRightLower":_r(-.6-.4*math.sin(t*TAU/4-.4)),"DrawstringLeftLower":_r(-.6+.4*math.sin(t*TAU/4-.4))},mouth="Taunt")
 
 
-def _idle(t):
-    """输入时间，输出脚底不漂移的轻微呼吸和半睁眼待机动作喵。"""
-    s=math.sin(TAU*t/4)
-    return {"Body":_r(.5*s,0,.45*s),"AllHead":_r(-.4*s,0,-1.2+.35*s),"RightArm":_r(1.1*s,0,.5*s),"LeftArm":_r(.9*s,0,-.5*s),"RightForeArm":_r(-2-.7*s),"LeftForeArm":_r(-2-.7*s),"DrawstringRight":_r(-.4-.25*s),"DrawstringLeft":_r(-.4+.25*s),"DrawstringRightLower":_r(-.5-.4*math.sin(TAU*t/4-.6)),"DrawstringLeftLower":_r(-.5+.4*math.sin(TAU*t/4-.6))}
-
-
-def _gait(t,period=.95,run=False,crouch=False):
-    """输入步态相位，输出对摆髋肩、屈膝及足部补偿；触地高度在烘焙阶段精确求解喵。"""
-    phase=TAU*t/period
-    a=42 if run else (17 if crouch else 25)
-    pose={"Body":_r(15 if crouch else (8 if run else 2.0),-1.5*math.sin(phase),.6*math.sin(phase)),"AllHead":_r(-12 if crouch else (-6 if run else -1),0,-.4*math.sin(phase)),"Waist":_r(-12 if crouch else 0,1.2*math.sin(phase),0)}
-    for side,offset,sign in (("Right",0,1),("Left",math.pi,-1)):
-        s=math.sin(phase+offset)
-        hip=a*s+(-23 if crouch else 0)
-        knee=(46 if run else 25)*max(0,s)+(45 if crouch else 1)
-        pose[side+"Leg"]=_r(hip,0,sign*.8)
-        pose[side+"LowerLeg"]=_r(knee)
-        pose[side+"Foot"]=_r(-hip-knee)
-        pose[side+"Arm"]=_r(-a*.7*s-(8 if crouch else 0),0,sign*(3 if run else 1))
-        pose[side+"ForeArm"]=_r(-(28 if run else 5)-7*max(0,-s))
-        lag=phase+offset-.65
-        pose["Drawstring"+side]=_r(-(1.8 if run else .9)-(1.6 if run else .8)*math.sin(lag),0,sign*.35*math.cos(lag))
-        pose["Drawstring"+side+"Lower"]=_r(-(2.2 if run else 1.1)-(1.8 if run else .9)*math.sin(lag-.7),0,sign*.4*math.cos(lag-.55))
-        pose["Hair"+side]=_r(.85*math.sin(lag-.2),0,sign*.35*math.cos(lag-.15))
-        pose["Ear"+side]=_r(0,0,sign*.55*math.sin(phase-.25))
-    pose["HoodieHem"]=_r(-4 if crouch else 2.3*abs(math.sin(phase)))
-    return pose
-
-
 def _crouch(t=0):
     """输出双膝屈曲的下蹲姿势，身体前倾与头部反向补偿保持视线喵。"""
     pose={"Waist":_r(-10),"Body":_r(24),"AllHead":_r(-17,0,-2),"HoodieHem":_r(-8),"RightLeg":_r(-32,0,1),"LeftLeg":_r(-32,0,-1),"RightLowerLeg":_r(60),"LeftLowerLeg":_r(60),"RightFoot":_r(-18),"LeftFoot":_r(-18),"RightArm":_r(-24,0,4),"LeftArm":_r(-24,0,-4),"RightForeArm":_r(-25),"LeftForeArm":_r(-25)}
@@ -83,48 +70,6 @@ def _crouch(t=0):
         pose["Drawstring"+side]=_r(-2.5)
         pose["Drawstring"+side+"Lower"]=_r(-1.6)
     return pose
-
-
-def _sit(t=0,spread=0):
-    """输出有膝踝关节的坐姿，用于坐下、船和骑乘，保持腿部真实长度喵。"""
-    return {"Body":_r(-2+math.sin(TAU*t/3)*.4),"RightLeg":_r(-85,spread,4+spread*.25),"LeftLeg":_r(-85,-spread,-4-spread*.25),"RightLowerLeg":_r(87),"LeftLowerLeg":_r(87),"RightFoot":_r(-2),"LeftFoot":_r(-2),"RightArm":_r(-21,0,1),"LeftArm":_r(-21,0,-1),"RightForeArm":_r(-36),"LeftForeArm":_r(-36),"HoodieHem":_r(-7)}
-
-
-def _swim(t,standing=False,crawl=False):
-    """输出左右错相划水或贴地爬行动作，避免同时收拢双腿喵。"""
-    s=math.sin(TAU*t/1.2); c=math.cos(TAU*t/1.2)
-    pose={"All":_r(0 if standing else 90),"AllHead":_r(-12 if standing else -38),"RightArm":_r(-38 if standing else -135+24*s,0,14+7*c),"LeftArm":_r(-38 if standing else -135-24*s,0,-14-7*c),"RightForeArm":_r(-12-13*max(0,s)),"LeftForeArm":_r(-12-13*max(0,-s)),"RightLeg":_r(15*s),"LeftLeg":_r(-15*s),"RightLowerLeg":_r(10*max(0,s)),"LeftLowerLeg":_r(10*max(0,-s)),"HoodieHem":_r(2*s)}
-    if not standing:
-        # 参考默认模型的 Root 旋转+平移语义，使水平姿态围绕玩家中心而非脚底伸向远处喵。
-        pose["All"]["position"]=[0,4.5,12.8]
-    if crawl:
-        pose["RightArm"]=_r(-100+22*s,0,20)
-        pose["LeftArm"]=_r(-100-22*s,0,-20)
-        pose["RightLeg"]=_r(23*s,0,4); pose["LeftLeg"]=_r(-23*s,0,-4)
-    return pose
-
-
-def _fly(t,elytra=False):
-    """输出悬空或鞘翅姿态，整体身体方向服从游戏状态，不额外翻转整个人物喵。"""
-    s=math.sin(TAU*t/2)
-    pose={"Body":_r(10 if not elytra else 4),"AllHead":_r(-8 if not elytra else -30),"RightArm":_r(15 if not elytra else 10,0,10+2*s),"LeftArm":_r(15 if not elytra else 10,0,-10-2*s),"RightLeg":_r(9 if not elytra else 0,0,2),"LeftLeg":_r(17 if not elytra else 0,0,-2),"RightLowerLeg":_r(12 if not elytra else 3),"LeftLowerLeg":_r(16 if not elytra else 3)}
-    if elytra:
-        pose["All"]={"rotation":[90,0,0],"position":[0,6,12.8]}
-    return pose
-
-
-def _ladder(t,moving=True):
-    """输出对侧手脚交替攀爬，肘膝与手掌靠近梯面喵。"""
-    s=math.sin(TAU*t/1.2) if moving else 0
-    return {"Body":_r(5),"AllHead":_r(-12),"RightArm":_r(-128+25*s,0,8),"LeftArm":_r(-128-25*s,0,-8),"RightForeArm":_r(-20),"LeftForeArm":_r(-20),"RightLeg":_r(-22-18*s),"LeftLeg":_r(-22+18*s),"RightLowerLeg":_r(35+18*s),"LeftLowerLeg":_r(35-18*s)}
-
-
-def _attack(t,side="Right",use=False):
-    """输出带起手、挥落与回收的单次手部动作，不修改无关手的动画喵。"""
-    phase=min(1,max(0,t/.42))
-    swing=math.sin(math.pi*phase)
-    sign=1 if side=="Right" else -1
-    return {side+"Arm":_r(-68*swing if use else -100*swing,sign*12*swing,sign*8*swing),side+"ForeArm":_r(-28*swing),side+"Hand":_r(-8*swing)}
 
 
 def _extra(t,index):
@@ -175,8 +120,8 @@ def _extra(t,index):
 
 
 def _as_pose(raw):
-    """将关键帧字典转为上游渲染器接受的向量，仅用于烘焙数值姿态喵。"""
-    return {b:{"rotation":np.array(v.get("rotation",[0,0,0]),dtype=float),"position":np.array(v.get("position",[0,0,0]),dtype=float),"scale":np.ones(3)} for b,v in raw.items()}
+    """将关键帧字典转为上游渲染器接受的向量，保留缩放并用于真实网格测量喵。"""
+    return {b:{"rotation":np.array(v.get("rotation",[0,0,0]),dtype=float),"position":np.array(v.get("position",[0,0,0]),dtype=float),"scale":np.array(v.get("scale",[1,1,1]),dtype=float)} for b,v in raw.items()}
 
 
 def _bake(scene,fn,length,loop=True,ground=False,fps=12):
@@ -218,49 +163,208 @@ def _write(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
+def _ground_clip(scene,clip,name):
+    """输入重定向后的剪辑，采样真实网格最低点并平移 All，使着地状态脚底贴地喵。"""
+    length=float(clip.get("animation_length") or 0.0)
+    if length<=1e-6:
+        samples=[0.0]
+    else:
+        count=max(24,math.ceil(length*24))
+        samples=[length*i/count for i in range(count+1)]
+    holder={"animations":{name:clip}}
+    lowest=float("inf")
+    for t in samples:
+        pose=evaluate_animation(holder,name,t)
+        low,_=scene.bounds(_as_pose(pose))
+        lowest=min(lowest,float(low[1]))
+    if not math.isfinite(lowest):
+        raise ValueError(f"{name} 无法求出有效最低点喵")
+    shift_root_y(clip,-lowest)
+
+
+def _center_gui(scene,clip):
+    """输入 gui 剪辑，按 gemini 真实包围盒计算缩放 2 倍后的居中位移喵。"""
+    low,high=scene.bounds(_as_pose({"Waist":{"scale":[2,2,2]}}))
+    center=(low+high)*0.5
+    set_centered_gui(clip,(-center).tolist(),2.0)
+
+
+def _lang_entries(language: str) -> dict:
+    """输入语言代码，输出 gemini 作者、轮盘动作与头饰设置的本地化键值喵。"""
+    if language=="zh_cn":
+        return {
+            "metadata.name":"gemini",
+            "metadata.tips":"1.6 blocks · 黑色猫耳连帽衫\n彩虹像素星 / base 蓝紫星两种材质可选\nYSM 默认基础动作 + 九组专属轮盘动作\n轮盘设置可切换星形头饰显示",
+            "metadata.authors.0.name":"GPT-6-Astra",
+            "metadata.authors.0.role":"模型 / 贴图 / 骨骼 / 动画",
+            "metadata.authors.0.comment":"按三视图与表情参考制作 gemini，并适配官方默认动作",
+            "metadata.authors.1.name":"deepseek v4.1 flash",
+            "metadata.authors.1.role":"动画 / 协作",
+            "metadata.authors.1.comment":"协助默认动作接入、轮盘设置与收尾校验",
+            **{f"properties.extra_animation.{key}":value for key,value in ROULETTE_LABELS.items()},
+            "properties.extra_animation_buttons.gemini_settings.config_forms.0.title":"显示星形发饰",
+            "properties.extra_animation_buttons.gemini_settings.config_forms.0.description":"显示或隐藏头顶的像素星形头饰",
+            "files.player.texture.pixel":"像素参考 · 彩虹星",
+            "files.player.texture.base":"base 原版 · 蓝紫星",
+        }
+    return {
+        "metadata.name":"gemini",
+        "metadata.tips":"1.6 blocks · Black cat-ear hoodie\nRainbow pixel star / Original blue-violet star\nYSM default base actions + nine custom roulette actions\nRoulette settings can toggle the star headdress",
+        "metadata.authors.0.name":"GPT-6-Astra",
+        "metadata.authors.0.role":"Model / Texture / Rig / Animation",
+        "metadata.authors.0.comment":"Built gemini from the reference views and adapted the official default animations",
+        "metadata.authors.1.name":"deepseek v4.1 flash",
+        "metadata.authors.1.role":"Animation / Collaboration",
+        "metadata.authors.1.comment":"Helped integrate the default actions, roulette setting, and final checks",
+        **{
+            f"properties.extra_animation.{key}":(
+                "Settings · Star headdress toggle" if key=="extra9" else
+                {
+                    "extra0":"Hands on hips · Zako~",
+                    "extra1":"Head tilt · Is that all?",
+                    "extra2":"Wink · Bleh",
+                    "extra3":"Cover mouth · Giggle",
+                    "extra4":"Smug sway",
+                    "extra5":"Wave · Greeting",
+                    "extra6":"Arms crossed · Pout",
+                    "extra7":"Turnaround · Showcase",
+                    "extra8":"Crouch · Observe",
+                }[key]
+            )
+            for key in ROULETTE_ENTRIES
+        },
+        "properties.extra_animation_buttons.gemini_settings.config_forms.0.title":"Show star headdress",
+        "properties.extra_animation_buttons.gemini_settings.config_forms.0.description":"Show or hide the pixel star ornament on the hood",
+        "files.player.texture.pixel":"Pixel reference · Rainbow star",
+        "files.player.texture.base":"Original base · Blue-violet star",
+    }
+
+
+def _apply_first_person_animations(fp: dict) -> None:
+    """输入官方空 fp.arm 模板，写入仅驱动左右手臂子树的待机、步态与惯性叠加动画喵。"""
+    breath = "math.sin(q.life_time*90)"
+    step = "math.sin(q.life_time*720)"
+    move = "math.clamp(q.ground_speed/8,0,1)"
+    fall = "math.clamp(q.vertical_speed/8,-1,1)"
+    yaw = "math.clamp(q.yaw_speed/90,-1,1)"
+    fp["animations"]["parallel0"]={
+        "loop":True,
+        "bones":{
+            "RightArm":{"rotation":[f"0.45*{breath}+4.2*{move}*{step}-0.8*{fall}",0,f"0.25*math.sin(q.life_time*90+35)-0.8*{yaw}"]},
+            "LeftArm":{"rotation":[f"0.45*{breath}-4.2*{move}*{step}-0.8*{fall}",0,f"-0.25*math.sin(q.life_time*90+35)-0.8*{yaw}"]},
+        },
+    }
+    fp["animations"]["parallel1"]={
+        "loop":True,
+        "bones":{
+            "RightForeArm":{"rotation":[f"-1.1-0.6*{breath}-2.0*{move}*math.max(0,{step})",0,0]},
+            "LeftForeArm":{"rotation":[f"-1.1+0.6*{breath}-2.0*{move}*math.max(0,-{step})",0,0]},
+            "RightElbowFabric":{"rotation":[f"-0.55-0.3*{breath}-1.0*{move}*math.max(0,{step})",0,0]},
+            "LeftElbowFabric":{"rotation":[f"-0.55+0.3*{breath}-1.0*{move}*math.max(0,-{step})",0,0]},
+            "RightHand":{"rotation":[f"0.3*{breath}+0.8*{move}*{step}",0,0]},
+            "LeftHand":{"rotation":[f"-0.3*{breath}-0.8*{move}*{step}",0,0]},
+        },
+    }
+    for index in range(2,8):
+        fp["animations"][f"parallel{index}"]={"loop":True,"bones":{}}
+
+
 def build() -> None:
-    """创建全部动画及清单；资源名称、作者、双色材质和缩放都来自用户目标喵。"""
+    """输入 gemini 几何与官方默认模板，输出重定向基础动作、专属轮盘动作及完整清单喵。"""
     scene=PoseGeometry(BedrockScene(PACK/"models/main.json",PACK/"textures/pixel.png"))
-    main={"empty":{"loop":True,"animation_length":1,"bones":{}}}
-    specs={"idle":(_idle,4,True,True),"gui":(_smug,4,True,True),"walk":(lambda t:_gait(t),.95,True,True),"run":(lambda t:_gait(t,.62,True),.62,True,True),"sneaking":(_crouch,3,True,True),"sneak":(lambda t:_gait(t,1.2,False,True),1.2,True,True),"sit":(_sit,3,True,False),"boat":(lambda t:_sit(t,4),3,True,False),"ride":(lambda t:_sit(t,20),3,True,False),"ride_pig":(lambda t:_sit(t,25),3,True,False),"swim":(_swim,1.2,True,False),"swim_stand":(lambda t:_swim(t,True),1.2,True,True),"climb":(lambda t:_swim(t,crawl=True),1.2,True,True),"climbing":(lambda t:_swim(0,crawl=True),1.2,True,True),"fly":(_fly,2,True,False),"elytra_fly":(lambda t:_fly(t,True),2,True,False),"ladder_up":(_ladder,1.2,True,False),"ladder_down":(lambda t:_ladder(1.2-t),1.2,True,False),"ladder_stillness":(lambda t:_ladder(t,False),1.2,True,False),"swing_hand":(lambda t:_attack(t),.42,False,False),"swing_offhand":(lambda t:_attack(t,"Left"),.42,False,False),"use_mainhand":(lambda t:_attack(t,use=True),.42,False,False),"use_offhand":(lambda t:_attack(t,"Left",True),.42,False,False)}
-    for name,(fn,duration,loop,ground) in specs.items():
-        main[name]=_bake(scene,fn,duration,loop,ground)
-    main["jump"]=_bake(scene,lambda t:{"Body":_r(-2+3*math.sin(t*TAU)),"RightLeg":_r(-17,0,2),"LeftLeg":_r(13,0,-2),"RightLowerLeg":_r(22),"LeftLowerLeg":_r(28),"RightArm":_r(-15,0,10),"LeftArm":_r(-15,0,-10)},1,True)
-    # Minecraft 已处理床上整体方向，睡眠只收肢体与闭眼，不叠加 90 度旋转喵。
-    main["sleep"]=_bake(scene,lambda t:_face({"RightArm":_r(0,0,-5),"LeftArm":_r(0,0,5),"AllHead":_r(0,-7,0),"RightForeArm":_r(-4),"LeftForeArm":_r(-4)},wink="Both"),4,True)
-    main["attacked"]=_bake(scene,lambda t:_face({"Body":_r(-10*math.sin(math.pi*t/.4),0,3*math.sin(math.pi*t/.4)),"AllHead":_r(-6*math.sin(math.pi*t/.4)),"RightArm":_r(-12*math.sin(math.pi*t/.4),0,4),"LeftArm":_r(-12*math.sin(math.pi*t/.4),0,-4)},mouth="Open"),.4,False)
-    main["death"]=_bake(scene,lambda t:_face({"Body":_r(min(1,t)*20),"AllHead":_r(min(1,t)*18),"RightLowerLeg":_r(20*t),"LeftLowerLeg":_r(16*t),"RightArm":_r(4,0,8*t),"LeftArm":_r(4,0,-8*t)},wink="Both"),1,"hold_on_last_frame")
-    main["riptide"]=_bake(scene,lambda t:{"RightArm":_r(-160,0,7),"LeftArm":_r(-160,0,-7),"RightLeg":_r(0,0,-2),"LeftLeg":_r(0,0,2),"AllHead":_r(-8)},1,True)
-    main["pre_parallel0"]={"loop":True,"animation_length":4.8,"bones":{eye:{"position":{"0":[0,0,0],"3.8":[0,0,0],"3.85":[0,0,-.42],"3.97":[0,0,-.42],"4.02":[0,0,0],"4.8":[0,0,0]}} for eye in ("EyeRightClosed","EyeLeftClosed")}}
-    main["parallel0"]=_bake(scene,lambda t:{"HairRightWind":_r(.45*math.sin(TAU*t/3-.4),0,.3*math.sin(TAU*t/3)),"HairLeftWind":_r(.45*math.sin(TAU*t/3-.7),0,-.3*math.sin(TAU*t/3)),"EarRightWind":_r(0,.5*math.sin(TAU*t/3),0),"EarLeftWind":_r(0,-.5*math.sin(TAU*t/3),0)},3,True)
-    runtime={"Head":{"rotation":["(query.is_sleeping || ctrl.playing_extra_animation) ? 0 : math.clamp(ysm.head_pitch,-30,30)","(query.is_sleeping || ctrl.playing_extra_animation) ? 0 : math.clamp(ysm.head_yaw,-50,50)",0]}}
-    for side,sign in (("Right",1),("Left",-1)):
-        key=side.lower()
-        runtime["Drawstring"+side+"Physics"]={"rotation":[f"math.clamp(ysm.second_order('gemini_cord_{key}_pitch',-ysm.ground_speed2*0.65,2.7,0.7,0),-3,0)",0,f"math.clamp(ysm.second_order('gemini_cord_{key}_roll',ysm.input_horizontal*{sign*0.45},2.9,0.75,0),-0.45,0.45)"]}
-    # 实时弹簧放在独立父骨上，与烘焙步态相加；负俯仰限制使自由绳段只向胸前外侧摆动喵。
-    main["parallel1"]={"loop":True,"animation_length":1,"bones":runtime}
+    geometry=json.loads((PACK/"models/main.json").read_text(encoding="utf-8"))
+    target_bones={bone["name"] for bone in geometry["minecraft:geometry"][0]["bones"]}
+    default_main,default_arm,default_fp=load_default_templates()
+    main=retarget_animation_set(default_main,target_bones)
+    close_loop_seams(main["animations"])
+    apply_runtime_overrides(main["animations"])
+    _center_gui(scene,main["animations"]["gui"])
+    for clip_name in sorted(GROUNDED_MAIN_CLIPS):
+        if clip_name in main["animations"]:
+            _ground_clip(scene,main["animations"][clip_name],clip_name)
+    arms=retarget_animation_set(default_arm,target_bones)
+    close_loop_seams(arms["animations"])
+    fp=retarget_animation_set(default_fp,target_bones)
+    close_loop_seams(fp["animations"])
+    _apply_first_person_animations(fp)
     extras={}
     for i,name in enumerate(EXTRA_NAMES):
         duration=6 if i==7 else 4
         extras[name]=_bake(scene,lambda t,i=i:_extra(t,i),duration,True,True)
-    arms={}
-    for side,hand,sgn in (("Right","mainhand",1),("Left","offhand",-1)):
-        for kind in ("eat","drink","sword","axe","pickaxe","shovel","hoe","shield","bow","crossbow","spear","spyglass"):
-            arms[f"hold_{hand}:{kind}"]=_bake(scene,lambda t,s=side,g=sgn:{s+"Arm":_r(-12,0,-g*3),s+"ForeArm":_r(-7),s+"Hand":_r(0,0,g*2)},1,True)
-        for kind in ("eat","drink"):
-            arms[f"use_{hand}:{kind}"]=_bake(scene,lambda t,s=side,g=sgn:{s+"Arm":_r(-36,14*g,-g*12),s+"ForeArm":_r(-88+4*math.sin(TAU*t/.4),g*12,0),s+"Hand":_r(-8)},.4,True)
-        arms[f"use_{hand}:shield"]=_bake(scene,lambda t,s=side,g=sgn:{s+"Arm":_r(-28,g*28,-g*14),s+"ForeArm":_r(-60),s+"Hand":_r(0,g*15,0)},1,True)
-        arms[f"use_{hand}:bow"]=_bake(scene,lambda t,g=sgn:{"RightArm":_r(-80,12*g,-8),"RightForeArm":_r(-18,16*g,0),"LeftArm":_r(-85,-25*g,8),"LeftForeArm":_r(-52,-15*g,0)},1,True)
-        arms[f"use_{hand}:crossbow"]=copy.deepcopy(arms[f"use_{hand}:bow"])
-        arms[f"use_{hand}:spear"]=_bake(scene,lambda t,s=side,g=sgn:{s+"Arm":_r(-155,g*10,g*4),s+"ForeArm":_r(-20)},1,True)
-    fp={"parallel0":_bake(scene,lambda t:{"RightForeArm":_r(.6*math.sin(TAU*t/4)),"LeftForeArm":_r(-.6*math.sin(TAU*t/4))},4,True)}
-    for filename,animations in (("main",main),("extra",extras),("arm",arms),("fp.arm",fp)):
-        _write(PACK/f"animations/{filename}.animation.json",{"format_version":"1.8.0","animations":animations})
-    manifest={"spec":2,"metadata":{"name":"gemini","tips":"1.6 blocks · 黑色猫耳连帽衫\n彩虹像素星 / base 蓝紫星两种材质可选\n叉腰坏笑、歪头、眨眼、偷笑、摇摆等九组专属动作","license":{"type":"Custom","desc":"按用户提供的角色参考制作；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"},"authors":[{"name":"GPT-6-Astra","role":"模型 / 贴图 / 骨骼 / 动画","comment":"按三视图与表情参考制作 gemini"}]},"properties":{"height_scale":1.0,"width_scale":1.0,"preview_animation":"gui","default_texture":"pixel","extra_animation":EXTRA_NAMES},"files":{"player":{"model":{"main":"models/main.json","arm":"models/arm.json"},"animation":{"main":"animations/main.animation.json","arm":"animations/arm.animation.json","extra":"animations/extra.animation.json","fp_arm":"animations/fp.arm.animation.json"},"texture":["textures/pixel.png","textures/base.png"]},"language_path":"lang"}}
+    extra_file={"format_version":"1.8.0","animations":extras}
+    for filename,payload in (("main",main),("extra",extra_file),("arm",arms),("fp.arm",fp)):
+        _write(PACK/f"animations/{filename}.animation.json",payload)
+    settings_button={
+        "id":SETTINGS_ID,
+        "name":"设置",
+        "config_forms":[{
+            "type":"checkbox",
+            "title":"显示星形发饰",
+            "description":"显示或隐藏头顶的像素星形头饰",
+            "value":"v.roaming.gemini_star_headdress",
+        }],
+    }
+    manifest={
+        "spec":2,
+        "metadata":{
+            "name":"gemini",
+            "tips":"1.6 blocks · 黑色猫耳连帽衫\n彩虹像素星 / base 蓝紫星两种材质可选\nYSM 默认基础动作 + 九组专属轮盘动作\n轮盘设置可切换星形头饰显示",
+            "license":{
+                "type":"Custom",
+                "desc":"按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。",
+            },
+            "authors":AUTHORS,
+        },
+        "properties":{
+            "height_scale":1.0,
+            "width_scale":1.0,
+            "preview_animation":"gui",
+            "default_texture":"pixel",
+            "extra_animation":ROULETTE_ENTRIES,
+            "extra_animation_buttons":[settings_button],
+            "extra_animation_classify":[],
+        },
+        "files":{
+            "player":{
+                "model":{"main":"models/main.json","arm":"models/arm.json"},
+                "animation":{
+                    "main":"animations/main.animation.json",
+                    "arm":"animations/arm.animation.json",
+                    "extra":"animations/extra.animation.json",
+                    "fp_arm":"animations/fp.arm.animation.json",
+                },
+                "texture":["textures/pixel.png","textures/base.png"],
+            },
+            "language_path":"lang",
+        },
+    }
     _write(PACK/"ysm.json",manifest)
-    _write(PACK/"lang/zh_cn.json",{"metadata.name":"gemini","texture.pixel":"像素参考 · 彩虹星","texture.base":"base 原版 · 蓝紫星"})
-    _write(PACK/"lang/en_us.json",{"metadata.name":"gemini","texture.pixel":"Pixel rainbow star","texture.base":"Original blue-violet star"})
-    report={"main":len(main),"extra":len(extras),"arm":len(arms),"first_person":len(fp),"extra_names":EXTRA_NAMES,"grounding":"Baked from deformed mesh bounds","runtime_expressions":6,"runtime_note":"Head tracking and independent second-order drawstring parent bones. Runtime expressions require game verification; offline poses only show the numeric gait layer."}
+    _write(PACK/"lang/zh_cn.json",_lang_entries("zh_cn"))
+    _write(PACK/"lang/en_us.json",_lang_entries("en_us"))
+    report={
+        "main":len(main["animations"]),
+        "extra":len(extras),
+        "arm":len(arms["animations"]),
+        "first_person":len(fp["animations"]),
+        "extra_names":EXTRA_NAMES,
+        "roulette":ROULETTE_ENTRIES,
+        "roulette_labels":ROULETTE_LABELS,
+        "settings_button":settings_button,
+        "authors":AUTHORS,
+        "default_template":{
+            "source":"YSM builtin/default animations",
+            "license":"CC0",
+            "directory":"gemini/work/templates/ysm-default",
+            "main_clips":len(default_main["animations"]),
+            "arm_clips":len(default_arm["animations"]),
+            "first_person_clips":len(default_fp["animations"]),
+        },
+        "grounding":"Retargeted default clips aligned from deformed mesh bounds",
+        "star_toggle":STAR_VISIBILITY,
+        "first_person_overlay":"Idle breathing, ground-speed arm swing, vertical-speed lag and yaw inertia on LeftArm/RightArm subtrees",
+        "runtime_expressions":7,
+        "runtime_note":"Default actions are retargeted from the official CC0 template; head tracking, star toggle, and independent second-order drawstring parent bones remain runtime expressions requiring game verification.",
+    }
     _write(WORK/"reports/animation_inventory.json",report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
