@@ -1,0 +1,20 @@
+{
+  "main": 32,
+  "extra": 9,
+  "arm": 36,
+  "first_person": 1,
+  "extra_names": {
+    "extra0": "叉腰 · 杂鱼～",
+    "extra1": "歪头 · 你就这？",
+    "extra2": "眨眼 · 略略",
+    "extra3": "捂嘴 · 偷笑",
+    "extra4": "得意 · 摇摆",
+    "extra5": "挥手 · 招呼",
+    "extra6": "抱臂 · 不服",
+    "extra7": "转身 · 展示",
+    "extra8": "蹲下 · 观察"
+  },
+  "grounding": "Baked from deformed mesh bounds",
+  "runtime_expressions": 6,
+  "runtime_note": "Head tracking and independent second-order drawstring parent bones. Runtime expressions require game verification; offline poses only show the numeric gait layer."
+}

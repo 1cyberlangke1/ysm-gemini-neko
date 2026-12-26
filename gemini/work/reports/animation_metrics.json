@@ -1,0 +1,581 @@
+{
+  "clips": [
+    {
+      "file": "main",
+      "name": "empty",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "idle",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "main",
+      "name": "gui",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "main",
+      "name": "walk",
+      "duration": 0.95,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -0.0030467229928358586,
+      "floor_max_units": -3.103177233308718e-06
+    },
+    {
+      "file": "main",
+      "name": "run",
+      "duration": 0.62,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -0.015687402890150037,
+      "floor_max_units": -3.103177233308718e-06
+    },
+    {
+      "file": "main",
+      "name": "sneaking",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -1.385362920953287e-06,
+      "floor_max_units": -1.385362920953287e-06
+    },
+    {
+      "file": "main",
+      "name": "sneak",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -0.002777698474437429,
+      "floor_max_units": 0.0008844784040801523
+    },
+    {
+      "file": "main",
+      "name": "sit",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "boat",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ride",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ride_pig",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swim",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swim_stand",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "climb",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -0.000704387091978731,
+      "floor_max_units": -8.726001787806581e-08
+    },
+    {
+      "file": "main",
+      "name": "climbing",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -8.726001787806581e-08,
+      "floor_max_units": -8.726001787806581e-08
+    },
+    {
+      "file": "main",
+      "name": "fly",
+      "duration": 2.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "elytra_fly",
+      "duration": 2.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ladder_up",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ladder_down",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "ladder_stillness",
+      "duration": 1.2,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swing_hand",
+      "duration": 0.42,
+      "loop": false,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "swing_offhand",
+      "duration": 0.42,
+      "loop": false,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "use_mainhand",
+      "duration": 0.42,
+      "loop": false,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "use_offhand",
+      "duration": 0.42,
+      "loop": false,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "jump",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "sleep",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "attacked",
+      "duration": 0.4,
+      "loop": false,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "death",
+      "duration": 1.0,
+      "loop": "hold_on_last_frame",
+      "loop_matrix_max_delta": 9.567976294187375
+    },
+    {
+      "file": "main",
+      "name": "riptide",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "pre_parallel0",
+      "duration": 4.8,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "main",
+      "name": "parallel0",
+      "duration": 3.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra0",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra1",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra2",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra3",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra4",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra5",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra6",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra7",
+      "duration": 6.0,
+      "loop": true,
+      "loop_matrix_max_delta": 2.4424906541753444e-15,
+      "floor_min_units": 0.0,
+      "floor_max_units": 0.0
+    },
+    {
+      "file": "extra",
+      "name": "extra8",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0,
+      "floor_min_units": -1.385362920953287e-06,
+      "floor_max_units": -1.385362920953287e-06
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:eat",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:drink",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:sword",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:axe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:pickaxe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:shovel",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:hoe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:shield",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:bow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:crossbow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:spear",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_mainhand:spyglass",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:eat",
+      "duration": 0.4,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:drink",
+      "duration": 0.4,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:shield",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:bow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:crossbow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_mainhand:spear",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:eat",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:drink",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:sword",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:axe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:pickaxe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:shovel",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:hoe",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:shield",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:bow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:crossbow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:spear",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "hold_offhand:spyglass",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:eat",
+      "duration": 0.4,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:drink",
+      "duration": 0.4,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:shield",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:bow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:crossbow",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "arm",
+      "name": "use_offhand:spear",
+      "duration": 1.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    },
+    {
+      "file": "fp.arm",
+      "name": "parallel0",
+      "duration": 4.0,
+      "loop": true,
+      "loop_matrix_max_delta": 0.0
+    }
+  ],
+  "errors": [],
+  "notes": [
+    "Numeric keyframe evaluation; live Minecraft transitions and equipment rendering still require runtime verification."
+  ]
+}

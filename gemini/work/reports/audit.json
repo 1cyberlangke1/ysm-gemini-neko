@@ -1,0 +1,216 @@
+{
+  "status": "degraded",
+  "target": "C:\\Users\\35317\\Desktop\\YSM\\models\\gemini",
+  "mode": "ysm-pack",
+  "counts": {
+    "errors": 0,
+    "warnings": 1,
+    "unverified_molang_channels": 6
+  },
+  "errors": [],
+  "warnings": [
+    "models/main.json: 25 coplanar overlapping face candidate(s) (possible Z-fighting, verify color/order)"
+  ],
+  "degraded_reasons": [
+    "Static Molang checks cannot execute live physics; 6 Molang channel(s) require in-game verification"
+  ],
+  "unverified_molang_channels": [
+    "animations/main.animation.json:parallel1.Head.rotation[0]",
+    "animations/main.animation.json:parallel1.Head.rotation[1]",
+    "animations/main.animation.json:parallel1.DrawstringRightPhysics.rotation[0]",
+    "animations/main.animation.json:parallel1.DrawstringRightPhysics.rotation[2]",
+    "animations/main.animation.json:parallel1.DrawstringLeftPhysics.rotation[0]",
+    "animations/main.animation.json:parallel1.DrawstringLeftPhysics.rotation[2]"
+  ],
+  "details": {
+    "spec": 2,
+    "texture_size": [
+      2048,
+      2048
+    ],
+    "main_model": {
+      "file": "models/main.json",
+      "bones": 72,
+      "cubes": 4322,
+      "zfight_candidates": [
+        {
+          "a": "EarRight[317]",
+          "b": "EarRight[371]",
+          "face": "south",
+          "overlap_area": 0.039,
+          "plane_gap": 0.0008
+        },
+        {
+          "a": "EarLeft[315]",
+          "b": "EarLeft[371]",
+          "face": "south",
+          "overlap_area": 0.039,
+          "plane_gap": 0.0008
+        },
+        {
+          "a": "EarRight[383]",
+          "b": "EarRight[423]",
+          "face": "south",
+          "overlap_area": 0.0507,
+          "plane_gap": 0.0009
+        },
+        {
+          "a": "EarLeft[381]",
+          "b": "EarLeft[423]",
+          "face": "south",
+          "overlap_area": 0.0507,
+          "plane_gap": 0.0009
+        },
+        {
+          "a": "MouthTaunt[1]",
+          "b": "MouthTaunt[0]",
+          "face": "down",
+          "overlap_area": 0.0333,
+          "plane_gap": 0.0082
+        },
+        {
+          "a": "MouthOpen[1]",
+          "b": "MouthTaunt[0]",
+          "face": "down",
+          "overlap_area": 0.0389,
+          "plane_gap": 0.0082
+        },
+        {
+          "a": "MouthOpen[1]",
+          "b": "MouthOpen[0]",
+          "face": "down",
+          "overlap_area": 0.0333,
+          "plane_gap": 0.0082
+        },
+        {
+          "a": "MouthTaunt[0]",
+          "b": "MouthOpen[0]",
+          "face": "down",
+          "overlap_area": 0.0681,
+          "plane_gap": 0.0
+        },
+        {
+          "a": "Hood[215]",
+          "b": "Hood[225]",
+          "face": "up",
+          "overlap_area": 0.9632,
+          "plane_gap": 0.0
+        },
+        {
+          "a": "Hood[215]",
+          "b": "Hood[226]",
+          "face": "up",
+          "overlap_area": 0.9647,
+          "plane_gap": 0.0
+        }
+      ]
+    },
+    "arm_model": {
+      "file": "models/arm.json",
+      "bones": 10,
+      "cubes": 10,
+      "zfight_candidates": []
+    },
+    "animations": [
+      {
+        "file": "animations/main.animation.json",
+        "clips": [
+          "attacked",
+          "boat",
+          "climb",
+          "climbing",
+          "death",
+          "elytra_fly",
+          "empty",
+          "fly",
+          "gui",
+          "idle",
+          "jump",
+          "ladder_down",
+          "ladder_stillness",
+          "ladder_up",
+          "parallel0",
+          "parallel1",
+          "pre_parallel0",
+          "ride",
+          "ride_pig",
+          "riptide",
+          "run",
+          "sit",
+          "sleep",
+          "sneak",
+          "sneaking",
+          "swim",
+          "swim_stand",
+          "swing_hand",
+          "swing_offhand",
+          "use_mainhand",
+          "use_offhand",
+          "walk"
+        ]
+      },
+      {
+        "file": "animations/arm.animation.json",
+        "clips": [
+          "hold_mainhand:axe",
+          "hold_mainhand:bow",
+          "hold_mainhand:crossbow",
+          "hold_mainhand:drink",
+          "hold_mainhand:eat",
+          "hold_mainhand:hoe",
+          "hold_mainhand:pickaxe",
+          "hold_mainhand:shield",
+          "hold_mainhand:shovel",
+          "hold_mainhand:spear",
+          "hold_mainhand:spyglass",
+          "hold_mainhand:sword",
+          "hold_offhand:axe",
+          "hold_offhand:bow",
+          "hold_offhand:crossbow",
+          "hold_offhand:drink",
+          "hold_offhand:eat",
+          "hold_offhand:hoe",
+          "hold_offhand:pickaxe",
+          "hold_offhand:shield",
+          "hold_offhand:shovel",
+          "hold_offhand:spear",
+          "hold_offhand:spyglass",
+          "hold_offhand:sword",
+          "use_mainhand:bow",
+          "use_mainhand:crossbow",
+          "use_mainhand:drink",
+          "use_mainhand:eat",
+          "use_mainhand:shield",
+          "use_mainhand:spear",
+          "use_offhand:bow",
+          "use_offhand:crossbow",
+          "use_offhand:drink",
+          "use_offhand:eat",
+          "use_offhand:shield",
+          "use_offhand:spear"
+        ]
+      },
+      {
+        "file": "animations/extra.animation.json",
+        "clips": [
+          "extra0",
+          "extra1",
+          "extra2",
+          "extra3",
+          "extra4",
+          "extra5",
+          "extra6",
+          "extra7",
+          "extra8"
+        ]
+      },
+      {
+        "file": "animations/fp.arm.animation.json",
+        "clips": [
+          "parallel0"
+        ]
+      }
+    ]
+  },
+  "scope": "Static structure, UV/PNG header, coplanar candidate, and Molang syntax/arity checks; does not execute runtime Molang or live poses."
+}
