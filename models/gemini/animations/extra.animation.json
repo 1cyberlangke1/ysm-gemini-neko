@@ -3643,6 +3643,27 @@
               0
             ]
           }
+        },
+        "BrowLeft": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "BrowRight": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "EyeLidCrease": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
         }
       }
     },
@@ -12872,6 +12893,27 @@
               0
             ]
           }
+        },
+        "BrowLeft": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "BrowRight": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "EyeLidCrease": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
         }
       }
     },
@@ -13368,6 +13410,11 @@
             1.0,
             1.0,
             1.0
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "EyeLeftWhite": {
@@ -13389,6 +13436,11 @@
             1.0,
             1.0,
             1.0
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "EyeRightWhite": {
@@ -14406,6 +14458,41 @@
               "0.14*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))"
             ]
           }
+        },
+        "EyeLeft": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "EyeRight": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "BrowLeft": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "BrowRight": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "EyeLidCrease": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
         }
       }
     },
@@ -15077,6 +15164,11 @@
             1.0,
             1.0,
             1.0
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "EyeLeftWhite": {
@@ -15098,6 +15190,11 @@
             1.0,
             1.0,
             1.0
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "EyeRightWhite": {
@@ -16398,6 +16495,41 @@
               0
             ]
           }
+        },
+        "EyeLeft": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "EyeRight": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "BrowLeft": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "BrowRight": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "EyeLidCrease": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
         }
       }
     },
@@ -20324,6 +20456,11 @@
             0.0,
             0.0,
             0.0
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "BrowLeftAngry": {
@@ -20342,6 +20479,11 @@
         },
         "BrowRight": {
           "scale": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
             0.0,
             0.0,
             0.0
@@ -23220,6 +23362,13 @@
               "0.11*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))"
             ]
           }
+        },
+        "EyeLidCrease": {
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
         }
       }
     },
