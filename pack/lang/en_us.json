@@ -47,5 +47,6 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Off by default; toggles the animated blue-tipped cat tail",
   "properties.extra_animation_buttons.gemini_settings.config_forms.11.title": "Chest Size",
   "properties.extra_animation_buttons.gemini_settings.config_forms.11.description": "Default 0 (unchanged); 0..2 range up to extra-full bust with natural movement physics",
-  "properties.extra_animation.extra15": "Dance"
+  "properties.extra_animation.extra15": "Dance",
+  "properties.extra_animation.extra16": "Kwik Flip"
 }
