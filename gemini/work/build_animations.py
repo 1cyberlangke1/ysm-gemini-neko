@@ -629,9 +629,9 @@ def _polish_seated_and_crouch_clips(animations: dict) -> None:
         for k, r in [("RightLeg",[-90,12,0]),("LeftLeg",[-90,-12,0]),("RightLowerLeg",[12,0,0]),("LeftLowerLeg",[12,0,0]),("RightFoot",[-12,0,0]),("LeftFoot",[-12,0,0]),("RightArm",[-50,32,58]),("LeftArm",[-50,-32,-58]),("RightForeArm",[-22,0,0]),("LeftForeArm",[-22,0,0]),("HoodieHem",[-16,0,0])]: _s(b,k,r)
     if "sit" in animations:
         b = animations["sit"].setdefault("bones", {})
-        b["All"] = {"position": [0, -0.3, 3.2]}
+        b["All"] = {"position": [0, -0.7, 3.2]}
         b["Waist"] = {"position": [0, 0, 0], "rotation": [4, 0, 0]}
-        for k, r in [("HoodieHem",[-18,0,0]),("RightLeg",[-148,12,0]),("LeftLeg",[-148,-12,0]),("RightLowerLeg",[146,0,0]),("LeftLowerLeg",[146,0,0]),("RightFoot",[-18,0,0]),("LeftFoot",[-18,0,0]),("RightArm",[-44,0,-4]),("LeftArm",[-44,0,4]),("RightForeArm",[-40,0,0]),("LeftForeArm",[-40,0,0])]: _s(b,k,r)
+        for k, r in [("HoodieHem",[-18,0,0]),("RightLeg",[-150,12,0]),("LeftLeg",[-150,-12,0]),("RightLowerLeg",[150,0,0]),("LeftLowerLeg",[150,0,0]),("RightFoot",[-22,0,0]),("LeftFoot",[-22,0,0]),("RightArm",[-44,0,-4]),("LeftArm",[-44,0,4]),("RightForeArm",[-40,0,0]),("LeftForeArm",[-40,0,0])]: _s(b,k,r)
     for name in ("sneak", "sneaking"):
         if name in animations:
             b = animations[name].setdefault("bones", {})
