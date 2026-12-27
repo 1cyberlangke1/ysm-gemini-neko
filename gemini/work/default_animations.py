@@ -548,6 +548,11 @@ def apply_runtime_overrides(animations: dict) -> None:
             bone_tracks[channel_name] = copy.deepcopy(value)
 
 
+    p2 = animations.setdefault("parallel2", {"loop": True, "animation_length": 1, "bones": {}})
+    p2["loop"] = True
+    p2["animation_length"] = 1
+    p2.setdefault("bones", {}).update({'All': {'scale': ['math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))', 'math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))', 'math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))']}, 'Body': {'scale': [1, '1/math.max(0.5,1+(v.roaming.gemini_leg_delta??0))', 1]}, 'AllHead': {'scale': ['(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))', '1+(v.roaming.gemini_head_delta??0)', '(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))']}})
+
 def close_loop_seams(animations: dict) -> None:
     """输入动画表，将循环剪辑首尾都存在的关键帧末值对齐首值，消除官方模板的微小接缝喵。"""
     for clip in animations.values():

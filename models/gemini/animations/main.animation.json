@@ -13757,7 +13757,7 @@
         "All": {
           "position": [
             0,
-            -0.7,
+            "7.39-8.09*(math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0))))",
             3.2
           ]
         },
@@ -13812,7 +13812,7 @@
           ],
           "position": [
             0,
-            0.6,
+            "8.64/(math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0))))-8.04",
             0
           ],
           "scale": 1
@@ -14183,7 +14183,7 @@
           ],
           "position": [
             0,
-            -0.4,
+            "7.64-8.04*(math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0))))",
             0.8
           ],
           "scale": 1
@@ -14239,7 +14239,7 @@
           ],
           "position": [
             0,
-            -1.45,
+            "6.65/(math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0))))-8.10",
             3.6
           ],
           "scale": 1
@@ -26066,7 +26066,30 @@
     },
     "parallel2": {
       "loop": true,
-      "bones": {}
+      "animation_length": 1,
+      "bones": {
+        "All": {
+          "scale": [
+            "math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+            "math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
+          ]
+        },
+        "Body": {
+          "scale": [
+            1,
+            "1/math.max(0.5,1+(v.roaming.gemini_leg_delta??0))",
+            1
+          ]
+        },
+        "AllHead": {
+          "scale": [
+            "(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))",
+            "1+(v.roaming.gemini_head_delta??0)",
+            "(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))"
+          ]
+        }
+      }
     },
     "parallel3": {
       "loop": true,

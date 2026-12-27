@@ -31,5 +31,13 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "在蓝紫星（默认）与彩色星之间切换",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星": "蓝紫星（默认）",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星": "彩色星",
-  "files.player.texture.pixel": "gemini"
+  "files.player.texture.pixel": "gemini",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.6.title": "身高调节",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.6.description": "默认 0（1.6 格），向右增高（+0.12 ≈ 1.8 格）、向左变小",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.7.title": "头身比例",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.7.description": "默认 0，向左更修长、向右偏 Q 版大头",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.8.title": "腿长比例",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.8.description": "默认 0，调节腿长且自动贴地不悬空",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.title": "体型宽窄",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "默认 0，调节纤细或圆润体型（头部保持正圆）"
 }

@@ -31,5 +31,13 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Switch between the default blue-violet star and the colorful star",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星": "Blue-violet star (Default)",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星": "Colorful star",
-  "files.player.texture.pixel": "gemini"
+  "files.player.texture.pixel": "gemini",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.6.title": "Height Adjust",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.6.description": "Default 0 (1.6 blocks); +0.12 ≈ 1.8 blocks",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.7.title": "Head Ratio",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.7.description": "Default 0; smaller for taller look, larger for chibi",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.8.title": "Leg Length",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.8.description": "Default 0; auto-grounded leg proportion",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.title": "Body Width",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "Default 0; slim or plush body while keeping head round"
 }

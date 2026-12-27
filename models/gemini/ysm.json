@@ -120,6 +120,42 @@
               "坏笑": "v.roaming.gemini_mouth=5;",
               "流口水": "v.roaming.gemini_mouth=6;"
             }
+          },
+          {
+            "type": "range",
+            "title": "身高调节",
+            "description": "默认 0（1.6 格），向右增高（+0.12 ≈ 1.8 格）、向左变小",
+            "value": "v.roaming.gemini_height_delta",
+            "min": -0.5,
+            "max": 0.6,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "头身比例",
+            "description": "默认 0，向左更修长、向右偏 Q 版大头",
+            "value": "v.roaming.gemini_head_delta",
+            "min": -0.3,
+            "max": 0.4,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "腿长比例",
+            "description": "默认 0，调节腿长且自动贴地不悬空",
+            "value": "v.roaming.gemini_leg_delta",
+            "min": -0.25,
+            "max": 0.3,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "体型宽窄",
+            "description": "默认 0，调节纤细或圆润体型（头部保持正圆）",
+            "value": "v.roaming.gemini_width_delta",
+            "min": -0.25,
+            "max": 0.3,
+            "step": 0.05
           }
         ]
       }
