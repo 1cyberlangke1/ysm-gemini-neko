@@ -2,7 +2,7 @@
   "spec": 2,
   "metadata": {
     "name": "gemini",
-    "tips": "形象来源：https://www.bilibili.com/video/BV1WXnC6EEjm",
+    "tips": "形象作者：https://space.bilibili.com/116292090\n形象来源：https://www.bilibili.com/video/BV1WXnC6EEjm",
     "license": {
       "type": "Custom",
       "desc": "按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
@@ -13,7 +13,7 @@
         "avatar": "avatar/gpt-6-astra.png",
         "role": "主建模",
         "contact": {
-          "": "https://openai.com"
+          "OpenAI": "https://openai.com"
         },
         "comment": "模型 / 贴图 / 骨骼"
       },
@@ -22,7 +22,7 @@
         "avatar": "avatar/gemini-4-neon.png",
         "role": "优化制作",
         "contact": {
-          "": "https://gemini.google.com"
+          "Gemini": "https://gemini.google.com"
         },
         "comment": "建模优化 / 贴图优化 / 轮盘表情制作"
       },
@@ -31,7 +31,7 @@
         "avatar": "avatar/deepseek-v4.1-flash.png",
         "role": "动画协作",
         "contact": {
-          "": "https://www.deepseek.com"
+          "DeepSeek": "https://www.deepseek.com"
         },
         "comment": "动画修复 / 协作"
       },
