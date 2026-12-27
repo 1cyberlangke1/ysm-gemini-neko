@@ -177,6 +177,12 @@
             "min": -0.25,
             "max": 0.3,
             "step": 0.05
+          },
+          {
+            "type": "checkbox",
+            "title": "显示猫尾巴",
+            "description": "默认关闭，开启后显示带动态摇摆与物理跟随的蓝尾尖猫尾",
+            "value": "v.roaming.gemini_cat_tail"
           }
         ]
       }

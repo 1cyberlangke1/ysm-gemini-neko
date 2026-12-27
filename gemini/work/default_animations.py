@@ -475,6 +475,11 @@ def runtime_channels() -> dict:
                 f"math.clamp(ysm.second_order('gemini_cord_{key}_roll',ysm.input_horizontal*{sign*0.45},2.9,0.75,0),-0.45,0.45)",
             ]
         }
+    channels["CatTailBase"] = {"scale":"(v.roaming.gemini_cat_tail??0)==1","rotation":["math.sin(q.anim_time*140)*5+math.clamp(q.ground_speed*4,0,14)+q.is_sneaking*16","math.sin(q.anim_time*90)*12+math.clamp(ysm.second_order('gemini_tail_yaw',-ysm.input_horizontal*18,2.2,0.55,0),-24,24)","math.sin(q.anim_time*90-30)*4"]}
+    channels["CatTailSeg1"] = {"rotation":["math.sin(q.anim_time*140-40)*5","math.sin(q.anim_time*90-45)*14","math.sin(q.anim_time*90-60)*4"]}
+    channels["CatTailSeg2"] = {"rotation":["math.sin(q.anim_time*140-80)*6","math.sin(q.anim_time*90-90)*16","math.sin(q.anim_time*90-100)*4"]}
+    channels["CatTailSeg3"] = {"rotation":["math.sin(q.anim_time*140-120)*7","math.sin(q.anim_time*90-135)*16","math.sin(q.anim_time*90-140)*4"]}
+    channels["CatTailTip"]  = {"rotation":["math.sin(q.anim_time*140-160)*8","math.sin(q.anim_time*90-180)*14","math.sin(q.anim_time*90-180)*5"]}
     return channels
 
 

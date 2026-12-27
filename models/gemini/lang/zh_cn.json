@@ -42,5 +42,7 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "默认 0，调节纤细或圆润体型（头部保持正圆）",
   "metadata.authors.3.name": "cyberlangke",
   "metadata.authors.3.role": "监制",
-  "metadata.authors.3.comment": "抽鞭子"
+  "metadata.authors.3.comment": "抽鞭子",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.10.title": "显示猫尾巴",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.10.description": "默认关闭，开启后显示带动态摇摆与物理跟随的蓝尾尖猫尾"
 }
