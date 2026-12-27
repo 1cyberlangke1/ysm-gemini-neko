@@ -2,7 +2,7 @@
   "spec": 2,
   "metadata": {
     "name": "gemini",
-    "tips": "形象作者：https://space.bilibili.com/116292090\n形象来源：https://www.bilibili.com/video/BV1WXnC6EEjm",
+    "tips": "黑蓝猫耳兜帽配不对称长袜，头顶别着闪亮星形发卡，心情好的时候还会偷偷晃动蓝尖猫尾巴的 Gemini 猫娘参上！无论是写代码、打游戏还是发呆流口水都随时待命，轮盘里藏了超多表情和体型微调，快来和本喵一起在方块世界贴贴吧～\n\n形象作者：https://space.bilibili.com/116292090\n形象来源：https://www.bilibili.com/video/BV1WXnC6EEjm",
     "license": {
       "type": "Custom",
       "desc": "按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
@@ -78,6 +78,12 @@
             "title": "显示星形发饰",
             "description": "显示或隐藏头顶的像素星形头饰",
             "value": "v.roaming.gemini_star_headdress"
+          },
+          {
+            "type": "checkbox",
+            "title": "显示猫尾巴",
+            "description": "默认关闭，开启后显示带动态摇摆与物理跟随的蓝尾尖猫尾",
+            "value": "v.roaming.gemini_cat_tail"
           },
           {
             "type": "radio",
@@ -177,12 +183,6 @@
             "min": -0.25,
             "max": 0.3,
             "step": 0.05
-          },
-          {
-            "type": "checkbox",
-            "title": "显示猫尾巴",
-            "description": "默认关闭，开启后显示带动态摇摆与物理跟随的蓝尾尖猫尾",
-            "value": "v.roaming.gemini_cat_tail"
           }
         ]
       }
