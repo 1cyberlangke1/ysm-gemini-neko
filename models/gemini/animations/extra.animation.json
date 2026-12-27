@@ -2247,91 +2247,55 @@
           }
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeft": {
           "scale": [
             1.0,
-            0.56,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.56",
             1.0
           ]
         },
         "EyeLeftIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftLash": {
           "position": [
             0.0,
-            -0.3,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.3",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRight": {
           "scale": [
             1.0,
-            0.56,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.56",
             1.0
           ]
         },
         "EyeRightIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightLash": {
           "position": [
             0.0,
-            -0.3,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.3",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeStyleCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):0"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "HoodieHem": {
           "rotation": [
@@ -2646,67 +2610,31 @@
           ]
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
         },
         "MouthPout": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?(0):1"
         },
         "RightAnkleFabric": {
           "rotation": [
@@ -3263,32 +3191,16 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ChestVolume": {
           "rotation": {
@@ -3659,11 +3571,7 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)):1"
         }
       }
     },
@@ -11843,77 +11751,41 @@
           }
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeftIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftLash": {
           "position": [
             0.0,
-            -0.16,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.16",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightLash": {
           "position": [
             0.0,
-            -0.16,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.16",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeStyleCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):0"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "LeftArm": {
           "rotation": {
@@ -12094,67 +11966,31 @@
           ]
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):1"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
         },
         "MouthPout": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -12499,44 +12335,28 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "EyeLeft": {
           "scale": [
             1.0,
-            0.78,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.78",
             1.0
           ]
         },
         "EyeRight": {
           "scale": [
             1.0,
-            0.78,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.78",
             1.0
           ]
         },
@@ -12909,11 +12729,7 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)):1"
         }
       }
     },
@@ -13392,25 +13208,13 @@
           }
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeftIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftLash": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1",
           "position": [
             0.0,
             0.0,
@@ -13418,25 +13222,13 @@
           ]
         },
         "EyeLeftWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightLash": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1",
           "position": [
             0.0,
             0.0,
@@ -13444,25 +13236,13 @@
           ]
         },
         "EyeRightWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeStyleCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):0"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "LeftArm": {
           "rotation": {
@@ -13573,67 +13353,31 @@
           ]
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):1"
         },
         "MouthPout": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -13838,32 +13582,16 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):1"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):1"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ChestVolume": {
           "rotation": {
@@ -14488,11 +14216,7 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)):1"
         }
       }
     },
@@ -15146,25 +14870,13 @@
           }
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeftIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftLash": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1",
           "position": [
             0.0,
             0.0,
@@ -15172,25 +14884,13 @@
           ]
         },
         "EyeLeftWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightLash": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1",
           "position": [
             0.0,
             0.0,
@@ -15198,25 +14898,13 @@
           ]
         },
         "EyeRightWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeStyleCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):0"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "LeftArm": {
           "rotation": {
@@ -15369,67 +15057,31 @@
           ]
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):1"
         },
         "MouthPout": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "PropHeart": {
           "position": {
@@ -16101,32 +15753,16 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "RightHandLocator": {
           "scale": [
@@ -16525,11 +16161,7 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)):1"
         }
       }
     },
@@ -18139,46 +17771,22 @@
           }
         },
         "BrowLeft": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==0):0"
         },
         "BrowLeftAngry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):0"
         },
         "BrowLeftSad": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):1"
         },
         "BrowRight": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==0):0"
         },
         "BrowRightAngry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):0"
         },
         "BrowRightSad": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):1"
         },
         "EarLeft": {
           "rotation": {
@@ -18489,67 +18097,31 @@
           }
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeftIris": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeLeftLash": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeLeftWhite": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeRightIris": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeRightLash": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeRightWhite": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):0"
         },
         "EyeStyleCry": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):1"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "LeftArm": {
           "rotation": {
@@ -19021,67 +18593,31 @@
           ]
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
         },
         "MouthPout": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):1"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -19707,32 +19243,16 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ChestVolume": {
           "rotation": {
@@ -20452,11 +19972,7 @@
           }
         },
         "BrowLeft": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ],
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==0):0",
           "position": [
             0.0,
             0.0,
@@ -20464,25 +19980,13 @@
           ]
         },
         "BrowLeftAngry": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1"
         },
         "BrowLeftSad": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
         },
         "BrowRight": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ],
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==0):0",
           "position": [
             0.0,
             0.0,
@@ -20490,18 +19994,10 @@
           ]
         },
         "BrowRightAngry": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1"
         },
         "BrowRightSad": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
         },
         "EarLeft": {
           "rotation": [
@@ -20518,77 +20014,41 @@
           ]
         },
         "ExprBlush": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
         },
         "EyeLeftIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftLash": {
           "position": [
             0.0,
-            -0.1,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.1",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeLeftWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightIris": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightLash": {
           "position": [
             0.0,
-            -0.1,
+            "((v.roaming.gemini_eye??0)!=0)?0:-0.1",
             0.0
           ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeRightWhite": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)):1"
         },
         "EyeStyleCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==4):0"
         },
         "EyeStyleHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==1):0"
         },
         "LeftArm": {
           "rotation": {
@@ -21305,67 +20765,31 @@
           }
         },
         "MouthCry": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": 0
         },
         "MouthDrool": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
         },
         "MouthFlat": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
         },
         "MouthHappy": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
         },
         "MouthPout": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
         },
         "MouthSmugOpt": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
         },
         "MouthSurprise": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
         },
         "MouthTaunt": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?(0):1"
         },
         "PropPebble": {
           "position": {
@@ -22554,32 +21978,16 @@
           }
         },
         "ysmGlow_EyeLeftHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeLeftStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "ysmGlow_EyeRightHeart": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==3):0"
         },
         "ysmGlow_EyeRightStar": {
-          "scale": [
-            0.0,
-            0.0,
-            0.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?((v.roaming.gemini_eye??0)==2):0"
         },
         "RightHandLocator": {
           "scale": [
@@ -22598,14 +22006,14 @@
         "EyeLeft": {
           "scale": [
             1.0,
-            0.86,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.86",
             1.0
           ]
         },
         "EyeRight": {
           "scale": [
             1.0,
-            0.86,
+            "((v.roaming.gemini_eye??0)!=0)?1:0.86",
             1.0
           ]
         },
@@ -23364,11 +22772,7 @@
           }
         },
         "EyeLidCrease": {
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ]
+          "scale": "((v.roaming.gemini_eye??0)!=0)?(((v.roaming.gemini_eye??0)!=1)):1"
         }
       }
     },
