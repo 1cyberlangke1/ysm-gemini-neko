@@ -2,7 +2,7 @@
   "spec": 2,
   "metadata": {
     "name": "gemini",
-    "tips": "1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换像素彩虹星 / base 蓝紫星两种发饰样式与显示\nYSM 官方默认基础动作与轮盘动作 + 专属叉腰动作",
+    "tips": "1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换蓝紫星（默认）/ 彩色星发饰样式与显示\n轮盘配置支持表情配件、眉眼与嘴型自由组合；内含官方动作、叉腰与猫猫摇",
     "license": {
       "type": "Custom",
       "desc": "按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
@@ -14,9 +14,14 @@
         "comment": "按三视图与表情参考制作 gemini，并适配官方默认动作"
       },
       {
+        "name": "gemini-4-neon",
+        "role": "建模优化 / 方块人萌颜 / 动画与穿模修复",
+        "comment": "重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模"
+      },
+      {
         "name": "deepseek-v4.1-flash",
         "role": "动画 / 协作",
-        "comment": "协助默认动作接入、轮盘设置与收尾校验"
+        "comment": "协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验"
       }
     ]
   },
@@ -26,15 +31,21 @@
     "preview_animation": "gui",
     "default_texture": "pixel",
     "extra_animation": {
-      "extra0": "叉腰 · 杂鱼～",
-      "extra1": "挥手",
+      "extra0": "叉腰",
+      "extra1": "投石子",
       "extra2": "拍手",
       "extra3": "YES",
       "extra4": "NO",
       "extra5": "耶",
       "extra6": "摆手",
       "extra7": "跳舞",
-      "extra9": "#gemini_settings"
+      "extra8": "猫猫摇",
+      "extra9": "#gemini_settings",
+      "extra10": "流口水",
+      "extra11": "心动爱心眼",
+      "extra12": "给心心",
+      "extra13": "挥手",
+      "extra14": "哭哭"
     },
     "extra_animation_buttons": [
       {
@@ -50,11 +61,64 @@
           {
             "type": "radio",
             "title": "星形发饰样式",
-            "description": "在像素彩虹星与 base 蓝紫星之间切换",
+            "description": "在蓝紫星（默认）与彩色星之间切换",
             "value": "v.roaming.gemini_star_style",
             "labels": {
-              "像素彩虹星": "v.roaming.gemini_star_style=0;",
-              "base蓝紫星": "v.roaming.gemini_star_style=1;"
+              "蓝紫星": "v.roaming.gemini_star_style=0;",
+              "彩色星": "v.roaming.gemini_star_style=1;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "表情配件",
+            "description": "切换脸红、愤怒、尴尬、流汗、脸黑等表情配件",
+            "value": "v.roaming.gemini_expr_acc",
+            "labels": {
+              "无": "v.roaming.gemini_expr_acc=0;",
+              "脸红": "v.roaming.gemini_expr_acc=1;",
+              "愤怒": "v.roaming.gemini_expr_acc=2;",
+              "尴尬": "v.roaming.gemini_expr_acc=3;",
+              "流汗": "v.roaming.gemini_expr_acc=4;",
+              "脸黑": "v.roaming.gemini_expr_acc=5;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "眉毛样式",
+            "description": "切换默认、傲娇斜眉与委屈八字眉",
+            "value": "v.roaming.gemini_brow",
+            "labels": {
+              "默认": "v.roaming.gemini_brow=0;",
+              "傲娇眉": "v.roaming.gemini_brow=1;",
+              "委屈眉": "v.roaming.gemini_brow=2;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "眼睛样式",
+            "description": "切换默认大眼、> < 眼与星星眼",
+            "value": "v.roaming.gemini_eye",
+            "labels": {
+              "默认大眼": "v.roaming.gemini_eye=0;",
+              "> < 眼": "v.roaming.gemini_eye=1;",
+              "星星眼": "v.roaming.gemini_eye=2;",
+              "爱心眼": "v.roaming.gemini_eye=3;",
+              "哭哭眼": "v.roaming.gemini_eye=4;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "嘴型",
+            "description": "切换猫猫嘴、开心张嘴、惊讶、委屈、一字嘴与坏笑",
+            "value": "v.roaming.gemini_mouth",
+            "labels": {
+              "猫猫嘴": "v.roaming.gemini_mouth=0;",
+              "开心张嘴": "v.roaming.gemini_mouth=1;",
+              "惊讶": "v.roaming.gemini_mouth=2;",
+              "委屈撇嘴": "v.roaming.gemini_mouth=3;",
+              "一字嘴": "v.roaming.gemini_mouth=4;",
+              "坏笑": "v.roaming.gemini_mouth=5;",
+              "流口水": "v.roaming.gemini_mouth=6;"
             }
           }
         ]

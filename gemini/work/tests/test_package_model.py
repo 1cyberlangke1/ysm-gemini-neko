@@ -36,7 +36,7 @@ class PackageModelTests(unittest.TestCase):
         self.assertAlmostEqual(project["elements"][0]["to"][1],25.6,places=10)
         self.assertEqual(geometry,unchanged)
         self.assertEqual(project["credit"],AUTHOR)
-        self.assertEqual(AUTHORS,["GPT-6-Astra","deepseek-v4.1-flash"])
+        self.assertEqual(AUTHORS,["GPT-6-Astra","gemini-4-neon","deepseek-v4.1-flash"])
 
     def test_rejects_duplicate_names_and_missing_geometry(self):
         """重名剪辑或几何数量不一致时不生成看似有效的工程喵。"""

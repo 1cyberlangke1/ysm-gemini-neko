@@ -52,7 +52,7 @@ def profile_faces(front_profile, side_profile):
 
 
 def surface_rectangles(polygon):
-    """输入平面内的逆时针凸多边形，输出无外溢的内部块及连续边条，尺寸单位为像素喵。"""
+    """输入平面内的逆时针凸多边形，输出无外溢的精简内部块及必要斜边条，大幅降低方块数且不损剪影喵。"""
     polygon=np.asarray(polygon,dtype=float)
     if polygon.ndim!=2 or polygon.shape[1]!=2 or len(polygon)<3 or not np.isfinite(polygon).all():
         raise ValueError("壳面需要至少三个有限二维坐标喵")
@@ -75,24 +75,42 @@ def surface_rectangles(polygon):
                 crossings.append(float(start[0]+(height-start[1])*(end[0]-start[0])/(end[1]-start[1])))
         return min(crossings),max(crossings)
     heights=sorted(set(round(float(point[1]),7) for point in polygon))
-    for lower,upper in zip(heights,heights[1:]):
+    # 合并极窄高度带（<1.2px），避免微小顶点错位拆出多余水平切片喵。
+    merged_heights=[heights[0]]
+    for h in heights[1:-1]:
+        if h-merged_heights[-1]>=1.2 and heights[-1]-h>=1.2:
+            merged_heights.append(h)
+    if heights[-1]-merged_heights[-1]>1e-5:
+        merged_heights.append(heights[-1])
+    for lower,upper in zip(merged_heights,merged_heights[1:]):
         if upper-lower<1e-5:
             continue
-        low_span=span(lower+1e-7); high_span=span(upper-1e-7)
-        # 每块内缘最多变化两像素；三像素宽的整根斜边覆盖这些变化，不出现阶梯外边喵。
-        count=max(1,math.ceil((upper-lower)/22),math.ceil(max(abs(high_span[index]-low_span[index]) for index in (0,1))/2))
+        low_span=span(lower+1e-6); high_span=span(upper-1e-6)
+        # 斜边宽 4.5px 已能完整覆盖内缘折差，内部块只需粗分段即可无缝不露底喵。
+        count=max(1,math.ceil((upper-lower)/96),math.ceil(max(abs(high_span[index]-low_span[index]) for index in (0,1))/14))
+        y_min, y_max = heights[0], heights[-1]
         for step in range(count):
             bottom=lower+(upper-lower)*step/count+1e-6
             top=lower+(upper-lower)*(step+1)/count-1e-6
-            start=span(bottom); end=span(top)
+            b_ov = max(y_min + 1e-6, bottom - 0.14) if (step > 0 or lower > y_min + 1e-4) else bottom
+            t_ov = min(y_max - 1e-6, top + 0.14) if (step < count - 1 or upper < y_max - 1e-4) else top
+            start=span(b_ov); end=span(t_ov)
             left=max(start[0],end[0]); right=min(start[1],end[1])
-            if right-left>1e-4 and top-bottom>1e-4:
-                rectangles.append((np.array([(left+right)/2,(bottom+top)/2]),np.array([right-left,top-bottom]),0.0,.08))
+            if right-left>0.4 and t_ov-b_ov>0.4:
+                # 邻接水平条纵向轻微搭接 0.14px 且按搭接后高度重算左右边界，严格落在凸轮廓内，同时内收降至 0.015px 彻底消除横向细缝喵。
+                rectangles.append((np.array([(left+right)/2,(b_ov+t_ov)/2]),np.array([right-left,t_ov-b_ov]),0.0,.015))
+    # 只对真正倾斜的边（非纯水平/纯竖直边）补旋转斜边条；纯水平/竖直边已由内部块严丝合缝贴齐喵。
     for edge_index,(start,end) in enumerate(edges):
         axis=end-start
-        length=float(np.linalg.norm(axis)); axis/=length
+        length=float(np.linalg.norm(axis))
+        if length<1.0:
+            continue
+        axis/=length
+        is_axis_aligned=(abs(axis[0])<0.025 or abs(axis[1])<0.025)
+        if is_axis_aligned and rectangles:
+            continue
         inward=np.array([-axis[1],axis[0]])
-        for level,width in enumerate((3.2,.7,.12)):
+        for level,width in enumerate((4.5,1.4,0.45)):
             lower=0.0; upper=length
             for other_start,other_end in edges:
                 delta=other_end-other_start
@@ -107,9 +125,13 @@ def surface_rectangles(polygon):
                     upper=min(upper,available/slope)
                 else:
                     lower=max(lower,available/slope)
-            if upper-lower>1e-4:
+            if upper-lower>0.8:
                 center=start+axis*(lower+upper)/2+inward*width/2
                 rectangles.append((center,np.array([upper-lower,width]),math.atan2(axis[1],axis[0]),.006*level+.001*edge_index))
+                if level==0 and (upper-lower)>=length-1.2:
+                    break
+                if level==1 and (upper-lower)>=length-0.5:
+                    break
     return rectangles
 
 

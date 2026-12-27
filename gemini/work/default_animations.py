@@ -12,12 +12,13 @@ TEMPLATE_DIR = WORK / "templates/ysm-default"
 
 # 官方默认模型基准身高约 40u，gemini 为 25.6u；0.6 保留根位移幅度并避免水平姿态飞出角色中心喵。
 TRANSLATION_SCALE = 0.6
-EYE_CLOSE_DEPTH = -0.42
+EYE_LASH_DROP = -0.48
+BROW_POSITION_SCALE = 0.28
 # 官方默认 height_scale=0.7 会连带缩放挂点手持物；gemini 为 1.0，故在挂点骨上补偿同样的 0.7 倍喵。
 HELD_ITEM_SCALE = 0.7
-# 轮盘设置用 v.roaming.gemini_star_style 在像素彩虹星(0)与 base 蓝紫星(1)之间切换喵。
-STAR_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)"
-STAR_BASE_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)"
+# 轮盘设置用 v.roaming.gemini_star_style 在蓝紫星(0，默认)与彩色星(1)之间切换喵。
+STAR_BASE_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)"
+STAR_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)"
 
 # 输入官方默认骨骼名，输出 gemini 对应骨骼列表；空列表表示该模板骨骼在当前骨架没有等价物喵。
 BONE_MAP = {
@@ -343,17 +344,17 @@ def _strip_terminal_semicolons(value):
     return value
 
 
-def _eyelid_to_closed_position(scale_channel):
-    """输入默认眼睑 scale 通道，输出 gemini 闭眼几何前移通道，0 对应完全闭眼喵。"""
+def _eyelid_to_lash_drop(scale_channel):
+    """输入默认眼睑 scale 通道，输出上睫毛沿 Y 轴平滑下压通道（Z 轴零位移，杜绝闭眼凸出砖块）喵。"""
 
     def convert(value):
         vertical = _as_vec3(value)[1]
         number = _numeric(vertical)
         if number is not None:
-            return [0, 0, _clean_number(0.42 * number - 0.42)]
+            return [0, _clean_number(abs(EYE_LASH_DROP) * number + EYE_LASH_DROP), 0]
         if isinstance(vertical, str) and vertical.strip() == "0":
-            return [0, 0, EYE_CLOSE_DEPTH]
-        return [0, 0, f"0.42*({vertical})-0.42"]
+            return [0, EYE_LASH_DROP, 0]
+        return [0, f"{abs(EYE_LASH_DROP)}*({vertical}){EYE_LASH_DROP}", 0]
 
     return _map_channel(scale_channel, convert)
 
@@ -384,14 +385,15 @@ def retarget_animation_set(source: dict, target_bones: set[str]) -> dict:
                 side = "Right" if source_bone == "RightEyelid" else "Left"
                 if "scale" in source_tracks:
                     eye = f"Eye{side}"
-                    closed = f"Eye{side}Closed"
+                    lash = f"Eye{side}Lash"
                     _add_target_channel(target_tracks, eye, "scale", source_tracks["scale"])
-                    _add_target_channel(
-                        target_tracks,
-                        closed,
-                        "position",
-                        _eyelid_to_closed_position(source_tracks["scale"]),
-                    )
+                    if lash in target_bones:
+                        _add_target_channel(
+                            target_tracks,
+                            lash,
+                            "position",
+                            _eyelid_to_lash_drop(source_tracks["scale"]),
+                        )
                 continue
             if source_bone in BONE_MAP:
                 mapped_bones = BONE_MAP[source_bone]
@@ -407,7 +409,13 @@ def retarget_animation_set(source: dict, target_bones: set[str]) -> dict:
                     if source_bone == "Ribbon":
                         value = _rewrite_roaming_channel(value)
                     if channel_name == "position":
-                        value = _scale_position(value)
+                        if target_bone in ("BrowRight", "BrowLeft"):
+                            value = _map_channel(
+                                value,
+                                lambda v: [_scale_component(c, BROW_POSITION_SCALE) for c in _as_vec3(v)],
+                            )
+                        else:
+                            value = _scale_position(value)
                     value = _strip_terminal_semicolons(value)
                     _add_target_channel(target_tracks, target_bone, channel_name, value)
         retargeted["bones"] = target_tracks
@@ -435,7 +443,7 @@ def load_extra_template() -> dict:
 
 
 def runtime_channels() -> dict:
-    """输入空，输出双星形切换、穿戴/手持挂点 0.7 缩放、鬓发轻摆与双抽绳二阶物理并行通道喵。"""
+    """输入空，输出高优先级 parallel1 常驻通道：双星形切换、非手持挂点 0.7 缩放、鬓发轻摆与双抽绳二阶物理喵。"""
     channels = {
         "Star": {"scale": STAR_VISIBILITY},
         "StarBase": {"scale": STAR_BASE_VISIBILITY},
@@ -470,14 +478,72 @@ def runtime_channels() -> dict:
     return channels
 
 
+def expression_default_channels() -> dict:
+    """输入空，输出低优先级 pre_parallel2 表情与道具默认显隐通道，确保轮盘 extra 动画能无损覆盖表情与道具喵。"""
+    return {
+        # 表情配件（0=无, 1=脸红, 2=愤怒, 3=尴尬, 4=流汗, 5=脸黑）喵。
+        "ExprBlush": {"scale": "(v.roaming.gemini_expr_acc??0)==1"},
+        "ExprAngry": {"scale": "(v.roaming.gemini_expr_acc??0)==2"},
+        "ExprAwkward": {"scale": "(v.roaming.gemini_expr_acc??0)==3"},
+        "ExprSweat": {"scale": "(v.roaming.gemini_expr_acc??0)==4"},
+        "ExprDark": {"scale": "(v.roaming.gemini_expr_acc??0)==5"},
+        # 眉毛样式（0=默认, 1=傲娇斜眉, 2=委屈八字眉）喵。
+        "BrowRight": {"scale": "(v.roaming.gemini_brow??0)==0"},
+        "BrowLeft": {"scale": "(v.roaming.gemini_brow??0)==0"},
+        "BrowRightAngry": {"scale": "(v.roaming.gemini_brow??0)==1"},
+        "BrowLeftAngry": {"scale": "(v.roaming.gemini_brow??0)==1"},
+        "BrowRightSad": {"scale": "(v.roaming.gemini_brow??0)==2"},
+        "BrowLeftSad": {"scale": "(v.roaming.gemini_brow??0)==2"},
+        # 眼睛样式（0=默认大眼, 1=弯弯笑眼, 2=星星眼, 3=爱心眼, 4=哭哭眼）喵。
+        "EyeRightWhite": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeLeftWhite": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeRightIris": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeLeftIris": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeRightLash": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeLeftLash": {"scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)"},
+        "EyeStyleHappy": {"scale": "(v.roaming.gemini_eye??0)==1"},
+        "EyeStyleCry": {"scale": "(v.roaming.gemini_eye??0)==4"},
+        "ysmGlow_EyeRightStar": {"scale": "(v.roaming.gemini_eye??0)==2"},
+        "ysmGlow_EyeLeftStar": {"scale": "(v.roaming.gemini_eye??0)==2"},
+        "ysmGlow_EyeRightHeart": {"scale": "(v.roaming.gemini_eye??0)==3"},
+        "ysmGlow_EyeLeftHeart": {"scale": "(v.roaming.gemini_eye??0)==3"},
+        # 嘴型（0=猫猫嘴, 1=开心张嘴, 2=惊讶, 3=委屈撇嘴, 4=呆萌一字, 5=坏笑, 6=流口水）喵。
+        "MouthSmile": {"scale": "(v.roaming.gemini_mouth??0)==0"},
+        "MouthHappy": {"scale": "(v.roaming.gemini_mouth??0)==1"},
+        "MouthSurprise": {"scale": "(v.roaming.gemini_mouth??0)==2"},
+        "MouthPout": {"scale": "(v.roaming.gemini_mouth??0)==3"},
+        "MouthFlat": {"scale": "(v.roaming.gemini_mouth??0)==4"},
+        "MouthSmugOpt": {"scale": "(v.roaming.gemini_mouth??0)==5"},
+        "MouthDrool": {"scale": "(v.roaming.gemini_mouth??0)==6"},
+        "MouthTaunt": {"scale": 0},
+        "MouthCry": {"scale": 0},
+        # 轮盘专属道具默认隐藏（置于 pre_parallel2，播放 extra12/extra13 时自动放行显示）喵。
+        "PropHeart": {"scale": 0},
+        "PropMiniHearts": {"scale": 0},
+        "PropPebble": {"scale": 0},
+    }
+
+
 def apply_runtime_overrides(animations: dict) -> None:
-    """输入已重定向的 main 动画表，写入 gemini 实时并行层并覆盖星形开关通道喵。"""
+    """输入已重定向的 main 动画表，写入高优先级 parallel1（物理/发饰/挂点）与低优先级 pre_parallel2（表情/道具默认显隐）喵。"""
     parallel = animations.setdefault("parallel1", {"loop": True, "animation_length": 1, "bones": {}})
     parallel.setdefault("loop", True)
     parallel.setdefault("animation_length", 1)
     bones = parallel.setdefault("bones", {})
+    expr_channels = expression_default_channels()
+    for expr_bone in expr_channels:
+        bones.pop(expr_bone, None)
     for bone, tracks in runtime_channels().items():
         bone_tracks = bones.setdefault(bone, {})
+        for channel_name, value in tracks.items():
+            bone_tracks[channel_name] = copy.deepcopy(value)
+
+    pre_expr = animations.setdefault("pre_parallel2", {"loop": True, "animation_length": 1, "bones": {}})
+    pre_expr["loop"] = True
+    pre_expr["animation_length"] = 1
+    pre_bones = pre_expr.setdefault("bones", {})
+    for bone, tracks in expr_channels.items():
+        bone_tracks = pre_bones.setdefault(bone, {})
         for channel_name, value in tracks.items():
             bone_tracks[channel_name] = copy.deepcopy(value)
 

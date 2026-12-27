@@ -29,7 +29,7 @@ class DefaultAnimationTests(unittest.TestCase):
         targets = {
             "All", "Waist", "Body", "Head", "LeftArm", "RightArm",
             "LeftLeg", "RightLeg", "HoodieHem", "Star", "EyeRight",
-            "EyeRightClosed", "EyeLeft", "EyeLeftClosed",
+            "EyeRightLash", "EyeLeft", "EyeLeftLash",
         }
         source = {
             "format_version": "1.8.0",
@@ -80,9 +80,9 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertEqual(result["Head"]["rotation"], ["ysm.head_pitch", "ysm.head_yaw", 0])
         self.assertEqual(result["Star"]["scale"], "v.roaming.gemini_star_headdress??1")
         self.assertEqual(result["EyeRight"]["scale"]["0.1"]["post"], [1, 0, 1])
-        self.assertEqual(result["EyeRightClosed"]["position"]["0.0"]["post"], [0, 0, 0])
-        self.assertEqual(result["EyeRightClosed"]["position"]["0.1"]["post"], [0, 0, -0.42])
-        self.assertEqual(result["EyeRightClosed"]["position"]["0.2"]["post"], [0, 0, 0])
+        self.assertEqual(result["EyeRightLash"]["position"]["0.0"]["post"], [0, 0, 0])
+        self.assertEqual(result["EyeRightLash"]["position"]["0.1"]["post"], [0, -0.48, 0])
+        self.assertEqual(result["EyeRightLash"]["position"]["0.2"]["post"], [0, 0, 0])
 
     def test_identity_channel_does_not_destroy_keyed_motion(self):
         """静态零旋转与动态旋转叠加时应原样保留动态曲线和插值模式喵。"""
@@ -139,6 +139,11 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertIn("HairLeftWind", parallel)
         self.assertIn("DrawstringRightPhysics", parallel)
         self.assertIn("DrawstringLeftPhysics", parallel)
+        # 表情与道具默认显隐必须留在低优先级 pre_parallel2，绝不能塞进高优先级 parallel1 覆盖轮盘 extra 动作喵。
+        pre_expr = animations["pre_parallel2"]["bones"]
+        for must_pre in ("PropPebble", "PropHeart", "PropMiniHearts", "EyeStyleCry", "MouthTaunt", "MouthSmile", "ExprBlush"):
+            self.assertNotIn(must_pre, parallel)
+            self.assertIn(must_pre, pre_expr)
 
         clip = {
             "loop": True,
@@ -193,7 +198,7 @@ class DefaultAnimationTests(unittest.TestCase):
         manifest = json.loads((pack / "ysm.json").read_text(encoding="utf-8"))
         self.assertEqual(
             [author["name"] for author in manifest["metadata"]["authors"]],
-            ["GPT-6-Astra", "deepseek-v4.1-flash"],
+            ["GPT-6-Astra", "gemini-4-neon", "deepseek-v4.1-flash"],
         )
         self.assertEqual(manifest["properties"]["extra_animation"]["extra9"], "#gemini_settings")
         button = manifest["properties"]["extra_animation_buttons"][0]
@@ -202,7 +207,8 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertEqual(button["config_forms"][0]["value"], "v.roaming.gemini_star_headdress")
         self.assertEqual(button["config_forms"][1]["type"], "radio")
         self.assertEqual(button["config_forms"][1]["value"], "v.roaming.gemini_star_style")
-        self.assertEqual(button["config_forms"][1]["labels"]["base蓝紫星"], "v.roaming.gemini_star_style=1;")
+        self.assertEqual(button["config_forms"][1]["labels"]["蓝紫星"], "v.roaming.gemini_star_style=0;")
+        self.assertEqual(button["config_forms"][1]["labels"]["彩色星"], "v.roaming.gemini_star_style=1;")
 
         main_geo = json.loads((pack / "models/main.json").read_text(encoding="utf-8"))
         arm_geo = json.loads((pack / "models/arm.json").read_text(encoding="utf-8"))

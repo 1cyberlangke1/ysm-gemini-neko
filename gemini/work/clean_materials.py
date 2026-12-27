@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image,ImageDraw
 
-PALETTE={"hood":(37,37,40),"ear_inner":(50,47,65),"cloth":(33,34,35),"sleeve":(33,34,35),"hair":(41,35,51),"skin":(252,232,214),"thigh":(244,214,195),"black_sock":(68,58,57),"white_sock":(228,228,233),"blue":(54,76,151),"piping":(48,69,130)}
+PALETTE={"hood":(37,37,40),"ear_inner":(50,47,65),"cloth":(33,34,35),"sleeve":(33,34,35),"hair":(41,35,51),"skin":(252,232,214),"thigh":(244,214,195),"black_sock":(68,58,57),"white_sock":(228,228,233),"blue":(54,76,151),"piping":(48,69,130),"stripe":(242,246,255)}
 
 
 def _canvas():
@@ -96,6 +96,19 @@ def material_patch(material,px,py,face="north"):
         stripe=np.floor(px/8).astype(int)%2
         rgb[stripe==0]=(57,83,163)
         rgb[stripe==1]=(47,65,129)
+    elif material=="stripe":
+        # 侧面按 Y 轴画蓝白横条纹，底面/顶面按 Z 轴画前后蓝白条纹，仰视看底面也能清晰呈现规整蓝白条纹喵。
+        if face in ("up","down"):
+            band=np.broadcast_to((np.linspace(0,8,shape[0],endpoint=False).astype(int)%2)[:,None],shape)
+            rgb[band==0]=(244,248,255)
+            rgb[band==1]=(92,158,236)
+        else:
+            band=np.floor((py-420)/5.5).astype(int)%2
+            rgb[band==0]=(244,248,255)
+            rgb[band==1]=(92,158,236)
+            if face in ("east","west"):
+                rgb[band==0]=(232,238,248)
+                rgb[band==1]=(78,140,218)
     elif material in ("black_sock","white_sock"):
         dark=material=="black_sock"
         colors=((57,49,51),(68,58,58),(79,67,64)) if dark else ((216,217,225),(232,232,237),(241,240,243))
