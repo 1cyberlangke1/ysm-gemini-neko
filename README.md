@@ -10,23 +10,28 @@
 - 已安装 **[Yes Steve Model（YSM）](https://ysm.cfpa.team/) 2.6.0 或更高版本**（支持 Forge / NeoForge / Fabric）。
 
 ### 方式一：直接使用成品压缩包（推荐）
-1. 下载或复制本仓库中的 dist/gemini.zip。
+1. 下载或复制本仓库中的 `dist/gemini.zip`（也可直接前往 [Releases](https://github.com/1cyberlangke1/ysm-gemini-neko/releases) 下载）。
 2. 放入 Minecraft 游戏目录下的 YSM 自定义模型文件夹：
-   `	ext
+
+   ```text
    .minecraft/config/yes_steve_model/custom/gemini.zip
-   `
-   （开启版本隔离时为 .minecraft/versions/<版本名>/config/yes_steve_model/custom/gemini.zip）
+   ```
+
+   （开启版本隔离时为 `.minecraft/versions/<版本名>/config/yes_steve_model/custom/gemini.zip`）
 3. 进入游戏，按默认快捷键 **Alt + Y** 打开 YSM 模型选择界面，选中 **gemini** 即可切换。
 
 ### 方式二：文件夹方式安装（便于修改与调试）
-1. 将本仓库的 pack/ 完整复制并重命名为 gemini，放入：
-   `	ext
+1. 将本仓库的 `pack/` 完整复制并重命名为 `gemini`，放入：
+
+   ```text
    .minecraft/config/yes_steve_model/custom/gemini/
-   `
+   ```
+
 2. 修改模型、贴图或动画后，在游戏内聊天栏执行以下命令即可热重载：
-   `	ext
+
+   ```text
    /ysm model reload
-   `
+   ```
 
 ## 轮盘动作一览
 
@@ -53,7 +58,7 @@
 
 ## 仓库目录结构
 
-`	ext
+```text
 gemini/
 ├── pack/               # 模型包源文件（可重命名为 gemini 放入 custom/）
 │   ├── ysm.json        # YSM 元数据、轮盘动作与设置表单配置
@@ -69,7 +74,7 @@ gemini/
 ├── references/         # 角色参考图
 ├── LICENSE             # 分层许可协议与版权声明
 └── README.md           # 本说明文档
-`
+```
 
 ## 形象来源与制作人员
 
