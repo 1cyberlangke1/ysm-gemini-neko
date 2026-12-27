@@ -202,7 +202,10 @@
         "fp_arm": "animations/fp.arm.animation.json"
       },
       "texture": [
-        "textures/pixel.png"
+        {
+          "uv": "textures/pixel.png",
+          "specular": "textures/pixel_s.png"
+        }
       ]
     },
     "language_path": "lang"
