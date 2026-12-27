@@ -23985,10 +23985,10 @@
           "scale": "(v.roaming.gemini_expr_acc??0)==5"
         },
         "BrowRight": {
-          "scale": "(v.roaming.gemini_brow??0)==0"
+          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==3)"
         },
         "BrowLeft": {
-          "scale": "(v.roaming.gemini_brow??0)==0"
+          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==3)"
         },
         "BrowRightAngry": {
           "scale": "(v.roaming.gemini_brow??0)==1"

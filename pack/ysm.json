@@ -99,10 +99,11 @@
           {
             "type": "radio",
             "title": "表情配件",
-            "description": "切换脸红、愤怒、尴尬、流汗、脸黑等表情配件",
+            "description": "默认跟随动作；也可强制关闭（无）或锁定脸红、愤怒、尴尬、流汗、脸黑",
             "value": "v.roaming.gemini_expr_acc",
             "labels": {
-              "无": "v.roaming.gemini_expr_acc=0;",
+              "默认": "v.roaming.gemini_expr_acc=0;",
+              "无": "v.roaming.gemini_expr_acc=6;",
               "脸红": "v.roaming.gemini_expr_acc=1;",
               "愤怒": "v.roaming.gemini_expr_acc=2;",
               "尴尬": "v.roaming.gemini_expr_acc=3;",
@@ -113,10 +114,11 @@
           {
             "type": "radio",
             "title": "眉毛样式",
-            "description": "切换默认、傲娇斜眉与委屈八字眉",
+            "description": "默认跟随动作；也可强制锁定普通眉、傲娇眉或委屈眉",
             "value": "v.roaming.gemini_brow",
             "labels": {
               "默认": "v.roaming.gemini_brow=0;",
+              "普通眉": "v.roaming.gemini_brow=3;",
               "傲娇眉": "v.roaming.gemini_brow=1;",
               "委屈眉": "v.roaming.gemini_brow=2;"
             }
