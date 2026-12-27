@@ -26203,18 +26203,18 @@
         },
         "ChestVolume": {
           "scale": [
-            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?(1+math.max(math.clamp(v.roaming.gemini_chest_delta??0,-1,1),0)*0.04):0",
-            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?(1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.10):0",
-            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?math.max(0.05,1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.62):0"
+            "1+math.max(math.clamp(v.roaming.gemini_chest_delta??0,-1,1),0)*0.04",
+            "1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.08+math.clamp(ysm.second_order('gemini_chest_sq',((q.vertical_speed*8.5+math.sin(q.life_time*740)*math.clamp(q.ground_speed*2.8,0,13)+math.sin(v.attack_time*360)*10+q.is_using_item*math.sin(q.life_time*540)*3.5+q.is_sneaking*6+q.is_swimming*math.sin(q.life_time*380)*4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))*0.008,3.0,0.28,1.1),-0.07*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),0.07*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))",
+            "math.max(0.08,1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.92*((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)<0)?1:0.70))-math.clamp(ysm.second_order('gemini_chest_sq',((q.vertical_speed*8.5+math.sin(q.life_time*740)*math.clamp(q.ground_speed*2.8,0,13)+math.sin(v.attack_time*360)*10+q.is_using_item*math.sin(q.life_time*540)*3.5+q.is_sneaking*6+q.is_swimming*math.sin(q.life_time*380)*4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))*0.008,3.0,0.28,1.1),-0.07*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),0.07*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))"
           ],
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*3.2+math.sin(q.life_time*720)*math.clamp(q.ground_speed*1.35,0,5.2)+math.sin(v.attack_time*180)*2.2+q.is_swimming*math.sin(q.life_time*360)*1.4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),3.5,0.44,0.75),-5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))",
+            "math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*8.5+math.sin(q.life_time*740)*math.clamp(q.ground_speed*2.8,0,13)+math.sin(v.attack_time*360)*10+q.is_using_item*math.sin(q.life_time*540)*3.5+q.is_sneaking*6+q.is_swimming*math.sin(q.life_time*380)*4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),3.0,0.28,1.1),-13*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),13*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))",
             0,
-            "math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*2.4+math.cos(q.life_time*360)*math.clamp(q.ground_speed*0.55,0,2.0))*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),3.2,0.48,0.5),-2.4*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),2.4*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))"
+            "math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*6.5+math.cos(q.life_time*370)*math.clamp(q.ground_speed*1.4,0,5.5))*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),2.8,0.34,0.8),-5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))"
           ],
           "position": [
             0,
-            "math.clamp(ysm.second_order('gemini_chest_py',-((q.vertical_speed*3.2+math.sin(q.life_time*720)*math.clamp(q.ground_speed*1.35,0,5.2)+math.sin(v.attack_time*180)*2.2+q.is_swimming*math.sin(q.life_time*360)*1.4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))*0.018,3.5,0.44,0.75),-0.10*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),0.10*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))",
+            "math.clamp(ysm.second_order('gemini_chest_py',-((q.vertical_speed*8.5+math.sin(q.life_time*740)*math.clamp(q.ground_speed*2.8,0,13)+math.sin(v.attack_time*360)*10+q.is_using_item*math.sin(q.life_time*540)*3.5+q.is_sneaking*6+q.is_swimming*math.sin(q.life_time*380)*4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))*0.022,3.0,0.28,1.1),-0.24*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16),0.24*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.58,0,1.16))",
             "-math.max(math.clamp(v.roaming.gemini_chest_delta??0,-1,1),0)*0.03"
           ]
         }
