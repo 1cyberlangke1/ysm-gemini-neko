@@ -103,12 +103,12 @@
             "value": "v.roaming.gemini_expr_acc",
             "labels": {
               "默认": "v.roaming.gemini_expr_acc=0;",
-              "无": "v.roaming.gemini_expr_acc=6;",
               "脸红": "v.roaming.gemini_expr_acc=1;",
               "愤怒": "v.roaming.gemini_expr_acc=2;",
               "尴尬": "v.roaming.gemini_expr_acc=3;",
               "流汗": "v.roaming.gemini_expr_acc=4;",
-              "脸黑": "v.roaming.gemini_expr_acc=5;"
+              "脸黑": "v.roaming.gemini_expr_acc=5;",
+              "无": "v.roaming.gemini_expr_acc=6;"
             }
           },
           {
@@ -118,9 +118,9 @@
             "value": "v.roaming.gemini_brow",
             "labels": {
               "默认": "v.roaming.gemini_brow=0;",
-              "普通眉": "v.roaming.gemini_brow=3;",
               "傲娇眉": "v.roaming.gemini_brow=1;",
-              "委屈眉": "v.roaming.gemini_brow=2;"
+              "委屈眉": "v.roaming.gemini_brow=2;",
+              "普通眉": "v.roaming.gemini_brow=3;"
             }
           },
           {
@@ -130,11 +130,11 @@
             "value": "v.roaming.gemini_eye",
             "labels": {
               "默认": "v.roaming.gemini_eye=0;",
-              "大眼": "v.roaming.gemini_eye=5;",
               "> < 眼": "v.roaming.gemini_eye=1;",
               "星星眼": "v.roaming.gemini_eye=2;",
               "爱心眼": "v.roaming.gemini_eye=3;",
-              "哭哭眼": "v.roaming.gemini_eye=4;"
+              "哭哭眼": "v.roaming.gemini_eye=4;",
+              "大眼": "v.roaming.gemini_eye=5;"
             }
           },
           {
@@ -144,14 +144,14 @@
             "value": "v.roaming.gemini_mouth",
             "labels": {
               "默认": "v.roaming.gemini_mouth=0;",
-              "猫猫嘴": "v.roaming.gemini_mouth=8;",
               "开心张嘴": "v.roaming.gemini_mouth=1;",
               "惊讶": "v.roaming.gemini_mouth=2;",
               "委屈撇嘴": "v.roaming.gemini_mouth=3;",
               "一字嘴": "v.roaming.gemini_mouth=4;",
               "坏笑": "v.roaming.gemini_mouth=5;",
               "流口水": "v.roaming.gemini_mouth=6;",
-              "哈气": "v.roaming.gemini_mouth=7;"
+              "哈气": "v.roaming.gemini_mouth=7;",
+              "猫猫嘴": "v.roaming.gemini_mouth=8;"
             }
           },
           {
