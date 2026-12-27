@@ -194,7 +194,7 @@ class DefaultAnimationTests(unittest.TestCase):
         self.assertEqual(len(arm["animations"]), 57)
         self.assertEqual(len(fp["animations"]), 8)
 
-        pack = ROOT / "models/gemini"
+        pack = WORK.parent / "pack"
         manifest = json.loads((pack / "ysm.json").read_text(encoding="utf-8"))
         self.assertEqual(
             [author["name"] for author in manifest["metadata"]["authors"]],
