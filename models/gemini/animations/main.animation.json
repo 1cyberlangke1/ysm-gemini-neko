@@ -26129,7 +26129,7 @@
           "position": [
             0,
             0,
-            "-math.clamp(v.roaming.gemini_chest_delta??0,0,1)*0.48"
+            "-math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.34"
           ]
         },
         "HairLeftWind": {
@@ -26148,7 +26148,7 @@
           "position": [
             0,
             0,
-            "-math.clamp(v.roaming.gemini_chest_delta??0,0,1)*0.48"
+            "-math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.34"
           ]
         },
         "CatTailBase": {
@@ -26203,19 +26203,19 @@
         },
         "ChestVolume": {
           "scale": [
-            "(math.clamp(v.roaming.gemini_chest_delta??0,0,1)>0.001)?(0.98+math.clamp(v.roaming.gemini_chest_delta??0,0,1)*0.06):0",
-            "(math.clamp(v.roaming.gemini_chest_delta??0,0,1)>0.001)?(0.72+math.clamp(v.roaming.gemini_chest_delta??0,0,1)*0.36+ysm.second_order('gemini_chest_sy',(q.vertical_speed*0.03+math.sin(q.life_time*720)*math.clamp(q.ground_speed*0.18,0,0.45))*math.clamp(v.roaming.gemini_chest_delta??0,0,1),3.2,0.36,0.8)*0.12):0",
-            "(math.clamp(v.roaming.gemini_chest_delta??0,0,1)>0.001)?(0.45+math.clamp(v.roaming.gemini_chest_delta??0,0,1)*0.85-ysm.second_order('gemini_chest_sz',(q.vertical_speed*0.03+math.sin(q.life_time*720)*math.clamp(q.ground_speed*0.18,0,0.45))*math.clamp(v.roaming.gemini_chest_delta??0,0,1),3.2,0.36,0.8)*0.08):0"
+            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?(1+math.max(math.clamp(v.roaming.gemini_chest_delta??0,-1,1),0)*0.04):0",
+            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?(1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.10):0",
+            "(math.clamp(v.roaming.gemini_chest_delta??0,-1,1)>-0.98)?math.max(0.05,1+math.clamp(v.roaming.gemini_chest_delta??0,-1,1)*0.62):0"
           ],
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*5.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.4,0,9.5))*math.clamp(v.roaming.gemini_chest_delta??0,0,1),3.1,0.34,0.9),-11*math.clamp(v.roaming.gemini_chest_delta??0,0,1),11*math.clamp(v.roaming.gemini_chest_delta??0,0,1))",
+            "math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*3.2+math.sin(q.life_time*720)*math.clamp(q.ground_speed*1.35,0,5.2)+math.sin(v.attack_time*180)*2.2+q.is_swimming*math.sin(q.life_time*360)*1.4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),3.5,0.44,0.75),-5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),5.5*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))",
             0,
-            "math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*3.5+math.cos(q.life_time*360)*math.clamp(q.ground_speed*0.9,0,3.2))*math.clamp(v.roaming.gemini_chest_delta??0,0,1),2.9,0.42,0.6),-5*math.clamp(v.roaming.gemini_chest_delta??0,0,1),5*math.clamp(v.roaming.gemini_chest_delta??0,0,1))"
+            "math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*2.4+math.cos(q.life_time*360)*math.clamp(q.ground_speed*0.55,0,2.0))*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),3.2,0.48,0.5),-2.4*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),2.4*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))"
           ],
           "position": [
             0,
-            "math.clamp(ysm.second_order('gemini_chest_py',(-q.vertical_speed*0.09-math.sin(q.life_time*720)*math.clamp(q.ground_speed*0.04,0,0.16))*math.clamp(v.roaming.gemini_chest_delta??0,0,1),3.1,0.34,0.9),-0.22*math.clamp(v.roaming.gemini_chest_delta??0,0,1),0.22*math.clamp(v.roaming.gemini_chest_delta??0,0,1))",
-            "-0.04*math.clamp(v.roaming.gemini_chest_delta??0,0,1)"
+            "math.clamp(ysm.second_order('gemini_chest_py',-((q.vertical_speed*3.2+math.sin(q.life_time*720)*math.clamp(q.ground_speed*1.35,0,5.2)+math.sin(v.attack_time*180)*2.2+q.is_swimming*math.sin(q.life_time*360)*1.4)*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))*0.018,3.5,0.44,0.75),-0.10*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1),0.10*math.clamp((math.clamp(v.roaming.gemini_chest_delta??0,-1,1)+1)*0.5,0,1))",
+            "-math.max(math.clamp(v.roaming.gemini_chest_delta??0,-1,1),0)*0.03"
           ]
         }
       },

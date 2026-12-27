@@ -187,9 +187,9 @@
           {
             "type": "range",
             "title": "胸围调节",
-            "description": "默认 0 不变；向右增大胸围，跑步/跳跃自带物理弹性晃动且自动避让抽绳与字母",
+            "description": "默认 0 不变；向左可调至平胸（-1），向右增大；非平胸时随各类移动与动作自然轻微晃动",
             "value": "v.roaming.gemini_chest_delta",
-            "min": 0.0,
+            "min": -1.0,
             "max": 1.0,
             "step": 0.05
           }
