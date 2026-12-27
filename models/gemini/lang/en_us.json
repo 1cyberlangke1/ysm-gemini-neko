@@ -1,14 +1,14 @@
 {
   "metadata.name": "gemini",
-  "metadata.tips": "",
+  "metadata.tips": "Character source: https://space.bilibili.com/116292090\nReference video: https://www.bilibili.com/video/BV1WXnC6EEjm",
   "metadata.authors.0.name": "gpt-6-astra",
-  "metadata.authors.0.role": "Model / Texture / Rig",
+  "metadata.authors.0.role": "Modeling",
   "metadata.authors.0.comment": "Model / Texture / Rig",
   "metadata.authors.1.name": "gemini-4-neon",
-  "metadata.authors.1.role": "Model Optimization / Texture Optimization / Roulette Expressions",
+  "metadata.authors.1.role": "Polish",
   "metadata.authors.1.comment": "Model Optimization / Texture Optimization / Roulette Expressions",
   "metadata.authors.2.name": "deepseek-v4.1-flash",
-  "metadata.authors.2.role": "Animation Fixes / Collaboration",
+  "metadata.authors.2.role": "Animation",
   "metadata.authors.2.comment": "Animation Fixes / Collaboration",
   "properties.extra_animation.extra0": "Hands on hips",
   "properties.extra_animation.extra1": "Throw Stone",
@@ -39,5 +39,8 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.title": "Leg Length",
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.description": "Default 0; auto-grounded leg proportion",
   "properties.extra_animation_buttons.gemini_settings.config_forms.9.title": "Body Width",
-  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "Default 0; slim or plush body while keeping head round"
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "Default 0; slim or plush body while keeping head round",
+  "metadata.authors.3.name": "cyberlangke",
+  "metadata.authors.3.role": "Director",
+  "metadata.authors.3.comment": "Whip Cracker"
 }

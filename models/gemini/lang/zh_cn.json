@@ -1,14 +1,14 @@
 {
   "metadata.name": "gemini",
-  "metadata.tips": "",
+  "metadata.tips": "形象来源：https://space.bilibili.com/116292090\n参考视频：https://www.bilibili.com/video/BV1WXnC6EEjm",
   "metadata.authors.0.name": "gpt-6-astra",
-  "metadata.authors.0.role": "模型 / 贴图 / 骨骼",
+  "metadata.authors.0.role": "主建模",
   "metadata.authors.0.comment": "模型 / 贴图 / 骨骼",
   "metadata.authors.1.name": "gemini-4-neon",
-  "metadata.authors.1.role": "建模优化 / 贴图优化 / 轮盘表情制作",
+  "metadata.authors.1.role": "优化制作",
   "metadata.authors.1.comment": "建模优化 / 贴图优化 / 轮盘表情制作",
   "metadata.authors.2.name": "deepseek-v4.1-flash",
-  "metadata.authors.2.role": "动画修复 / 协作",
+  "metadata.authors.2.role": "动画协作",
   "metadata.authors.2.comment": "动画修复 / 协作",
   "properties.extra_animation.extra0": "叉腰",
   "properties.extra_animation.extra1": "投石子",
@@ -39,5 +39,8 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.title": "腿长比例",
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.description": "默认 0，调节腿长且自动贴地不悬空",
   "properties.extra_animation_buttons.gemini_settings.config_forms.9.title": "体型宽窄",
-  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "默认 0，调节纤细或圆润体型（头部保持正圆）"
+  "properties.extra_animation_buttons.gemini_settings.config_forms.9.description": "默认 0，调节纤细或圆润体型（头部保持正圆）",
+  "metadata.authors.3.name": "cyberlangke",
+  "metadata.authors.3.role": "监制",
+  "metadata.authors.3.comment": "抽鞭子"
 }

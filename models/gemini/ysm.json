@@ -2,7 +2,7 @@
   "spec": 2,
   "metadata": {
     "name": "gemini",
-    "tips": "",
+    "tips": "形象来源：https://space.bilibili.com/116292090\n参考视频：https://www.bilibili.com/video/BV1WXnC6EEjm",
     "license": {
       "type": "Custom",
       "desc": "按用户提供的角色参考制作；基础动作改编自 YSM 官方内置默认模型（CC0）；参考图与角色的权利归其原权利人；本文件不另行授予第三方再分发许可。"
@@ -10,20 +10,37 @@
     "authors": [
       {
         "name": "gpt-6-astra",
-        "role": "模型 / 贴图 / 骨骼",
+        "role": "主建模",
+        "contact": {
+          "官网": "https://openai.com"
+        },
         "comment": "模型 / 贴图 / 骨骼"
       },
       {
         "name": "gemini-4-neon",
-        "role": "建模优化 / 贴图优化 / 轮盘表情制作",
+        "role": "优化制作",
+        "contact": {
+          "官网": "https://gemini.google.com"
+        },
         "comment": "建模优化 / 贴图优化 / 轮盘表情制作"
       },
       {
         "name": "deepseek-v4.1-flash",
-        "role": "动画修复 / 协作",
+        "role": "动画协作",
+        "contact": {
+          "官网": "https://www.deepseek.com"
+        },
         "comment": "动画修复 / 协作"
+      },
+      {
+        "name": "cyberlangke",
+        "role": "监制",
+        "comment": "抽鞭子"
       }
-    ]
+    ],
+    "link": {
+      "home": "https://www.bilibili.com/video/BV1WXnC6EEjm"
+    }
   },
   "properties": {
     "height_scale": 1.0,
