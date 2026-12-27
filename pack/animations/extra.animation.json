@@ -30173,51 +30173,51 @@
         },
         "CatTailBase": {
           "rotation": [
-            "14+math.sin(q.life_time*440)*3.5",
-            "math.sin(q.life_time*305)*7.5",
-            "math.sin(q.life_time*305-20)*2.5"
+            "14+math.sin(q.life_time*720)*3.0",
+            "math.sin(q.life_time*1080)*10.5",
+            "math.sin(q.life_time*1080-22)*3.2"
           ]
         },
         "CatTailSeg1": {
           "rotation": [
-            "8+math.sin(q.life_time*440-26)*3.8",
-            "math.sin(q.life_time*305-26)*8.5",
-            "math.sin(q.life_time*305-46)*2.6"
+            "8+math.sin(q.life_time*720-32)*3.4",
+            "math.sin(q.life_time*1080-32)*12.5",
+            "math.sin(q.life_time*1080-54)*3.5"
           ]
         },
         "CatTailSeg2": {
           "rotation": [
-            "4+math.sin(q.life_time*440-52)*4.2",
-            "math.sin(q.life_time*305-52)*9.5",
-            "math.sin(q.life_time*305-72)*2.9"
+            "4+math.sin(q.life_time*720-64)*3.8",
+            "math.sin(q.life_time*1080-64)*14.5",
+            "math.sin(q.life_time*1080-86)*3.8"
           ]
         },
         "CatTailSeg3": {
           "rotation": [
-            "-4+math.sin(q.life_time*440-78)*4.6",
-            "math.sin(q.life_time*305-78)*10.0",
-            "math.sin(q.life_time*305-98)*3.1"
+            "-4+math.sin(q.life_time*720-96)*4.2",
+            "math.sin(q.life_time*1080-96)*15.5",
+            "math.sin(q.life_time*1080-118)*4.0"
           ]
         },
         "CatTailSeg4": {
           "rotation": [
-            "-8+math.sin(q.life_time*440-104)*5.0",
-            "math.sin(q.life_time*305-104)*10.0",
-            "math.sin(q.life_time*305-124)*3.1"
+            "-8+math.sin(q.life_time*720-128)*4.5",
+            "math.sin(q.life_time*1080-128)*15.0",
+            "math.sin(q.life_time*1080-150)*4.2"
           ]
         },
         "CatTailSeg5": {
           "rotation": [
-            "-6+math.sin(q.life_time*440-130)*5.2",
-            "math.sin(q.life_time*305-130)*9.5",
-            "math.sin(q.life_time*305-150)*3.3"
+            "-6+math.sin(q.life_time*720-160)*4.8",
+            "math.sin(q.life_time*1080-160)*14.0",
+            "math.sin(q.life_time*1080-182)*4.4"
           ]
         },
         "CatTailTip": {
           "rotation": [
-            "-4+math.sin(q.life_time*440-156)*5.5",
-            "math.sin(q.life_time*305-156)*8.5",
-            "math.sin(q.life_time*305-176)*3.6"
+            "-4+math.sin(q.life_time*720-192)*5.0",
+            "math.sin(q.life_time*1080-192)*12.5",
+            "math.sin(q.life_time*1080-214)*4.6"
           ]
         },
         "EyeLeft": {
