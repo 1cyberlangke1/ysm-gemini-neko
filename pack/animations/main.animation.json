@@ -23782,18 +23782,18 @@
         },
         "DrawstringRightPhysics": {
           "rotation": [
-            "-(19.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
+            "-(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_right_up_r',ysm.input_horizontal*1.8,2.1,0.50,0.0),-3.5,3.5)"
           ],
           "position": [
             0,
-            0,
-            0
+            "math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14",
+            "-(math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.022)"
           ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.16",
+            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.11",
             1
           ]
         },
@@ -23806,18 +23806,18 @@
         },
         "DrawstringLeftPhysics": {
           "rotation": [
-            "-(19.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
+            "-(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_left_up_r',ysm.input_horizontal*-1.8,2.1,0.50,0.0),-3.5,3.5)"
           ],
           "position": [
             0,
-            0,
-            0
+            "math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14",
+            "-(math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.022)"
           ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.16",
+            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.11",
             1
           ]
         },
@@ -23873,7 +23873,7 @@
         },
         "DrawstringRightLower": {
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_cord_right_low_p',(19.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50)*0.88+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.55,1.8,0.28,0.0),-12,42)",
+            "math.clamp(ysm.second_order('gemini_cord_right_low_p',(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)*0.94+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.45,1.8,0.28,0.0),-12,56)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_right_low_r',ysm.input_horizontal*9.0+math.sin(q.life_time*380+25)*math.clamp(q.ground_speed*2.4,0,8.5)*1,1.7,0.26,0.0),-14,14)"
           ],
@@ -23885,7 +23885,7 @@
         },
         "DrawstringLeftLower": {
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_cord_left_low_p',(19.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50)*0.88+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.55,1.8,0.28,0.0),-12,42)",
+            "math.clamp(ysm.second_order('gemini_cord_left_low_p',(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)*0.94+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.45,1.8,0.28,0.0),-12,56)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_left_low_r',ysm.input_horizontal*-9.0+math.sin(q.life_time*380+-25)*math.clamp(q.ground_speed*2.4,0,8.5)*-1,1.7,0.26,0.0),-14,14)"
           ],
