@@ -17,8 +17,8 @@ BROW_POSITION_SCALE = 0.28
 # 官方默认 height_scale=0.7 会连带缩放挂点手持物；gemini 为 1.0，故在挂点骨上补偿同样的 0.7 倍喵。
 HELD_ITEM_SCALE = 0.7
 # 轮盘设置用 v.roaming.gemini_star_style 在蓝紫星(0，默认)与彩色星(1)之间切换喵。
-STAR_BASE_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)"
-STAR_VISIBILITY = "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)"
+STAR_BASE_VISIBILITY = "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==0)"
+STAR_VISIBILITY = "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==1)"
 
 # 输入官方默认骨骼名，输出 gemini 对应骨骼列表；空列表表示该模板骨骼在当前骨架没有等价物喵。
 BONE_MAP = {

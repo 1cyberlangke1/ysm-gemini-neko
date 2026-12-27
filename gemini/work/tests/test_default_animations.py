@@ -204,9 +204,9 @@ class DefaultAnimationTests(unittest.TestCase):
         button = manifest["properties"]["extra_animation_buttons"][0]
         self.assertEqual(button["id"], "gemini_settings")
         self.assertEqual(button["config_forms"][0]["type"], "checkbox")
-        self.assertEqual(button["config_forms"][0]["value"], "v.roaming.gemini_star_headdress")
-        self.assertEqual(button["config_forms"][1]["type"], "checkbox")
-        self.assertEqual(button["config_forms"][1]["value"], "v.roaming.gemini_cat_tail")
+        self.assertEqual(button["config_forms"][1]["type"], "radio")
+        self.assertEqual(button["config_forms"][1]["value"], "v.roaming.gemini_star_headdress")
+        self.assertEqual(button["config_forms"][0]["value"], "v.roaming.gemini_cat_tail")
         self.assertEqual(button["config_forms"][2]["type"], "radio")
         self.assertEqual(button["config_forms"][2]["value"], "v.roaming.gemini_star_style")
         self.assertEqual(button["config_forms"][2]["labels"]["蓝紫星"], "v.roaming.gemini_star_style=0;")

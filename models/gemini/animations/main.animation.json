@@ -29364,9 +29364,6 @@
             0,
             "ysm.second_order('头发角速度', math.clamp(-0.02*q.yaw_speed,-60,60), 2, 0.6, 0)"
           ]
-        },
-        "Star": {
-          "scale": "!(v.roaming.gemini_star_init??0)?(v.roaming.gemini_star_headdress=1;v.roaming.gemini_star_init=1;):0;1"
         }
       }
     },
@@ -29684,10 +29681,10 @@
       "loop": true,
       "bones": {
         "Star": {
-          "scale": "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==1)"
+          "scale": "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==1)"
         },
         "StarBase": {
-          "scale": "(v.roaming.gemini_star_headdress??1)*((v.roaming.gemini_star_style??0)==0)"
+          "scale": "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==0)"
         },
         "ElytraLocator": {
           "scale": 0.7
