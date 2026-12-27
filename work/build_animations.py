@@ -27,7 +27,7 @@ from default_animations import (
 from motion_geometry import PoseGeometry
 PACK=ROOT/"models/gemini"
 TAU=math.tau
-CUSTOM_EXTRA_NAMES={"extra0":"叉腰","extra8":"猫猫摇","extra10":"流口水","extra11":"心动","extra12":"给心心","extra1":"投石子","extra14":"哭哭"}
+CUSTOM_EXTRA_NAMES={"extra0":"叉腰","extra8":"猫猫摇","extra10":"流口水","extra11":"心动","extra12":"给心心","extra1":"投石","extra14":"哭哭"}
 CUSTOM_EXTRA_NAMES_EN={"extra0":"Hands on hips","extra8":"Cat Sway","extra10":"Drooling","extra11":"Heart Eyes","extra12":"Hug Heart","extra1":"Throw Stone","extra14":"Crying"}
 # 官方默认轮盘动作 extra1..extra7 的中英文名称，并扩展专属叉腰与 4 套萌系表情动作喵。
 OFFICIAL_EXTRA_SRC_MAP={"extra13":"extra1","extra2":"extra2","extra3":"extra3","extra4":"extra4","extra5":"extra5","extra6":"extra6","extra7":"extra7"}
@@ -550,7 +550,7 @@ def _lang_entries(language: str) -> dict:
     if language=="zh_cn":
         return {
             "metadata.name":"gemini",
-            "metadata.tips":"1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换蓝紫星（默认）/ 彩色星发饰样式与显示\n轮盘配置支持表情配件、眉眼与嘴型自由组合；内含叉腰、猫猫摇、流口水、心动爱心眼、给心心、投石子与哭哭",
+            "metadata.tips":"1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换蓝紫星（默认）/ 彩色星发饰样式与显示\n轮盘配置支持表情配件、眉眼与嘴型自由组合；内含叉腰、猫猫摇、流口水、心动爱心眼、给心心、投石与哭哭",
             "metadata.authors.0.name":"gpt-6-astra",
             "metadata.authors.0.role":"主建模",
             "metadata.authors.0.comment":"按三视图与表情参考制作 gemini，并适配官方默认动作",
