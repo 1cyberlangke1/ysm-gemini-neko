@@ -20028,9 +20028,6 @@
             -5.0
           ]
         },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
         "EyeLeftIris": {
           "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
         },
