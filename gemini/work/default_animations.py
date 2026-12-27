@@ -553,6 +553,20 @@ def apply_runtime_overrides(animations: dict) -> None:
     p2["animation_length"] = 1
     p2.setdefault("bones", {}).update({'All': {'scale': ['math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))', 'math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))', 'math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))']}, 'Body': {'scale': [1, '1/math.max(0.5,1+(v.roaming.gemini_leg_delta??0))', 1]}, 'AllHead': {'scale': ['(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))', '1+(v.roaming.gemini_head_delta??0)', '(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))']}})
 
+
+    # 修复眨眼到底仍残留眼白与发光瞳孔的渲染问题：linear + 闭眼谷底 [0,0,0] 喵。
+    bc = animations.get("pre_parallel1")
+    if isinstance(bc, dict):
+        bb = bc.setdefault("bones", {})
+        es = {"0.0":{"post":[1,1,1],"lerp_mode":"linear"},"0.075":{"post":[1,0.08,1],"lerp_mode":"linear"},"0.0833":{"post":[0,0,0],"lerp_mode":"linear"},"0.2083":{"post":[0,0,0],"lerp_mode":"linear"},"0.2167":{"post":[1,0.08,1],"lerp_mode":"linear"},"0.2917":{"post":[1,1,1],"lerp_mode":"linear"},"4.0":{"post":[1,1,1],"lerp_mode":"linear"}}
+        lp = {"0.0":{"post":[0,0,0],"lerp_mode":"linear"},"0.0833":{"post":[0,-0.48,0],"lerp_mode":"linear"},"0.2083":{"post":[0,-0.48,0],"lerp_mode":"linear"},"0.2917":{"post":[0,0,0],"lerp_mode":"linear"},"4.0":{"post":[0,0,0],"lerp_mode":"linear"}}
+        br = {"0.0":{"post":[0,0,0],"lerp_mode":"linear"},"0.0833":{"post":[0,-0.42,0],"lerp_mode":"linear"},"0.2083":{"post":[0,-0.42,0],"lerp_mode":"linear"},"0.2917":{"post":[0,0,0],"lerp_mode":"linear"},"4.0":{"post":[0,0,0],"lerp_mode":"linear"}}
+        for s in ("Left","Right"):
+            bb[f"Eye{s}"] = {"scale": copy.deepcopy(es)}
+            bb[f"Eye{s}Lash"] = {"position": copy.deepcopy(lp)}
+            bb[f"Brow{s}"] = {"position": copy.deepcopy(br)}
+
+
 def close_loop_seams(animations: dict) -> None:
     """输入动画表，将循环剪辑首尾都存在的关键帧末值对齐首值，消除官方模板的微小接缝喵。"""
     for clip in animations.values():

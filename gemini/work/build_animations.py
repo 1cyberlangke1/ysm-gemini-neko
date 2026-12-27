@@ -608,6 +608,9 @@ def _migrate_arm_closed_eyes(arms: dict) -> None:
                     bones.setdefault(lash_key, {})["position"] = _map_channel(pos, z_to_y)
             # 拉弓/持物瞄准时保持正常瞳孔大小，不做缩小缩放喵。
             bones.pop(f"Eye{side}Iris", None)
+            et = bones.get(f"Eye{side}")
+            if isinstance(et, dict) and isinstance(et.get("scale"), dict):
+                et["scale"] = {tk: ({"post":[0,0,0],"lerp_mode":"linear"} if isinstance((e.get("post") if isinstance(e,dict) else e),list) and len(e.get("post") if isinstance(e,dict) else e)==3 and (e.get("post") if isinstance(e,dict) else e)[1]==0 else ({"post":list(e.get("post") if isinstance(e,dict) else e),"lerp_mode":"linear"} if isinstance((e.get("post") if isinstance(e,dict) else e),list) else e)) for tk, e in et["scale"].items()}
 
 
 def _polish_seated_and_crouch_clips(animations: dict) -> None:
