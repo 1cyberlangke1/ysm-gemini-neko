@@ -39,9 +39,9 @@ ROULETTE_LABELS_ZH={"extra0":CUSTOM_EXTRA_NAMES["extra0"],**OFFICIAL_EXTRA_LABEL
 ROULETTE_LABELS_EN={"extra0":CUSTOM_EXTRA_NAMES_EN["extra0"],**OFFICIAL_EXTRA_LABELS_EN,"extra8":CUSTOM_EXTRA_NAMES_EN["extra8"],"extra9":"Settings","extra10":CUSTOM_EXTRA_NAMES_EN["extra10"],"extra11":CUSTOM_EXTRA_NAMES_EN["extra11"],"extra12":CUSTOM_EXTRA_NAMES_EN["extra12"],"extra13":OFFICIAL_EXTRA_LABELS_EN["extra13"],"extra14":CUSTOM_EXTRA_NAMES_EN["extra14"]}
 ROULETTE_ENTRIES={"extra0":CUSTOM_EXTRA_NAMES["extra0"],**{key:value for key,value in OFFICIAL_EXTRA_LABELS_ZH.items()},"extra8":CUSTOM_EXTRA_NAMES["extra8"],"extra9":f"#{SETTINGS_ID}","extra10":CUSTOM_EXTRA_NAMES["extra10"],"extra11":CUSTOM_EXTRA_NAMES["extra11"],"extra12":CUSTOM_EXTRA_NAMES["extra12"],"extra13":CUSTOM_EXTRA_NAMES["extra13"],"extra14":CUSTOM_EXTRA_NAMES["extra14"]}
 AUTHORS=[
-    {"name":"gpt-6-astra","role":"模型 / 贴图 / 骨骼","comment":"按三视图与表情参考制作 gemini，并适配官方默认动作"},
-    {"name":"gemini-4-neon","role":"建模优化 / 贴图优化 / 轮盘表情制作","comment":"重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模"},
-    {"name":"deepseek-v4.1-flash","role":"动画修复 / 协作","comment":"协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验"},
+    {"name":"gpt-6-astra","avatar":"avatar/gpt-6-astra.png","role":"模型 / 贴图 / 骨骼","comment":"按三视图与表情参考制作 gemini，并适配官方默认动作"},
+    {"name":"gemini-4-neon","avatar":"avatar/gemini-4-neon.png","role":"建模优化 / 贴图优化 / 轮盘表情制作","comment":"重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模"},
+    {"name":"deepseek-v4.1-flash","avatar":"avatar/deepseek-v4.1-flash.png","role":"动画修复 / 协作","comment":"协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验"},
 ]
 
 
