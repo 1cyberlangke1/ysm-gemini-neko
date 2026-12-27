@@ -44,5 +44,7 @@
   "metadata.authors.3.role": "Director",
   "metadata.authors.3.comment": "Whip Cracker",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.title": "Show cat tail",
-  "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Off by default; toggles the animated blue-tipped cat tail"
+  "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Off by default; toggles the animated blue-tipped cat tail",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.11.title": "Chest Size",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.11.description": "Default 0 (unchanged); increases bust volume with sprint/jump physics and drawstring clearance"
 }
