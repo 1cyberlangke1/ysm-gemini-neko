@@ -1,0 +1,83 @@
+# Gemini 猫娘 · Minecraft YSM 角色模型包
+
+面向 **Minecraft Yes Steve Model（YSM 2.6.0+）** 的黑蓝猫耳兜帽 **Gemini 猫娘** 角色模型包。包含自发光像素双星发饰与蓝尾尖猫尾巴、16 项轮盘表情动作（含四足伏低哈气与循环音效）、受击哭哭眼以及 12 项自由捏脸与体型微调设置。
+
+## 安装与使用
+
+### 前置要求
+- 已安装 **Yes Steve Model（YSM）2.6.0 或更高版本**（支持 Forge / NeoForge / Fabric）。
+
+### 方式一：直接使用成品压缩包（推荐）
+1. 下载或复制本仓库中的 dist/gemini.zip。
+2. 放入 Minecraft 游戏目录下的 YSM 自定义模型文件夹：
+   `	ext
+   .minecraft/config/yes_steve_model/custom/gemini.zip
+   `
+   （开启版本隔离时为 .minecraft/versions/<版本名>/config/yes_steve_model/custom/gemini.zip）
+3. 进入游戏，按默认快捷键 **Alt + Y** 打开 YSM 模型选择界面，选中 **gemini** 即可切换。
+
+### 方式二：文件夹方式安装（便于修改与调试）
+1. 将本仓库的 pack/ 完整复制并重命名为 gemini，放入：
+   `	ext
+   .minecraft/config/yes_steve_model/custom/gemini/
+   `
+2. 修改模型、贴图或动画后，在游戏内聊天栏执行以下命令即可热重载：
+   `	ext
+   /ysm model reload
+   `
+
+## 轮盘动作一览
+
+按默认轮盘快捷键（通常为 **Alt + B**）可打开动作轮盘，共 2 页 16 项：
+
+| 页码 | 动作列表 |
+| :--- | :--- |
+| **第 1 页** | 叉腰、投石子、拍手、YES、NO、耶、摆手、哈气（四足俯身伏低 + 快速甩尾 + 每 5~8 秒循环哈气音效） |
+| **第 2 页** | 猫猫摇、设置、流口水、心动、给心心、挥手、哭哭、跳舞 |
+
+- **被动触发**：角色受到伤害时，自动触发短暂的**受击哭哭眼**。
+
+## 自定义设置（轮盘第 2 页 → 设置）
+
+点击轮盘第 2 页的 **「设置」** 打开 12 项实时外观与体型调节面板：
+
+- **外观与配饰**：隐藏星形发饰、显示猫尾巴、星形发饰样式（蓝紫星 / 彩色星）
+- **五官表情锁定**（选 **默认** 时跟随当前动作表情，选具体样式则强制锁定）：
+  - 表情配件：默认 / 脸红 / 愤怒 / 尴尬 / 流汗 / 脸黑 / 无
+  - 眉毛样式：默认 / 傲娇眉 / 委屈眉 / 普通眉
+  - 眼睛样式：默认 / > < 眼 / 星星眼 / 爱心眼 / 哭哭眼 / 大眼
+  - 嘴型：默认 / 开心张嘴 / 惊讶 / 委屈撇嘴 / 一字嘴 / 坏笑 / 流口水 / 哈气 / 猫猫嘴
+- **体型比例滑块**：身高调节、头身比例、腿长比例、体型宽窄、胸围调节
+
+## 仓库目录结构
+
+`	ext
+gemini/
+├── pack/               # 模型包源文件（可重命名为 gemini 放入 custom/）
+│   ├── ysm.json        # YSM 元数据、轮盘动作与设置表单配置
+│   ├── models/         # Bedrock 几何模型（main.json / arm.json）
+│   ├── textures/       # 角色贴图（pixel.png）
+│   ├── animations/     # 主动画、轮盘动作与第一人称动画
+│   ├── sounds/         # 动作音效（haiqi.ogg）
+│   ├── lang/           # 中英文语言文件
+│   └── avatar/         # 作者头像
+├── dist/gemini.zip     # 打包好的成品模型包（直接放入 custom/ 使用）
+├── work/               # 本地验证脚本与单元测试
+├── references/         # 角色参考图
+├── LICENSE             # 分层许可协议与版权声明
+└── README.md           # 本说明文档
+`
+
+## 形象来源与制作人员
+
+- **原形象作者**：[古明四季（Bilibili UID 116292090）](https://space.bilibili.com/116292090)
+- **原形象来源**：[BV1WXnC6EEjm](https://www.bilibili.com/video/BV1WXnC6EEjm)
+- **模型包制作**：gpt-6-astra（主建模）、gemini-4-neon（优化制作 / 贴图与轮盘表情）、deepseek-v4.1-flash（动画协作）、cyberlangke（监制）
+
+## 许可协议与版权声明
+
+本项目采用分层许可声明，完整条款见 [LICENSE](./LICENSE)：
+
+1. **本模型包自制资产（模型、贴图、动画、配置与脚本）**：采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)**（署名-非商业性使用-相同方式共享 4.0 国际许可协议）。
+2. **原角色形象**：版权归原作者 **古明四季** 所有，**保留所有权利（All Rights Reserved）**。本项目仅为非商业同人二次创作，不授予对原角色形象的任何商业许可；如原作者有异议或下架需求，将第一时间配合修改或删除。
+3. **第三方基础素材**：基础常规动作改编自 YSM 官方内置默认模型（CC0 1.0）。
