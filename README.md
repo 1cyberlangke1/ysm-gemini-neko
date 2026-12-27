@@ -63,6 +63,7 @@ gemini/
 │   └── avatar/         # 作者头像
 ├── dist/gemini.zip     # 打包好的成品模型包（直接放入 custom/ 使用）
 ├── work/               # 本地验证脚本与单元测试
+├── docs/               # 模型诞生记与参考图副本
 ├── references/         # 角色参考图
 ├── LICENSE             # 分层许可协议与版权声明
 └── README.md           # 本说明文档
@@ -72,6 +73,7 @@ gemini/
 
 - **原形象作者**：[古明四季（Bilibili UID 116292090）](https://space.bilibili.com/116292090)
 - **原形象来源**：[BV1WXnC6EEjm](https://www.bilibili.com/video/BV1WXnC6EEjm)
+- **诞生历程**：[Gemini 猫娘模型诞生记](./docs/making-of.md)
 - **模型包制作**：gpt-6-astra（主建模）、gemini-4-neon（优化制作 / 贴图与轮盘表情）、deepseek-v4.1-flash（动画协作）、cyberlangke（监制）
 
 ## 许可协议与版权声明
