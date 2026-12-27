@@ -31,6 +31,5 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Switch between the default blue-violet star and the colorful star",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星": "Blue-violet star (Default)",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星": "Colorful star",
-  "files.player.texture.pixel": "Pixel reference · dual-star atlas",
-  "files.player.texture.base": "Original base · dual-star atlas"
+  "files.player.texture.pixel": "gemini"
 }

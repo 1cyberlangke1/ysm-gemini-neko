@@ -563,8 +563,7 @@ def _lang_entries(language: str) -> dict:
             "properties.extra_animation_buttons.gemini_settings.config_forms.1.description":"在蓝紫星（默认）与彩色星之间切换",
             "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星":"蓝紫星（默认）",
             "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星":"彩色星",
-            "files.player.texture.pixel":"像素参考 · 双星图集",
-            "files.player.texture.base":"base 原版 · 双星图集",
+            "files.player.texture.pixel":"gemini",
         }
     return {
         "metadata.name":"gemini",
@@ -585,8 +584,7 @@ def _lang_entries(language: str) -> dict:
         "properties.extra_animation_buttons.gemini_settings.config_forms.1.description":"Switch between the default blue-violet star and the colorful star",
         "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星":"Blue-violet star (Default)",
         "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星":"Colorful star",
-        "files.player.texture.pixel":"Pixel reference · dual-star atlas",
-        "files.player.texture.base":"Original base · dual-star atlas",
+        "files.player.texture.pixel":"gemini",
     }
 
 
@@ -617,21 +615,21 @@ def _polish_seated_and_crouch_clips(animations: dict) -> None:
     if "ride" in animations:
         b = animations["ride"].setdefault("bones", {})
         b.setdefault("Waist", {})["position"] = [0, 0.6, 0]
-        for k, r in [("RightLeg",[-48,24,16]),("LeftLeg",[-48,-24,-16]),("RightLowerLeg",[42,0,0]),("LeftLowerLeg",[42,0,0]),("HoodieHem",[-10,0,0])]: _s(b,k,r)
+        for k, r in [("RightLeg",[-64,38,42]),("LeftLeg",[-64,-38,-42]),("RightLowerLeg",[54,0,-14]),("LeftLowerLeg",[54,0,14]),("HoodieHem",[-12,0,0])]: _s(b,k,r)
     if "ride_pig" in animations:
         b = animations["ride_pig"].setdefault("bones", {})
-        b.setdefault("All", {})["position"] = [0, -0.4, 0.5]
+        b.setdefault("All", {})["position"] = [0, -0.4, 0.8]
         b.setdefault("Waist", {})["position"] = [0, 0, 0]
-        for k, r in [("RightLeg",[-54,24,14]),("LeftLeg",[-54,-24,-14]),("RightLowerLeg",[46,0,0]),("LeftLowerLeg",[46,0,0]),("HoodieHem",[-10,0,0])]: _s(b,k,r)
+        for k, r in [("RightLeg",[-66,38,42]),("LeftLeg",[-66,-38,-42]),("RightLowerLeg",[56,0,-14]),("LeftLowerLeg",[56,0,14]),("HoodieHem",[-12,0,0])]: _s(b,k,r)
     if "boat" in animations:
         b = animations["boat"].setdefault("bones", {})
-        b.setdefault("Waist", {})["position"] = [0, -1.45, 1.5]
-        for k, r in [("RightLeg",[-88,10,0]),("LeftLeg",[-88,-10,0]),("RightLowerLeg",[2,0,0]),("LeftLowerLeg",[2,0,0]),("RightArm",[-46,-14,18]),("LeftArm",[-46,14,-18]),("RightForeArm",[-24,0,0]),("LeftForeArm",[-24,0,0]),("HoodieHem",[-16,0,0])]: _s(b,k,r)
+        b.setdefault("Waist", {})["position"] = [0, -1.45, 3.6]
+        for k, r in [("RightLeg",[-90,12,0]),("LeftLeg",[-90,-12,0]),("RightLowerLeg",[12,0,0]),("LeftLowerLeg",[12,0,0]),("RightFoot",[-12,0,0]),("LeftFoot",[-12,0,0]),("HoodieHem",[-16,0,0])]: _s(b,k,r)
     if "sit" in animations:
         b = animations["sit"].setdefault("bones", {})
-        b["All"] = {"position": [0, -0.7, 0.8]}
+        b["All"] = {"position": [0, -0.6, 3.2]}
         b["Waist"] = {"position": [0, 0, 0], "rotation": [4, 0, 0]}
-        for k, r in [("HoodieHem",[-18,0,0]),("RightLeg",[-136,12,0]),("LeftLeg",[-136,-12,0]),("RightLowerLeg",[130,0,0]),("LeftLowerLeg",[130,0,0]),("RightFoot",[18,0,0]),("LeftFoot",[18,0,0]),("RightArm",[-48,-18,10]),("LeftArm",[-48,18,-10]),("RightForeArm",[-32,0,0]),("LeftForeArm",[-32,0,0])]: _s(b,k,r)
+        for k, r in [("HoodieHem",[-18,0,0]),("RightLeg",[-138,12,0]),("LeftLeg",[-138,-12,0]),("RightLowerLeg",[132,0,0]),("LeftLowerLeg",[132,0,0]),("RightFoot",[0,0,0]),("LeftFoot",[0,0,0]),("RightArm",[-44,0,-4]),("LeftArm",[-44,0,4]),("RightForeArm",[-40,0,0]),("LeftForeArm",[-40,0,0])]: _s(b,k,r)
     for name in ("sneak", "sneaking"):
         if name in animations:
             b = animations[name].setdefault("bones", {})
@@ -873,7 +871,7 @@ def build() -> None:
                     "extra":"animations/extra.animation.json",
                     "fp_arm":"animations/fp.arm.animation.json",
                 },
-                "texture":["textures/pixel.png","textures/base.png"],
+                "texture":["textures/pixel.png"],
             },
             "language_path":"lang",
         },

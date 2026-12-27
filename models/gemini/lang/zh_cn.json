@@ -31,6 +31,5 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "在蓝紫星（默认）与彩色星之间切换",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.蓝紫星": "蓝紫星（默认）",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.labels.彩色星": "彩色星",
-  "files.player.texture.pixel": "像素参考 · 双星图集",
-  "files.player.texture.base": "base 原版 · 双星图集"
+  "files.player.texture.pixel": "gemini"
 }

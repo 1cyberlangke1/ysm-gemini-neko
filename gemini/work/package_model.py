@@ -78,7 +78,7 @@ def package():
     shutil.copyfile(archive,stable)
     clips=[PACK/f"animations/{name}.animation.json" for name in ("main","extra","arm")]
     projects=[]
-    for texture,filename in (("pixel","gemini.bbmodel"),("base","gemini-base.bbmodel")):
+    for texture,filename in (("pixel","gemini.bbmodel"),):
         projects.append(_export_project(PACK/"models/main.json",PACK/f"textures/{texture}.png",clips,destination/filename))
     projects.append(_export_project(PACK/"models/arm.json",PACK/"textures/pixel.png",[PACK/"animations/fp.arm.animation.json"],destination/"gemini-arms.bbmodel"))
     files=[archive,*[destination/project["file"] for project in projects]]

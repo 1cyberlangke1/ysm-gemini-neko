@@ -139,8 +139,7 @@
         "fp_arm": "animations/fp.arm.animation.json"
       },
       "texture": [
-        "textures/pixel.png",
-        "textures/base.png"
+        "textures/pixel.png"
       ]
     },
     "language_path": "lang"
