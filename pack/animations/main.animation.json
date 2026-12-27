@@ -24078,7 +24078,7 @@
           "scale": "((v.roaming.gemini_eye??0)!=1)&&(!(v.gemini_hurt_cry??0))"
         },
         "MouthHiss": {
-          "scale": 0
+          "scale": "(v.roaming.gemini_mouth??0)==7"
         }
       },
       "animation_length": 1

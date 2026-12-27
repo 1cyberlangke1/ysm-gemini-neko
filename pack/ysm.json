@@ -59,7 +59,7 @@
       "extra4": "NO",
       "extra5": "耶",
       "extra6": "摆手",
-      "extra7": "跳舞",
+      "extra7": "哈气",
       "extra8": "猫猫摇",
       "extra9": "#gemini_settings",
       "extra10": "流口水",
@@ -67,7 +67,7 @@
       "extra12": "给心心",
       "extra13": "挥手",
       "extra14": "哭哭",
-      "extra15": "哈气"
+      "extra15": "跳舞"
     },
     "extra_animation_buttons": [
       {
@@ -137,7 +137,7 @@
           {
             "type": "radio",
             "title": "嘴型",
-            "description": "切换猫猫嘴、开心张嘴、惊讶、委屈、一字嘴与坏笑",
+            "description": "切换猫猫嘴、开心张嘴、惊讶、委屈、一字嘴、坏笑、流口水与哈气嘴",
             "value": "v.roaming.gemini_mouth",
             "labels": {
               "猫猫嘴": "v.roaming.gemini_mouth=0;",
@@ -146,7 +146,8 @@
               "委屈撇嘴": "v.roaming.gemini_mouth=3;",
               "一字嘴": "v.roaming.gemini_mouth=4;",
               "坏笑": "v.roaming.gemini_mouth=5;",
-              "流口水": "v.roaming.gemini_mouth=6;"
+              "流口水": "v.roaming.gemini_mouth=6;",
+              "哈气": "v.roaming.gemini_mouth=7;"
             }
           },
           {

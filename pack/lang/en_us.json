@@ -17,7 +17,7 @@
   "properties.extra_animation.extra4": "NO",
   "properties.extra_animation.extra5": "Yep",
   "properties.extra_animation.extra6": "Swing",
-  "properties.extra_animation.extra7": "Dance",
+  "properties.extra_animation.extra7": "Hiss",
   "properties.extra_animation.extra8": "Cat Sway",
   "properties.extra_animation.extra9": "Settings",
   "properties.extra_animation.extra10": "Drooling",
@@ -47,5 +47,5 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.description": "Off by default; toggles the animated blue-tipped cat tail",
   "properties.extra_animation_buttons.gemini_settings.config_forms.11.title": "Chest Size",
   "properties.extra_animation_buttons.gemini_settings.config_forms.11.description": "Default 0 (unchanged); 0..2 range up to extra-full bust with natural movement physics",
-  "properties.extra_animation.extra15": "Hiss"
+  "properties.extra_animation.extra15": "Dance"
 }
