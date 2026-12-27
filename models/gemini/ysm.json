@@ -75,19 +75,15 @@
         "config_forms": [
           {
             "type": "checkbox",
-            "title": "显示猫尾巴",
-            "description": "默认关闭，开启后显示带动态摇摆与物理跟随的蓝尾尖猫尾",
-            "value": "v.roaming.gemini_cat_tail"
+            "title": "隐藏星形发饰",
+            "description": "默认显示头顶像素星形头饰，勾选后隐藏",
+            "value": "v.roaming.gemini_star_headdress"
           },
           {
-            "type": "radio",
-            "title": "星形发饰",
-            "description": "默认显示，可切换显示或隐藏头顶的像素星形头饰",
-            "value": "v.roaming.gemini_star_headdress",
-            "labels": {
-              "显示": "v.roaming.gemini_star_headdress=0;",
-              "隐藏": "v.roaming.gemini_star_headdress=1;"
-            }
+            "type": "checkbox",
+            "title": "显示猫尾巴",
+            "description": "默认隐藏猫尾巴，勾选后在背后显示深蓝渐变的双节像素猫尾巴",
+            "value": "v.roaming.gemini_cat_tail"
           },
           {
             "type": "radio",
