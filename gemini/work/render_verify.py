@@ -115,11 +115,11 @@ def render_view(xforms, cam_yaw=0.0, cam_pitch=0.0, center=(0,17.2,0), scale=28.
 
 def bust_xf(d):
     return {
-        "ChestVolume": {"scale": [1+0.05*d, 1+0.04*d, 1+0.72*d], "position": [0, 0.30*d, -0.04*d]},
-        "DrawstringRightPhysics": {"rotation": [-16.5*d, 0, 0], "position": [0, 0, -0.18*d], "scale": [1, 1+0.06*d, 1]},
-        "DrawstringLeftPhysics":  {"rotation": [-16.5*d, 0, 0], "position": [0, 0, -0.18*d], "scale": [1, 1+0.06*d, 1]},
-        "DrawstringRightLower": {"rotation": [16.5*d, 0, 0], "scale": [1, 1+0.16*d, 1]},
-        "DrawstringLeftLower":  {"rotation": [16.5*d, 0, 0], "scale": [1, 1+0.16*d, 1]},
+        "ChestPhysics": {"scale": [1+0.05*d, 1+0.04*d, 1+0.72*d], "position": [0, 0.30*d, -0.04*d]},
+        "DrawstringRightPhysics": {"rotation": [-19.0*d, 0, 0], "position": [0, 0, 0], "scale": [1, 1+0.16*d, 1]},
+        "DrawstringLeftPhysics":  {"rotation": [-19.0*d, 0, 0], "position": [0, 0, 0], "scale": [1, 1+0.16*d, 1]},
+        "DrawstringRightLower": {"rotation": [16.8*d, 0, 0], "scale": [1, 1+0.12*d, 1]},
+        "DrawstringLeftLower":  {"rotation": [16.8*d, 0, 0], "scale": [1, 1+0.12*d, 1]},
     }
 
 s1 = Image.new("RGB", (1020, 680), (20, 20, 25))
