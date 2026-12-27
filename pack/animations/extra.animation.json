@@ -2625,7 +2625,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -11984,7 +11984,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -13374,7 +13374,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -15081,7 +15081,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -18620,7 +18620,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):1"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -20795,7 +20795,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthSmugOpt": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
@@ -30761,7 +30761,7 @@
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):1"
         },
         "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==0):0"
+          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
         },
         "MouthHappy": {
           "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"

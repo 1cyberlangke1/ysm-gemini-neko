@@ -24039,7 +24039,7 @@
           "scale": "((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))"
         },
         "MouthSmile": {
-          "scale": "(v.roaming.gemini_mouth??0)==0"
+          "scale": "((v.roaming.gemini_mouth??0)==0)||((v.roaming.gemini_mouth??0)==8)"
         },
         "MouthHappy": {
           "scale": "(v.roaming.gemini_mouth??0)==1"

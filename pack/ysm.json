@@ -124,10 +124,11 @@
           {
             "type": "radio",
             "title": "眼睛样式",
-            "description": "切换默认大眼、> < 眼与星星眼",
+            "description": "默认跟随动作；也可强制锁定大眼、> < 眼、星星眼、爱心眼或哭哭眼",
             "value": "v.roaming.gemini_eye",
             "labels": {
-              "默认大眼": "v.roaming.gemini_eye=0;",
+              "默认": "v.roaming.gemini_eye=0;",
+              "大眼": "v.roaming.gemini_eye=5;",
               "> < 眼": "v.roaming.gemini_eye=1;",
               "星星眼": "v.roaming.gemini_eye=2;",
               "爱心眼": "v.roaming.gemini_eye=3;",
@@ -137,10 +138,11 @@
           {
             "type": "radio",
             "title": "嘴型",
-            "description": "切换猫猫嘴、开心张嘴、惊讶、委屈、一字嘴、坏笑、流口水与哈气嘴",
+            "description": "默认跟随动作；也可强制锁定猫猫嘴、开心张嘴、惊讶、委屈、一字嘴、坏笑、流口水或哈气嘴",
             "value": "v.roaming.gemini_mouth",
             "labels": {
-              "猫猫嘴": "v.roaming.gemini_mouth=0;",
+              "默认": "v.roaming.gemini_mouth=0;",
+              "猫猫嘴": "v.roaming.gemini_mouth=8;",
               "开心张嘴": "v.roaming.gemini_mouth=1;",
               "惊讶": "v.roaming.gemini_mouth=2;",
               "委屈撇嘴": "v.roaming.gemini_mouth=3;",
