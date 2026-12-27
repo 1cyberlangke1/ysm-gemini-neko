@@ -14,7 +14,7 @@ from ysm_engine.package import package_all
 WORK=Path(__file__).resolve().parent
 ROOT=WORK.parents[1]
 PACK=ROOT/"models/gemini"
-AUTHORS=["GPT-6-Astra","gemini-4-neon","deepseek-v4.1-flash"]
+AUTHORS=["gpt-6-astra","gemini-4-neon","deepseek-v4.1-flash"]
 AUTHOR=", ".join(AUTHORS)
 
 

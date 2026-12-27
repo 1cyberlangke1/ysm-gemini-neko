@@ -198,7 +198,7 @@ class DefaultAnimationTests(unittest.TestCase):
         manifest = json.loads((pack / "ysm.json").read_text(encoding="utf-8"))
         self.assertEqual(
             [author["name"] for author in manifest["metadata"]["authors"]],
-            ["GPT-6-Astra", "gemini-4-neon", "deepseek-v4.1-flash"],
+            ["gpt-6-astra", "gemini-4-neon", "deepseek-v4.1-flash"],
         )
         self.assertEqual(manifest["properties"]["extra_animation"]["extra9"], "#gemini_settings")
         button = manifest["properties"]["extra_animation_buttons"][0]

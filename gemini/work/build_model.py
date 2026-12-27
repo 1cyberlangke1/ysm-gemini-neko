@@ -1063,7 +1063,7 @@ class _Gemini:
         Image.fromarray(alt,"RGBA").save(PACK/"textures/base.png")
         scene=BedrockScene(PACK/"models/main.json",PACK/"textures/pixel.png")
         low,high=scene.compute_bounds()
-        report={"name":"gemini","author":"GPT-6-Astra, gemini-4-neon, deepseek-v4.1-flash","authors":["GPT-6-Astra","gemini-4-neon","deepseek-v4.1-flash"],"geometry_height_units":float(high[1]-low[1]),"height_scale":1.0,"effective_height_blocks":float((high[1]-low[1])/16),"bounds_min":low.tolist(),"bounds_max":high.tolist(),"bones":len(self.model.bones),"cubes":sum(len(b["cubes"]) for b in self.model.bones.values()),"internal_faces_removed":hidden_faces,"star_uv":self.star_uv,"atlas_size":[2048,2048],"parts":self.parts}
+        report={"name":"gemini","author":"gpt-6-astra, gemini-4-neon, deepseek-v4.1-flash","authors":["gpt-6-astra","gemini-4-neon","deepseek-v4.1-flash"],"geometry_height_units":float(high[1]-low[1]),"height_scale":1.0,"effective_height_blocks":float((high[1]-low[1])/16),"bounds_min":low.tolist(),"bounds_max":high.tolist(),"bones":len(self.model.bones),"cubes":sum(len(b["cubes"]) for b in self.model.bones.values()),"internal_faces_removed":hidden_faces,"star_uv":self.star_uv,"atlas_size":[2048,2048],"parts":self.parts}
         (WORK/"reports").mkdir(exist_ok=True)
         (WORK/"reports/model_measurements.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         print(json.dumps({k:v for k,v in report.items() if k not in ("parts","star_uv")},indent=2))

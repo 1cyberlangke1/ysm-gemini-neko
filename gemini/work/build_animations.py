@@ -27,7 +27,7 @@ from default_animations import (
 from motion_geometry import PoseGeometry
 PACK=ROOT/"models/gemini"
 TAU=math.tau
-CUSTOM_EXTRA_NAMES={"extra0":"叉腰","extra8":"猫猫摇","extra10":"流口水","extra11":"心动爱心眼","extra12":"给心心","extra1":"投石子","extra14":"哭哭"}
+CUSTOM_EXTRA_NAMES={"extra0":"叉腰","extra8":"猫猫摇","extra10":"流口水","extra11":"心动","extra12":"给心心","extra1":"投石子","extra14":"哭哭"}
 CUSTOM_EXTRA_NAMES_EN={"extra0":"Hands on hips","extra8":"Cat Sway","extra10":"Drooling","extra11":"Heart Eyes","extra12":"Hug Heart","extra1":"Throw Stone","extra14":"Crying"}
 # 官方默认轮盘动作 extra1..extra7 的中英文名称，并扩展专属叉腰与 4 套萌系表情动作喵。
 OFFICIAL_EXTRA_SRC_MAP={"extra13":"extra1","extra2":"extra2","extra3":"extra3","extra4":"extra4","extra5":"extra5","extra6":"extra6","extra7":"extra7"}
@@ -35,13 +35,13 @@ OFFICIAL_EXTRA_LABELS_ZH={"extra13":"挥手","extra2":"拍手","extra3":"YES","e
 OFFICIAL_EXTRA_LABELS_EN={"extra13":"Wave","extra2":"Clap","extra3":"YES","extra4":"NO","extra5":"Yep","extra6":"Swing","extra7":"Dance"}
 OFFICIAL_EXTRA_KEYS=tuple(OFFICIAL_EXTRA_SRC_MAP)
 SETTINGS_ID="gemini_settings"
-ROULETTE_LABELS_ZH={"extra0":CUSTOM_EXTRA_NAMES["extra0"],**OFFICIAL_EXTRA_LABELS_ZH,"extra8":CUSTOM_EXTRA_NAMES["extra8"],"extra9":"设置 · 发饰与表情","extra10":CUSTOM_EXTRA_NAMES["extra10"],"extra11":CUSTOM_EXTRA_NAMES["extra11"],"extra12":CUSTOM_EXTRA_NAMES["extra12"],"extra13":OFFICIAL_EXTRA_LABELS_ZH["extra13"],"extra14":CUSTOM_EXTRA_NAMES["extra14"]}
-ROULETTE_LABELS_EN={"extra0":CUSTOM_EXTRA_NAMES_EN["extra0"],**OFFICIAL_EXTRA_LABELS_EN,"extra8":CUSTOM_EXTRA_NAMES_EN["extra8"],"extra9":"Settings · Ornament & Expressions","extra10":CUSTOM_EXTRA_NAMES_EN["extra10"],"extra11":CUSTOM_EXTRA_NAMES_EN["extra11"],"extra12":CUSTOM_EXTRA_NAMES_EN["extra12"],"extra13":OFFICIAL_EXTRA_LABELS_EN["extra13"],"extra14":CUSTOM_EXTRA_NAMES_EN["extra14"]}
+ROULETTE_LABELS_ZH={"extra0":CUSTOM_EXTRA_NAMES["extra0"],**OFFICIAL_EXTRA_LABELS_ZH,"extra8":CUSTOM_EXTRA_NAMES["extra8"],"extra9":"设置","extra10":CUSTOM_EXTRA_NAMES["extra10"],"extra11":CUSTOM_EXTRA_NAMES["extra11"],"extra12":CUSTOM_EXTRA_NAMES["extra12"],"extra13":OFFICIAL_EXTRA_LABELS_ZH["extra13"],"extra14":CUSTOM_EXTRA_NAMES["extra14"]}
+ROULETTE_LABELS_EN={"extra0":CUSTOM_EXTRA_NAMES_EN["extra0"],**OFFICIAL_EXTRA_LABELS_EN,"extra8":CUSTOM_EXTRA_NAMES_EN["extra8"],"extra9":"Settings","extra10":CUSTOM_EXTRA_NAMES_EN["extra10"],"extra11":CUSTOM_EXTRA_NAMES_EN["extra11"],"extra12":CUSTOM_EXTRA_NAMES_EN["extra12"],"extra13":OFFICIAL_EXTRA_LABELS_EN["extra13"],"extra14":CUSTOM_EXTRA_NAMES_EN["extra14"]}
 ROULETTE_ENTRIES={"extra0":CUSTOM_EXTRA_NAMES["extra0"],**{key:value for key,value in OFFICIAL_EXTRA_LABELS_ZH.items()},"extra8":CUSTOM_EXTRA_NAMES["extra8"],"extra9":f"#{SETTINGS_ID}","extra10":CUSTOM_EXTRA_NAMES["extra10"],"extra11":CUSTOM_EXTRA_NAMES["extra11"],"extra12":CUSTOM_EXTRA_NAMES["extra12"],"extra13":CUSTOM_EXTRA_NAMES["extra13"],"extra14":CUSTOM_EXTRA_NAMES["extra14"]}
 AUTHORS=[
-    {"name":"GPT-6-Astra","role":"模型 / 贴图 / 骨骼 / 动画","comment":"按三视图与表情参考制作 gemini，并适配官方默认动作"},
-    {"name":"gemini-4-neon","role":"建模优化 / 方块人萌颜 / 动画与穿模修复","comment":"重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模"},
-    {"name":"deepseek-v4.1-flash","role":"动画 / 协作","comment":"协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验"},
+    {"name":"gpt-6-astra","role":"模型 / 贴图 / 骨骼","comment":"按三视图与表情参考制作 gemini，并适配官方默认动作"},
+    {"name":"gemini-4-neon","role":"建模优化 / 贴图优化 / 轮盘表情制作","comment":"重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模"},
+    {"name":"deepseek-v4.1-flash","role":"动画修复 / 协作","comment":"协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验"},
 ]
 
 
@@ -547,14 +547,14 @@ def _lang_entries(language: str) -> dict:
         return {
             "metadata.name":"gemini",
             "metadata.tips":"1.6 blocks · 黑色猫耳连帽衫\n轮盘设置可切换蓝紫星（默认）/ 彩色星发饰样式与显示\n轮盘配置支持表情配件、眉眼与嘴型自由组合；内含叉腰、猫猫摇、流口水、心动爱心眼、给心心、投石子与哭哭",
-            "metadata.authors.0.name":"GPT-6-Astra",
-            "metadata.authors.0.role":"模型 / 贴图 / 骨骼 / 动画",
+            "metadata.authors.0.name":"gpt-6-astra",
+            "metadata.authors.0.role":"模型 / 贴图 / 骨骼",
             "metadata.authors.0.comment":"按三视图与表情参考制作 gemini，并适配官方默认动作",
             "metadata.authors.1.name":"gemini-4-neon",
-            "metadata.authors.1.role":"建模优化 / 方块人萌颜 / 动画与穿模修复",
+            "metadata.authors.1.role":"建模优化 / 贴图优化 / 轮盘表情制作",
             "metadata.authors.1.comment":"重塑方块人像素萌颜、蓝白条纹骨盆与低面数结构，并修复闭眼及坐骑穿模",
             "metadata.authors.2.name":"deepseek-v4.1-flash",
-            "metadata.authors.2.role":"动画 / 协作",
+            "metadata.authors.2.role":"动画修复 / 协作",
             "metadata.authors.2.comment":"协助默认动作接入、弓箭持物微调、轮盘设置与收尾校验",
             **{f"properties.extra_animation.{key}":value for key,value in ROULETTE_LABELS_ZH.items()},
             "properties.extra_animation_buttons.gemini_settings.config_forms.0.title":"显示星形发饰",
@@ -569,7 +569,7 @@ def _lang_entries(language: str) -> dict:
     return {
         "metadata.name":"gemini",
         "metadata.tips":"1.6 blocks · Black cat-ear hoodie\nRoulette settings switch pixel rainbow star / base blue-violet star and visibility\nYSM official default base and roulette actions + custom hands-on-hips action",
-        "metadata.authors.0.name":"GPT-6-Astra",
+        "metadata.authors.0.name":"gpt-6-astra",
         "metadata.authors.0.role":"Model / Texture / Rig / Animation",
         "metadata.authors.0.comment":"Built gemini from the reference views and adapted the official default animations",
         "metadata.authors.1.name":"gemini-4-neon",
