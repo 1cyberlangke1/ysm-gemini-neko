@@ -23825,10 +23825,10 @@
       "loop": true,
       "bones": {
         "Star": {
-          "scale": "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==1)"
+          "scale": "(v.roaming.gemini_star_style??0)==1"
         },
         "StarBase": {
-          "scale": "((v.roaming.gemini_star_headdress??0)==0)*((v.roaming.gemini_star_style??0)==0)"
+          "scale": "(v.roaming.gemini_star_style??0)==0"
         },
         "ElytraLocator": {
           "scale": 0.7
@@ -24156,6 +24156,12 @@
             "1+(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)",
             "1-(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)"
           ]
+        },
+        "StarGemma": {
+          "scale": "(v.roaming.gemini_star_style??0)==2"
+        },
+        "ysmGlow_BodyGemma": {
+          "scale": "(v.roaming.gemini_hide_logo??0)==1"
         }
       },
       "animation_length": 1

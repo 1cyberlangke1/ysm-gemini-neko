@@ -88,11 +88,6 @@
         "config_forms": [
           {
             "type": "checkbox",
-            "title": "隐藏星形发饰",
-            "value": "v.roaming.gemini_star_headdress"
-          },
-          {
-            "type": "checkbox",
             "title": "显示猫尾巴",
             "value": "v.roaming.gemini_cat_tail"
           },
@@ -100,11 +95,6 @@
             "type": "checkbox",
             "title": "关闭眨眼",
             "value": "v.roaming.gemini_no_blink"
-          },
-          {
-            "type": "checkbox",
-            "title": "隐藏胸口字样",
-            "value": "v.roaming.gemini_hide_logo"
           },
           {
             "type": "checkbox",
@@ -125,11 +115,23 @@
           },
           {
             "type": "radio",
-            "title": "星形发饰样式",
+            "title": "星形发饰",
             "value": "v.roaming.gemini_star_style",
             "labels": {
               "蓝紫星": "v.roaming.gemini_star_style=0;",
-              "彩色星": "v.roaming.gemini_star_style=1;"
+              "彩色星": "v.roaming.gemini_star_style=1;",
+              "几何星": "v.roaming.gemini_star_style=2;",
+              "关": "v.roaming.gemini_star_style=3;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "胸口字样",
+            "value": "v.roaming.gemini_hide_logo",
+            "labels": {
+              "Gemini": "v.roaming.gemini_hide_logo=0;",
+              "Gemma": "v.roaming.gemini_hide_logo=1;",
+              "关": "v.roaming.gemini_hide_logo=2;"
             }
           },
           {
@@ -294,7 +296,7 @@
             "title": "一键还原默认",
             "value": "v.roaming.gemini_reset_all",
             "labels": {
-              "点击还原": "v.roaming.gemini_star_headdress=0;v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_hide_logo=0;v.roaming.gemini_hide_drawstring=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_arm_delta=0;v.roaming.gemini_ear_delta=0;v.roaming.gemini_tail_delta=0;v.roaming.gemini_jiggle_delta=0;v.roaming.gemini_torso_delta=0;v.roaming.gemini_hand_item_delta=0;v.roaming.gemini_reset_all=0;"
+              "点击还原": "v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_hide_drawstring=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_hide_logo=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_arm_delta=0;v.roaming.gemini_ear_delta=0;v.roaming.gemini_tail_delta=0;v.roaming.gemini_jiggle_delta=0;v.roaming.gemini_torso_delta=0;v.roaming.gemini_hand_item_delta=0;v.roaming.gemini_reset_all=0;v.roaming.gemini_star_headdress=0;"
             }
           }
         ]
