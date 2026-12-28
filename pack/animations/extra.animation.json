@@ -40340,7 +40340,7 @@
           "rotation": [
             "3.0",
             0,
-            "v.gemini_cute_mode=1;0"
+            "v.gemini_cute_mode=1;v.gemini_hide_hand=1;0"
           ]
         },
         "Body": {
