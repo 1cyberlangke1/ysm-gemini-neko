@@ -180,7 +180,7 @@ class _Gemini:
         else:
             mode="south" if normal[2]>.5 else ("east" if abs(normal[0])>.5 else "north")
         # 封闭体壳仅保留朝外可见的 south 面；开放式兜帽内壁保留 south+north，彻底消除背面与内缝冗余面数且不改变外部轮廓喵。
-        face_keep = keep if keep is not None else (None if bone == "Hood" else ("south",))
+        face_keep = keep if keep is not None else (("south", "north") if bone == "Hood" else ("south",))
         for index,(position,dimensions,angle,inset) in enumerate(surface_rectangles(polygon)):
             along=axis*math.cos(angle)+other*math.sin(angle)
             across=-axis*math.sin(angle)+other*math.cos(angle)

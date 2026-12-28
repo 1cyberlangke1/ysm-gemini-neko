@@ -78,59 +78,46 @@ def surface_rectangles(polygon):
     # 合并极窄高度带（<1.2px），避免微小顶点错位拆出多余水平切片喵。
     merged_heights=[heights[0]]
     for h in heights[1:-1]:
-        if h-merged_heights[-1]>=1.2 and heights[-1]-h>=1.2:
+        if h-merged_heights[-1]>=0.2 and heights[-1]-h>=0.2:
             merged_heights.append(h)
     if heights[-1]-merged_heights[-1]>1e-5:
         merged_heights.append(heights[-1])
+    edge_w0 = 5.5
     for lower,upper in zip(merged_heights,merged_heights[1:]):
-        if upper-lower<1e-5:
-            continue
+        dy=upper-lower
+        if dy<1e-5: continue
         low_span=span(lower+1e-6); high_span=span(upper-1e-6)
-        # 斜边宽 4.5px 已能完整覆盖内缘折差，内部块只需粗分段即可无缝不露底喵。
-        count=max(1,math.ceil((upper-lower)/96),math.ceil(max(abs(high_span[index]-low_span[index]) for index in (0,1))/14))
-        y_min, y_max = heights[0], heights[-1]
+        max_dp=max(((abs(high_span[i]-low_span[i])*dy)/math.hypot(abs(high_span[i]-low_span[i]),dy) for i in (0,1) if abs(high_span[i]-low_span[i])>1e-5), default=0.0)
+        count=max(1,math.ceil(dy/96),math.ceil(max_dp/1.8))
+        y_min,y_max=heights[0],heights[-1]
         for step in range(count):
-            bottom=lower+(upper-lower)*step/count+1e-6
-            top=lower+(upper-lower)*(step+1)/count-1e-6
-            b_ov = max(y_min + 1e-6, bottom - 0.14) if (step > 0 or lower > y_min + 1e-4) else bottom
-            t_ov = min(y_max - 1e-6, top + 0.14) if (step < count - 1 or upper < y_max - 1e-4) else top
+            bottom=lower+dy*step/count+1e-6; top=lower+dy*(step+1)/count-1e-6
+            b_ov=max(y_min+1e-6,bottom-0.14) if (step>0 or lower>y_min+1e-4) else bottom
+            t_ov=min(y_max-1e-6,top+0.14) if (step<count-1 or upper<y_max-1e-4) else top
             start=span(b_ov); end=span(t_ov)
             left=max(start[0],end[0]); right=min(start[1],end[1])
-            if right-left>0.4 and t_ov-b_ov>0.4:
-                # 邻接水平条纵向轻微搭接 0.14px 且按搭接后高度重算左右边界，严格落在凸轮廓内，同时内收降至 0.015px 彻底消除横向细缝喵。
-                rectangles.append((np.array([(left+right)/2,(b_ov+t_ov)/2]),np.array([right-left,t_ov-b_ov]),0.0,.015))
-    # 只对真正倾斜的边（非纯水平/纯竖直边）补旋转斜边条；纯水平/竖直边已由内部块严丝合缝贴齐喵。
+            if right-left>0.3 and t_ov-b_ov>0.3:
+                rectangles.append((np.array([(left+right)/2,(b_ov+t_ov)/2]),np.array([right-left,t_ov-b_ov]),0.0,.018))
     for edge_index,(start,end) in enumerate(edges):
-        axis=end-start
-        length=float(np.linalg.norm(axis))
-        if length<1.0:
-            continue
+        axis=end-start; length=float(np.linalg.norm(axis))
+        if length<0.5: continue
         axis/=length
-        is_axis_aligned=(abs(axis[0])<0.025 or abs(axis[1])<0.025)
-        if is_axis_aligned and rectangles:
-            continue
+        is_aa = (abs(axis[0])<0.025 or abs(axis[1])<0.025)
         inward=np.array([-axis[1],axis[0]])
-        for level,width in enumerate((4.5,1.4,0.45)):
+        widths = (2.0,0.65,0.22,0.08) if (is_aa and rectangles) else (edge_w0,2.0,0.65,0.22,0.08)
+        for level,width in enumerate(widths):
             lower=0.0; upper=length
-            for other_start,other_end in edges:
-                delta=other_end-other_start
-                normal=np.array([delta[1],-delta[0]])
-                available=float(normal@(other_start-start-inward*width))
-                slope=float(normal@axis)
+            for os,oe in edges:
+                delta=oe-os; normal=np.array([delta[1],-delta[0]])
+                avail=float(normal@(os-start-inward*width)); slope=float(normal@axis)
                 if abs(slope)<1e-9:
-                    if available < -1e-7:
-                        upper=-1
-                        break
-                elif slope>0:
-                    upper=min(upper,available/slope)
-                else:
-                    lower=max(lower,available/slope)
-            if upper-lower>0.8:
+                    if avail<-1e-7: upper=-1; break
+                elif slope>0: upper=min(upper,avail/slope)
+                else: lower=max(lower,avail/slope)
+            if upper-lower>(0.12 if level>=2 else 0.6):
                 center=start+axis*(lower+upper)/2+inward*width/2
-                rectangles.append((center,np.array([upper-lower,width]),math.atan2(axis[1],axis[0]),.006*level+.001*edge_index))
-                if level==0 and (upper-lower)>=length-1.2:
-                    break
-                if level==1 and (upper-lower)>=length-0.5:
+                rectangles.append((center,np.array([upper-lower,width]),math.atan2(axis[1],axis[0]),.003*level+.0005*edge_index))
+                if (level==0 and upper-lower>=length-0.6) or (level==1 and upper-lower>=length-0.3) or (level==2 and upper-lower>=length-0.15):
                     break
     return rectangles
 

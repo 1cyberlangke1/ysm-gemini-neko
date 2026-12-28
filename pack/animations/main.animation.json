@@ -461,8 +461,8 @@
             0
           ],
           "position": [
-            "(0.120*math.cos(q.modified_distance_moved*138.46)-0.071*math.sin(q.modified_distance_moved*138.46))*v.gemini_walk_env",
-            "(0.251-0.034*math.cos(q.modified_distance_moved*276.92)-0.185*math.sin(q.modified_distance_moved*276.92))*v.gemini_walk_env",
+            "((0.120*math.cos(q.modified_distance_moved*138.46)-0.071*math.sin(q.modified_distance_moved*138.46))*v.gemini_walk_env)*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+            "((0.251-0.034*math.cos(q.modified_distance_moved*276.92)-0.185*math.sin(q.modified_distance_moved*276.92))*v.gemini_walk_env)*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
             0
           ],
           "scale": 1
@@ -609,8 +609,8 @@
           ],
           "position": [
             0,
-            "(0.189-0.095*math.cos(q.modified_distance_moved*257.14)-0.277*math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env",
-            "(0.170-0.055*math.cos(q.modified_distance_moved*257.14)-0.123*math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env"
+            "((0.189-0.095*math.cos(q.modified_distance_moved*257.14)-0.277*math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "((0.170-0.055*math.cos(q.modified_distance_moved*257.14)-0.123*math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ]
         },
         "Body": {
@@ -1645,7 +1645,7 @@
         "All": {
           "position": [
             0,
-            0.927484,
+            "0.927484*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
             0
           ]
         },
@@ -2004,7 +2004,7 @@
           ],
           "position": [
             0,
-            "-5.549+(-0.304*math.cos(q.modified_distance_moved*553.85))*v.gemini_sneak_env",
+            "(-5.549+(-0.304*math.cos(q.modified_distance_moved*553.85))*v.gemini_sneak_env)*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
             0
           ],
           "scale": 1
@@ -2243,7 +2243,7 @@
           ],
           "position": [
             0,
-            -5.886644,
+            "-5.886644*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
             0
           ],
           "scale": 1
@@ -4640,7 +4640,7 @@
           "position": [
             0,
             0,
-            12.6
+            "12.6*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ],
           "scale": 1
         },
@@ -7594,7 +7594,7 @@
           "scale": 1,
           "position": [
             0,
-            0.929357,
+            "0.929357*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
             0
           ]
         },
@@ -9223,8 +9223,8 @@
           ],
           "position": [
             0,
-            4.2,
-            12.6
+            "4.2*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "12.6*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ],
           "scale": 1
         },
@@ -10849,8 +10849,8 @@
           ],
           "position": [
             0,
-            3,
-            11.4
+            "3*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "11.4*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ],
           "scale": 1
         },
@@ -11602,8 +11602,8 @@
           ],
           "position": [
             0,
-            3,
-            11.4
+            "3*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "11.4*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ],
           "scale": 1
         },
@@ -12911,62 +12911,62 @@
           "position": {
             "0.0": [
               0,
-              1.672253,
+              "1.672253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0417": [
               0,
-              1.108253,
-              1.302
+              "1.108253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "1.302*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.0833": [
               0,
-              0.046253,
-              2.778
+              "0.046253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "2.778*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.125": [
               0,
-              -1.207747,
-              4.2
+              "-1.207747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "4.2*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.1667": [
               0,
-              -1.315747,
-              4.362
+              "-1.315747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "4.362*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.2083": [
               0,
-              -1.207747,
-              4.2
+              "-1.207747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "4.2*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.25": [
               0,
-              -0.985747,
-              3.786
+              "-0.985747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "3.786*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.2917": [
               0,
-              -0.607747,
-              3
+              "-0.607747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "3*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.3333": [
               0,
-              -0.205747,
-              2.022
+              "-0.205747*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "2.022*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.375": [
               0,
-              1.336253,
-              0.846
+              "1.336253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "0.846*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.4167": [
               0,
-              1.672253,
+              "1.672253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4583": [
               0,
-              1.672253,
+              "1.672253*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ]
           }
@@ -14546,7 +14546,7 @@
             "0.0": {
               "post": [
                 0,
-                5.554,
+                "5.554*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -14554,111 +14554,111 @@
             "0.125": {
               "post": [
                 0,
-                4.27,
-                -2.256
+                "4.27*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-2.256*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.2083": {
               "post": [
                 0,
-                -3.446,
-                -3
+                "-3.446*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-3*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.25": {
               "post": [
                 0,
-                -3.746,
-                -3.12
+                "-3.746*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-3.12*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.2917": [
               0,
-              -3.7166,
-              -3.129606
+              "-3.7166*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.129606*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.3333": [
               0,
-              -3.636842,
-              -3.16932
+              "-3.636842*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.16932*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.375": [
               0,
-              -3.55262,
-              -3.241614
+              "-3.55262*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.241614*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.4167": [
               0,
-              -3.489164,
-              -3.309726
+              "-3.489164*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.309726*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.4583": [
               0,
-              -3.446,
-              -3.36
+              "-3.446*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.36*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.5": [
               0,
-              -3.403046,
-              -3.388236
+              "-3.403046*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.388236*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.5417": [
               0,
-              -3.336152,
-              -3.412044
+              "-3.336152*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.412044*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.5833": [
               0,
-              -3.229766,
-              -3.482994
+              "-3.229766*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.482994*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.625": [
               0,
-              -3.05759,
-              -3.681192
+              "-3.05759*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-3.681192*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.6667": [
               0,
-              -2.769386,
-              -4.1328
+              "-2.769386*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-4.1328*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.7083": [
               0,
-              -2.246,
-              -5.04
+              "-2.246*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+              "-5.04*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
             ],
             "0.75": {
               "post": [
-                0.9,
-                -2.006,
-                -9.18
+                "0.9*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+                "-2.006*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-9.18*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.8333": {
               "post": [
-                1.8,
-                -6.026,
-                -12.6
+                "1.8*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+                "-6.026*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-12.6*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.9167": {
               "post": [
-                1.8,
-                -6.026,
-                -12.6
+                "1.8*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+                "-6.026*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-12.6*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.0": {
               "post": [
-                1.8,
-                -6.026,
-                -12.6
+                "1.8*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+                "-6.026*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+                "-12.6*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
               ],
               "lerp_mode": "catmullrom"
             }
@@ -15333,8 +15333,8 @@
           ],
           "position": [
             0,
-            3,
-            13.8
+            "3*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
+            "13.8*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))"
           ],
           "scale": 1
         },
@@ -18224,128 +18224,128 @@
         "All": {
           "position": {
             "0.0": [
-              1.02,
-              -0.153575,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.153575*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0417": [
-              1.000104,
-              -0.117635,
+              "1.000104*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.117635*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0833": [
-              0.945168,
-              -0.010511,
+              "0.945168*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.010511*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.125": [
-              0.84288,
-              0.146425,
+              "0.84288*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.146425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.1667": [
-              0.672078,
-              0.303361,
+              "0.672078*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.303361*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2083": [
-              0.394002,
-              0.410485,
+              "0.394002*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.410485*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.25": [
               0,
-              0.446425,
+              "0.446425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2917": [
-              -0.426444,
-              0.410485,
+              "-0.426444*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.410485*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.3333": [
-              -0.759024,
-              0.303361,
+              "-0.759024*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.303361*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.375": [
-              -0.975036,
-              0.146425,
+              "-0.975036*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.146425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4167": [
-              -1.107282,
-              -0.010511,
+              "-1.107282*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.010511*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4583": [
-              -1.177596,
-              -0.117635,
+              "-1.177596*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.117635*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5": [
-              -1.2,
-              -0.153575,
+              "-1.2*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.153575*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5417": [
-              -1.180866,
-              -0.117635,
+              "-1.180866*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.117635*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5833": [
-              -1.112856,
-              -0.010511,
+              "-1.112856*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.010511*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.625": [
-              -0.98169,
-              0.146425,
+              "-0.98169*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.146425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.6667": [
-              -0.765138,
-              0.303361,
+              "-0.765138*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.303361*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7083": [
-              -0.429906,
-              0.410485,
+              "-0.429906*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.410485*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.75": [
               0,
-              0.446425,
+              "0.446425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7917": [
-              0.405006,
-              0.410485,
+              "0.405006*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.410485*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.8333": [
-              0.690774,
-              0.303361,
+              "0.690774*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.303361*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.875": [
-              0.862638,
-              0.146425,
+              "0.862638*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "0.146425*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9167": [
-              0.961374,
-              -0.010511,
+              "0.961374*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.010511*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9583": [
-              1.009458,
-              -0.117635,
+              "1.009458*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.117635*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "1.0": [
-              1.02,
-              -0.153575,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.153575*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ]
           }
@@ -20728,128 +20728,128 @@
         "All": {
           "position": {
             "0.0": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0417": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0833": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.125": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.1667": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2083": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.25": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2917": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.3333": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.375": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4167": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4583": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5417": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5833": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.625": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.6667": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7083": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.75": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7917": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.8333": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.875": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9167": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9583": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "1.0": [
-              1.02,
-              -0.156297,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-0.156297*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ]
           }
@@ -22798,128 +22798,128 @@
         "All": {
           "position": {
             "0.0": [
-              1.02,
-              -2.084622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.084622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0417": [
-              1.02,
-              -2.090622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.090622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.0833": [
-              1.02,
-              -2.096622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.096622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.125": [
-              1.02,
-              -2.114622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.114622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.1667": [
-              1.02,
-              -2.132622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.132622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2083": [
-              1.02,
-              -2.150622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.150622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.25": [
-              1.02,
-              -2.174622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.174622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.2917": [
-              1.02,
-              -2.198622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.198622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.3333": [
-              1.02,
-              -2.216622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.216622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.375": [
-              1.02,
-              -2.234622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.234622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4167": [
-              1.02,
-              -2.252622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.252622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.4583": [
-              1.02,
-              -2.258622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.258622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5": [
-              1.02,
-              -2.264622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.264622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5417": [
-              1.02,
-              -2.264622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.264622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.5833": [
-              1.02,
-              -2.252622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.252622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.625": [
-              1.02,
-              -2.240622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.240622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.6667": [
-              1.02,
-              -2.222622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.222622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7083": [
-              1.02,
-              -2.198622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.198622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.75": [
-              1.02,
-              -2.174622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.174622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.7917": [
-              1.02,
-              -2.150622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.150622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.8333": [
-              1.02,
-              -2.126622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.126622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.875": [
-              1.02,
-              -2.108622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.108622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9167": [
-              1.02,
-              -2.096622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.096622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "0.9583": [
-              1.02,
-              -2.084622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.084622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ],
             "1.0": [
-              1.02,
-              -2.084622,
+              "1.02*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)))",
+              "-2.084622*math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)))",
               0
             ]
           }
@@ -23434,7 +23434,7 @@
           "rotation": [
             0,
             0,
-            "v.gemini_walk_env=math.clamp(ysm.second_order('gemini_walk_env',math.clamp(ysm.ground_speed2/4.2,0,1.05),3.6,1.0,0),0,1.05);v.gemini_run_env=math.clamp(ysm.second_order('gemini_run_env',math.clamp(ysm.ground_speed2/5.4,0,1.05),4.0,1.0,0),0,1.05);v.gemini_sneak_env=math.clamp(ysm.second_order('gemini_sneak_env',math.clamp(ysm.ground_speed2/1.25,0,1.05),3.6,1.0,0),0,1.05);v.gemini_hurt_cry=((q.hurt_time>0)||(ysm.second_order('gemini_hurt_cry',(q.hurt_time>0)?1:0,1.2,1.0,0)>0.18));v.gemini_hiss_tail=0;return 0;"
+            "v.gemini_walk_env=math.clamp(ysm.second_order('gemini_walk_env',math.clamp(ysm.ground_speed2/4.2,0,1.05),3.6,1.0,0),0,1.05);v.gemini_run_env=math.clamp(ysm.second_order('gemini_run_env',math.clamp(ysm.ground_speed2/5.4,0,1.05),4.0,1.0,0),0,1.05);v.gemini_sneak_env=math.clamp(ysm.second_order('gemini_sneak_env',math.clamp(ysm.ground_speed2/1.25,0,1.05),3.6,1.0,0),0,1.05);v.gemini_hurt_cry=((q.hurt_time>0)||(ysm.second_order('gemini_hurt_cry',(q.hurt_time>0)?1:0,1.2,1.0,0)>0.18));v.gemini_hiss_tail=0;v.gemini_hide_hand=0;v.gemini_cute_mode=0;v.g_cd=math.clamp(v.roaming.gemini_chest_delta??0,0,3);v.g_cj=0.65+0.25*v.g_cd;v.g_cdrv=(q.vertical_speed*6.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.2,0,8.5)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.0)*v.g_cj;v.g_cp=math.clamp(ysm.second_order('gemini_chest_pitch',v.g_cdrv,2.2,0.40,0.0),-8.5*v.g_cj,8.5*v.g_cj);v.g_csq=math.clamp(ysm.second_order('gemini_chest_sq',v.g_cdrv*0.0045,2.2,0.40,0.0),-0.032*v.g_cj,0.032*v.g_cj);v.g_cpy=math.clamp(ysm.second_order('gemini_chest_py',-v.g_cdrv*0.007,2.2,0.40,0.0),-0.075*v.g_cj,0.075*v.g_cj);v.g_croll=math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*4.5+math.cos(q.life_time*360)*math.clamp(q.ground_speed*1.0,0,3.8))*v.g_cj,2.3,0.42,0.0),-3.8*v.g_cj,3.8*v.g_cj);v.g_cang=14.4*v.g_cd-1.50*v.g_cd*v.g_cd;v.g_cs=1+v.g_cd*0.195;v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;return 0;"
           ]
         }
       }
@@ -23781,20 +23781,20 @@
           ]
         },
         "DrawstringRightPhysics": {
+          "position": [
+            0,
+            0,
+            0
+          ],
           "rotation": [
-            "-(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
+            "-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,3)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_right_up_r',ysm.input_horizontal*1.8,2.1,0.50,0.0),-3.5,3.5)"
           ],
-          "position": [
-            0,
-            "math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14",
-            "-(math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.022)"
-          ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.11",
-            1
+            "v.g_cs??1",
+            "v.g_cs??1"
           ]
         },
         "HairLeftWind": {
@@ -23805,112 +23805,121 @@
           ]
         },
         "DrawstringLeftPhysics": {
+          "position": [
+            0,
+            0,
+            0
+          ],
           "rotation": [
-            "-(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.8,2.2,0.55,0.0),-6,4)",
+            "-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,3)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_left_up_r',ysm.input_horizontal*-1.8,2.1,0.50,0.0),-3.5,3.5)"
           ],
-          "position": [
-            0,
-            "math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14",
-            "-(math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.14+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.022)"
-          ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.11",
-            1
+            "v.g_cs??1",
+            "v.g_cs??1"
           ]
         },
         "CatTailBase": {
           "scale": "(v.roaming.gemini_cat_tail??0)==1",
           "rotation": [
-            "(math.sin(q.life_time*140)*3.5+math.clamp(q.ground_speed*2.5,0,10)+q.is_sneaking*12+q.is_riding*14)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95)*6.5+math.clamp(ysm.second_order('gemini_tail_yaw',-ysm.input_horizontal*16,2.2,0.58,0),-20,20))*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-20)*2.5)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140)*3.5+math.clamp(q.ground_speed*2.5,0,10)+q.is_sneaking*12+q.is_riding*14)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95)*6.5+math.clamp(ysm.second_order('gemini_tail_yaw',-ysm.input_horizontal*16,2.2,0.58,0),-20,20))*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-20)*2.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailSeg1": {
           "rotation": [
-            "(math.sin(q.life_time*140-26)*3.8)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-26)*7.5)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-44)*2.5)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-26)*3.8)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-26)*7.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-44)*2.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailSeg2": {
           "rotation": [
-            "(math.sin(q.life_time*140-52)*4.2)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-52)*8.5)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-70)*2.8)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-52)*4.2)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-52)*8.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-70)*2.8)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailSeg3": {
           "rotation": [
-            "(math.sin(q.life_time*140-78)*4.6)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-78)*9.0)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-96)*3.0)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-78)*4.6)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-78)*9.0)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-96)*3.0)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailSeg4": {
           "rotation": [
-            "(math.sin(q.life_time*140-104)*5.0)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-104)*9.0)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-122)*3.0)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-104)*5.0)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-104)*9.0)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-122)*3.0)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailSeg5": {
           "rotation": [
-            "(math.sin(q.life_time*140-130)*5.2)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-130)*8.5)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-148)*3.2)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-130)*5.2)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-130)*8.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-148)*3.2)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "CatTailTip": {
           "rotation": [
-            "(math.sin(q.life_time*140-156)*5.5)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-156)*7.5)*(1-(v.gemini_hiss_tail??0))",
-            "(math.sin(q.life_time*95-174)*3.5)*(1-(v.gemini_hiss_tail??0))"
+            "(math.sin(q.life_time*140-156)*5.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-156)*7.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))",
+            "(math.sin(q.life_time*95-174)*3.5)*(1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0))"
           ]
         },
         "DrawstringRightLower": {
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_cord_right_low_p',(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)*0.94+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.45,1.8,0.28,0.0),-12,56)",
+            "math.clamp(ysm.second_order('gemini_cord_right_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-12,14)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0),-48,50)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_right_low_r',ysm.input_horizontal*9.0+math.sin(q.life_time*380+25)*math.clamp(q.ground_speed*2.4,0,8.5)*1,1.7,0.26,0.0),-14,14)"
           ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.10",
-            1
+            "1/(v.g_cs??1)",
+            "1/(v.g_cs??1)"
           ]
         },
         "DrawstringLeftLower": {
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_cord_left_low_p',(15.0*math.clamp(v.roaming.gemini_chest_delta??0,0,2)+math.max(0,-(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))))*0.50+math.max(0,math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.75)*0.94+math.clamp(q.vertical_speed*18,-14,18)-math.clamp(q.ground_speed*3.2,0,12)+(math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2))))*0.45,1.8,0.28,0.0),-12,56)",
+            "math.clamp(ysm.second_order('gemini_cord_left_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-12,14)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0),-48,50)",
             0,
             "math.clamp(ysm.second_order('gemini_cord_left_low_r',ysm.input_horizontal*-9.0+math.sin(q.life_time*380+-25)*math.clamp(q.ground_speed*2.4,0,8.5)*-1,1.7,0.26,0.0),-14,14)"
           ],
           "scale": [
             1,
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.10",
-            1
+            "1/(v.g_cs??1)",
+            "1/(v.g_cs??1)"
           ]
         },
         "ChestPhysics": {
-          "scale": [
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.05",
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.04+math.clamp(ysm.second_order('gemini_chest_sq',((q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))*0.006,2.2,0.38,0.0),-0.045*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),0.045*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))",
-            "1+math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.72-math.clamp(ysm.second_order('gemini_chest_sq',((q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))*0.006,2.2,0.38,0.0),-0.045*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),0.045*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))"
-          ],
           "rotation": [
-            "math.clamp(ysm.second_order('gemini_chest_pitch',(q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.2,0.38,0.0),-10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))",
+            "v.g_cp??0",
             0,
-            "math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*5.5+math.cos(q.life_time*360)*math.clamp(q.ground_speed*1.2,0,4.5))*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),2.3,0.40,0.0),-4.5*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),4.5*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))"
+            "v.g_croll??0"
           ],
           "position": [
             0,
-            "math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.30+math.clamp(ysm.second_order('gemini_chest_py',-((q.vertical_speed*7.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.5,0,10)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.5)*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))*0.009,2.2,0.38,0.0),-0.10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)),0.10*(0.55+0.45*math.clamp(v.roaming.gemini_chest_delta??0,0,2)))",
-            "-math.clamp(v.roaming.gemini_chest_delta??0,0,2)*0.04"
+            "(v.g_cd??0)*0.06+(v.g_cpy??0)",
+            "-(v.g_cd??0)*0.04"
+          ],
+          "scale": [
+            "1+(v.g_cd??0)*0.05",
+            "1+(v.g_cd??0)*0.04+(v.g_csq??0)",
+            "1+(v.g_cd??0)*0.72-(v.g_csq??0)"
           ]
+        },
+        "MlgGlasses": {
+          "scale": "(v.roaming.gemini_mlg_glasses??0)==1"
+        },
+        "RightHandLocator": {
+          "scale": "0.7*(1-(v.gemini_hide_hand??0))"
+        },
+        "LeftHandLocator": {
+          "scale": "0.7*(1-(v.gemini_hide_hand??0))"
         }
       },
       "animation_length": 1
@@ -24003,22 +24012,22 @@
           "scale": "(v.roaming.gemini_brow??0)==2"
         },
         "EyeRightWhite": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeLeftWhite": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeRightIris": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeLeftIris": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeRightLash": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeLeftLash": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "EyeStyleHappy": {
           "scale": "((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))"
@@ -24075,10 +24084,19 @@
           "scale": 0
         },
         "EyeLidCrease": {
-          "scale": "((v.roaming.gemini_eye??0)!=1)&&(!(v.gemini_hurt_cry??0))"
+          "scale": "((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=6)&&(!(v.gemini_hurt_cry??0))"
         },
         "MouthHiss": {
           "scale": "(v.roaming.gemini_mouth??0)==7"
+        },
+        "MouthCaret": {
+          "scale": "(v.roaming.gemini_mouth??0)==9"
+        },
+        "MouthThree": {
+          "scale": "(v.roaming.gemini_mouth??0)==10"
+        },
+        "EyeStyleSparkle": {
+          "scale": "((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))"
         }
       },
       "animation_length": 1
