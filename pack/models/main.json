@@ -7451,13 +7451,22 @@
           "parent": "RightForeArm"
         },
         {
+          "name": "RightHandScale",
+          "parent": "RightHand",
+          "pivot": [
+            -4.8292,
+            10.8762,
+            -0.3989
+          ]
+        },
+        {
           "name": "RightHandLocator",
           "pivot": [
             -4.8292,
             10.8762,
             -0.3989
           ],
-          "parent": "RightHand"
+          "parent": "RightHandScale"
         },
         {
           "name": "RightLeg",
@@ -9953,13 +9962,22 @@
           "parent": "LeftForeArm"
         },
         {
+          "name": "LeftHandScale",
+          "parent": "LeftHand",
+          "pivot": [
+            4.8292,
+            10.8762,
+            -0.3989
+          ]
+        },
+        {
           "name": "LeftHandLocator",
           "pivot": [
             4.8292,
             10.8762,
             -0.3989
           ],
-          "parent": "LeftHand"
+          "parent": "LeftHandScale"
         },
         {
           "name": "LeftLeg",
@@ -78102,8 +78120,17 @@
           ]
         },
         {
-          "name": "ChestVolume",
+          "name": "ChestVolumeScale",
           "parent": "Body",
+          "pivot": [
+            0.0,
+            16.05,
+            -2.05
+          ]
+        },
+        {
+          "name": "ChestVolume",
+          "parent": "ChestVolumeScale",
           "pivot": [
             0.0,
             16.05,

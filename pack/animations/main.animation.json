@@ -14967,57 +14967,6 @@
             }
           }
         },
-        "EyeStyleDead": {
-          "scale": 1
-        },
-        "EyeRightWhite": {
-          "scale": 0
-        },
-        "EyeLeftWhite": {
-          "scale": 0
-        },
-        "EyeRightIris": {
-          "scale": 0
-        },
-        "EyeLeftIris": {
-          "scale": 0
-        },
-        "EyeLidCrease": {
-          "scale": 0
-        },
-        "EyeStyleHappy": {
-          "scale": 0
-        },
-        "EyeStyleCry": {
-          "scale": 0
-        },
-        "EyeStyleAwesome": {
-          "scale": 0
-        },
-        "EyeStyleWink": {
-          "scale": 0
-        },
-        "EyeStyleBlank": {
-          "scale": 0
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": 0
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": 0
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": 0
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": 0
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": 0
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": 0
-        },
         "EyeRight": {
           "scale": [
             1,
@@ -15033,7 +14982,6 @@
           ]
         },
         "EyeRightLash": {
-          "scale": 0,
           "position": [
             0,
             0,
@@ -15041,7 +14989,6 @@
           ]
         },
         "EyeLeftLash": {
-          "scale": 0,
           "position": [
             0,
             0,
@@ -15058,6 +15005,13 @@
         "BrowLeft": {
           "position": [
             0,
+            0,
+            0
+          ]
+        },
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_eye=10;0",
             0,
             0
           ]
@@ -24033,12 +23987,6 @@
         "MlgGlasses": {
           "scale": "(v.roaming.gemini_glasses??0)==1"
         },
-        "RightHandLocator": {
-          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
-        },
-        "LeftHandLocator": {
-          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
-        },
         "NerdGlasses": {
           "scale": "((v.roaming.gemini_glasses??0)==2)||(((v.roaming.gemini_glasses??0)==0)&&(v.gemini_nerd_mode??0))"
         },
@@ -24159,11 +24107,6 @@
             0,
             "((((-0.02*math.sin(q.life_time*240-25)-0.04*v.g_warc)*v.g_ws)+((-0.055*math.sin(q.life_time*360+20)-0.015*math.sin(q.life_time*720))*v.g_hs))*(0.75+0.25*v.g_cd))+((-0.03*math.sin(q.life_time*360-25)*v.g_ci)*(0.75+0.25*v.g_cd))",
             0
-          ],
-          "scale": [
-            1,
-            "1+(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)",
-            "1-(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)"
           ]
         },
         "DrawstringLeftClearance": {
@@ -24200,6 +24143,19 @@
         },
         "EarLeftWind": {
           "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
+        },
+        "RightHandScale": {
+          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
+        },
+        "LeftHandScale": {
+          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
+        },
+        "ChestVolumeScale": {
+          "scale": [
+            1,
+            "1+(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)",
+            "1-(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd)"
+          ]
         }
       },
       "animation_length": 1
