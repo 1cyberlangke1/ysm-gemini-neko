@@ -61,18 +61,25 @@
       "extra3": "YES",
       "extra4": "NO",
       "extra5": "AVGN Dance",
-      "extra6": "摆手",
+      "extra6": "鸭子坐",
       "extra7": "哈气",
       "extra8": "猫猫摇",
       "extra9": "拍手",
-      "extra10": "流口水",
+      "extra10": "429",
+      "extra22": "503",
       "extra11": "心动",
       "extra12": "给心心",
       "extra13": "挥手",
       "extra14": "哭哭",
       "extra15": "跳舞",
       "extra16": "67",
-      "extra17": "卖萌"
+      "extra17": "卖萌",
+      "extra18": "乐子脸",
+      "extra19": "Nerd",
+      "extra20": "摆手",
+      "extra21": "Ciallo~ (∠・ω< )⌒★",
+      "extra23": "反重力",
+      "extra24": "绘画"
     },
     "extra_animation_buttons": [
       {
@@ -82,25 +89,33 @@
           {
             "type": "checkbox",
             "title": "隐藏星形发饰",
-            "description": "默认显示头顶像素星形头饰，勾选后隐藏",
             "value": "v.roaming.gemini_star_headdress"
           },
           {
             "type": "checkbox",
             "title": "显示猫尾巴",
-            "description": "默认隐藏猫尾巴，勾选后在背后显示深蓝渐变的双节像素猫尾巴",
             "value": "v.roaming.gemini_cat_tail"
           },
           {
             "type": "checkbox",
-            "title": "墨镜",
-            "description": "默认关闭，勾选后佩戴像素墨镜",
-            "value": "v.roaming.gemini_mlg_glasses"
+            "title": "关闭眨眼",
+            "value": "v.roaming.gemini_no_blink"
+          },
+          {
+            "type": "radio",
+            "title": "眼镜配饰",
+            "description": "Nerd 动作会自动佩戴黑框眼镜",
+            "value": "v.roaming.gemini_glasses",
+            "labels": {
+              "无": "v.roaming.gemini_glasses=0;",
+              "墨镜": "v.roaming.gemini_glasses=1;",
+              "黑框眼镜": "v.roaming.gemini_glasses=2;",
+              "单片眼镜": "v.roaming.gemini_glasses=3;"
+            }
           },
           {
             "type": "radio",
             "title": "星形发饰样式",
-            "description": "在蓝紫星（默认）与彩色星之间切换",
             "value": "v.roaming.gemini_star_style",
             "labels": {
               "蓝紫星": "v.roaming.gemini_star_style=0;",
@@ -110,7 +125,6 @@
           {
             "type": "radio",
             "title": "表情配件",
-            "description": "默认跟随动作；也可强制关闭（无）或锁定脸红、愤怒、尴尬、流汗、脸黑",
             "value": "v.roaming.gemini_expr_acc",
             "labels": {
               "默认": "v.roaming.gemini_expr_acc=0;",
@@ -119,13 +133,13 @@
               "尴尬": "v.roaming.gemini_expr_acc=3;",
               "流汗": "v.roaming.gemini_expr_acc=4;",
               "脸黑": "v.roaming.gemini_expr_acc=5;",
-              "无": "v.roaming.gemini_expr_acc=6;"
+              "无": "v.roaming.gemini_expr_acc=6;",
+              "中置脸红": "v.roaming.gemini_expr_acc=7;"
             }
           },
           {
             "type": "radio",
             "title": "眉毛样式",
-            "description": "默认跟随动作；也可强制锁定普通眉、傲娇眉或委屈眉",
             "value": "v.roaming.gemini_brow",
             "labels": {
               "默认": "v.roaming.gemini_brow=0;",
@@ -137,7 +151,6 @@
           {
             "type": "radio",
             "title": "眼睛样式",
-            "description": "默认跟随动作；也可强制锁定大眼、> < 眼、星星眼、爱心眼、哭哭眼或水汪汪眼",
             "value": "v.roaming.gemini_eye",
             "labels": {
               "默认": "v.roaming.gemini_eye=0;",
@@ -146,13 +159,17 @@
               "爱心眼": "v.roaming.gemini_eye=3;",
               "哭哭眼": "v.roaming.gemini_eye=4;",
               "大眼": "v.roaming.gemini_eye=5;",
-              "水汪汪眼": "v.roaming.gemini_eye=6;"
+              "水汪汪眼": "v.roaming.gemini_eye=6;",
+              "乐子眼": "v.roaming.gemini_eye=7;",
+              "Wink": "v.roaming.gemini_eye=8;",
+              "呆呆眼": "v.roaming.gemini_eye=9;",
+              "X X 眼": "v.roaming.gemini_eye=10;",
+              "死鱼眼": "v.roaming.gemini_eye=11;"
             }
           },
           {
             "type": "radio",
             "title": "嘴型",
-            "description": "默认跟随动作；也可强制锁定猫猫嘴、开心张嘴、惊讶、委屈、一字嘴、坏笑、流口水、哈气嘴、^ 嘴或 3 嘴",
             "value": "v.roaming.gemini_mouth",
             "labels": {
               "默认": "v.roaming.gemini_mouth=0;",
@@ -165,13 +182,16 @@
               "哈气": "v.roaming.gemini_mouth=7;",
               "猫猫嘴": "v.roaming.gemini_mouth=8;",
               "^ 嘴": "v.roaming.gemini_mouth=9;",
-              "3 嘴": "v.roaming.gemini_mouth=10;"
+              "3 嘴": "v.roaming.gemini_mouth=10;",
+              "大笑嘴": "v.roaming.gemini_mouth=11;",
+              "大门牙": "v.roaming.gemini_mouth=12;",
+              "舔嘴唇": "v.roaming.gemini_mouth=13;"
             }
           },
           {
             "type": "range",
             "title": "身高调节",
-            "description": "默认 0（1.6 格），向右增高（+0.12 ≈ 1.8 格）、向左变小",
+            "description": "0 = 1.6 格，+0.12 ≈ 1.8 格",
             "value": "v.roaming.gemini_height_delta",
             "min": -0.5,
             "max": 0.6,
@@ -180,7 +200,7 @@
           {
             "type": "range",
             "title": "头身比例",
-            "description": "默认 0，向左更修长、向右偏 Q 版大头",
+            "description": "向左修长，向右偏 Q 版",
             "value": "v.roaming.gemini_head_delta",
             "min": -0.3,
             "max": 0.4,
@@ -189,7 +209,6 @@
           {
             "type": "range",
             "title": "腿长比例",
-            "description": "默认 0，调节腿长且自动贴地不悬空",
             "value": "v.roaming.gemini_leg_delta",
             "min": -0.25,
             "max": 0.3,
@@ -198,7 +217,6 @@
           {
             "type": "range",
             "title": "体型宽窄",
-            "description": "默认 0，调节纤细或圆润体型（头部保持正圆）",
             "value": "v.roaming.gemini_width_delta",
             "min": -0.25,
             "max": 0.3,
@@ -207,7 +225,6 @@
           {
             "type": "range",
             "title": "胸围调节",
-            "description": "默认 0 不变；向右可调至巨乳（0~3），随跑跳/攻击/放方块等运动自然晃动且不遮挡字母",
             "value": "v.roaming.gemini_chest_delta",
             "min": 0.0,
             "max": 3.0,
