@@ -23552,7 +23552,7 @@
           "rotation": [
             0,
             0,
-            "v.gemini_walk_env=math.clamp(ysm.second_order('gemini_walk_env',math.clamp(ysm.ground_speed2/4.2,0,1.05),3.6,1.0,0),0,1.05);v.gemini_run_env=math.clamp(ysm.second_order('gemini_run_env',math.clamp(ysm.ground_speed2/5.4,0,1.05),4.0,1.0,0),0,1.05);v.gemini_sneak_env=math.clamp(ysm.second_order('gemini_sneak_env',math.clamp(ysm.ground_speed2/1.25,0,1.05),3.6,1.0,0),0,1.05);v.gemini_hurt_cry=((q.hurt_time>0)||(ysm.second_order('gemini_hurt_cry',(q.hurt_time>0)?1:0,1.2,1.0,0)>0.18));v.gemini_hiss_tail=0;v.gemini_hide_hand=0;v.gemini_cute_mode=0;v.g_def_eye=0;v.g_def_mouth=0;v.g_def_brow=0;v.g_def_acc=0;v.g_def_rsparkle=0;v.g_blush_pulse=0;v.gemini_wsit_on=0;v.gemini_nerd_mode=0;v.gemini_ciallo_on=0;v.gemini_503_on=0;v.gemini_ag_on=0;v.g_eye=(v.gemini_hurt_cry??0)?4:(v.roaming.gemini_eye??0);v.g_show_r=(v.g_eye!=1)&&(v.g_eye!=4)&&(v.g_eye!=7)&&(v.g_eye!=9)&&(v.g_eye!=10)&&(v.g_eye!=11);v.g_show_l=v.g_show_r&&(v.g_eye!=8);v.g_blink_r=v.g_show_r&&(!(v.roaming.gemini_no_blink??0));v.g_blink_l=v.g_show_l&&(!(v.roaming.gemini_no_blink??0));v.g_cd=math.clamp(v.roaming.gemini_chest_delta??0,0,3);v.g_cj=0.65+0.25*v.g_cd;v.g_cdrv=(q.vertical_speed*6.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.2,0,8.5)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.0)*v.g_cj;v.g_cp=math.clamp(ysm.second_order('gemini_chest_pitch',v.g_cdrv,2.2,0.40,0.0),-8.5*v.g_cj,8.5*v.g_cj);v.g_csq=math.clamp(ysm.second_order('gemini_chest_sq',v.g_cdrv*0.0045,2.2,0.40,0.0),-0.032*v.g_cj,0.032*v.g_cj);v.g_cpy=math.clamp(ysm.second_order('gemini_chest_py',-v.g_cdrv*0.007,2.2,0.40,0.0),-0.075*v.g_cj,0.075*v.g_cj);v.g_croll=math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*4.5+math.cos(q.life_time*360)*math.clamp(q.ground_speed*1.0,0,3.8))*v.g_cj,2.3,0.42,0.0),-3.8*v.g_cj,3.8*v.g_cj);v.g_cang=14.4*v.g_cd-1.50*v.g_cd*v.g_cd;v.g_cs=1+v.g_cd*0.195;v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;return 0;"
+            "v.gemini_walk_env=math.clamp(ysm.second_order('gemini_walk_env',math.clamp(ysm.ground_speed2/4.2,0,1.05),3.6,1.0,0),0,1.05);v.gemini_run_env=math.clamp(ysm.second_order('gemini_run_env',math.clamp(ysm.ground_speed2/5.4,0,1.05),4.0,1.0,0),0,1.05);v.gemini_sneak_env=math.clamp(ysm.second_order('gemini_sneak_env',math.clamp(ysm.ground_speed2/1.25,0,1.05),3.6,1.0,0),0,1.05);v.gemini_hurt_cry=((q.hurt_time>0)||(ysm.second_order('gemini_hurt_cry',(q.hurt_time>0)?1:0,1.2,1.0,0)>0.18));v.gemini_hiss_tail=0;v.gemini_hide_hand=0;v.gemini_cute_mode=0;v.g_def_eye=0;v.g_def_mouth=0;v.g_def_brow=0;v.g_def_acc=0;v.g_def_rsparkle=0;v.g_blush_pulse=0;v.gemini_wsit_on=0;v.gemini_nerd_mode=0;v.gemini_ciallo_on=0;v.gemini_503_on=0;v.gemini_ag_on=0;v.g_eye=(v.gemini_hurt_cry??0)?4:(v.roaming.gemini_eye??0);v.g_show_r=(v.g_eye!=1)&&(v.g_eye!=4)&&(v.g_eye!=7)&&(v.g_eye!=9)&&(v.g_eye!=10)&&(v.g_eye!=11);v.g_show_l=v.g_show_r&&(v.g_eye!=8);v.g_blink_r=v.g_show_r&&(!(v.roaming.gemini_no_blink??0));v.g_blink_l=v.g_show_l&&(!(v.roaming.gemini_no_blink??0));v.g_cd=math.clamp(v.roaming.gemini_chest_delta??0,0,3);v.g_cj=(0.65+0.25*v.g_cd)*math.max(0,1+(v.roaming.gemini_jiggle_delta??0));v.g_cdrv=(q.vertical_speed*6.5+math.sin(q.life_time*720)*math.clamp(q.ground_speed*2.2,0,8.5)+q.is_swimming*math.clamp(q.ground_speed*2.0,0,1)*math.sin(q.life_time*360)*3.0)*v.g_cj;v.g_cp=math.clamp(ysm.second_order('gemini_chest_pitch',v.g_cdrv,2.2,0.40,0.0),-8.5*v.g_cj,8.5*v.g_cj);v.g_csq=math.clamp(ysm.second_order('gemini_chest_sq',v.g_cdrv*0.0045,2.2,0.40,0.0),-0.032*v.g_cj,0.032*v.g_cj);v.g_cpy=math.clamp(ysm.second_order('gemini_chest_py',-v.g_cdrv*0.007,2.2,0.40,0.0),-0.075*v.g_cj,0.075*v.g_cj);v.g_croll=math.clamp(ysm.second_order('gemini_chest_roll',(ysm.input_horizontal*4.5+math.cos(q.life_time*360)*math.clamp(q.ground_speed*1.0,0,3.8))*v.g_cj,2.3,0.42,0.0),-3.8*v.g_cj,3.8*v.g_cj);v.g_cang=14.4*v.g_cd-1.50*v.g_cd*v.g_cd;v.g_cs=1+v.g_cd*0.195;v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;return 0;"
           ]
         }
       }
@@ -23940,7 +23940,7 @@
           ]
         },
         "CatTailBase": {
-          "scale": "(v.roaming.gemini_cat_tail??0)==1",
+          "scale": "((v.roaming.gemini_cat_tail??0)==1)*math.max(0.4,1+(v.roaming.gemini_tail_delta??0))",
           "rotation": [
             "(math.sin(q.life_time*140)*3.5+math.clamp(q.ground_speed*2.5,0,10)+q.is_sneaking*12+q.is_riding*14)*math.max(0,1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0)-(v.gemini_503_on??0)-(v.gemini_ag_on??0))",
             "(math.sin(q.life_time*95)*6.5+math.clamp(ysm.second_order('gemini_tail_yaw',-ysm.input_horizontal*16,2.2,0.58,0),-20,20))*math.max(0,1-(v.gemini_hiss_tail??0)-(v.gemini_cute_mode??0)-(v.gemini_503_on??0)-(v.gemini_ag_on??0))",
@@ -24034,10 +24034,10 @@
           "scale": "(v.roaming.gemini_glasses??0)==1"
         },
         "RightHandLocator": {
-          "scale": "0.7*(1-(v.gemini_hide_hand??0))"
+          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
         },
         "LeftHandLocator": {
-          "scale": "0.7*(1-(v.gemini_hide_hand??0))"
+          "scale": "(0.7/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
         },
         "NerdGlasses": {
           "scale": "((v.roaming.gemini_glasses??0)==2)||(((v.roaming.gemini_glasses??0)==0)&&(v.gemini_nerd_mode??0))"
@@ -24110,7 +24110,8 @@
             "(((((-24+1.2*math.sin(q.life_time*240))*v.g_ws-18*v.g_warc+(-87+1.0*math.cos(q.life_time*360))*v.g_hs+18*v.g_harc))+((-35+3.5*math.sin(q.life_time*360))*v.g_ci-12*v.g_carc))+(-6*v.g_503-14*v.g_503arc))+(-78*v.g_ag)",
             "(((-16*v.g_ws+6*v.g_hs))+(20*v.g_ci))+(28*v.g_ag)",
             "((((-4*v.g_ws+10*v.g_warc+10*v.g_hs))+((65+4.5*math.sin(q.life_time*360))*v.g_ci+10*v.g_carc))+(124*v.g_503))+(-22*v.g_ag)"
-          ]
+          ],
+          "scale": "math.max(0.5,1+(v.roaming.gemini_arm_delta??0))/math.max(0.5,1+(v.roaming.gemini_torso_delta??0))"
         },
         "RightForeArm": {
           "rotation": [
@@ -24131,7 +24132,8 @@
             "(((((-24+1.2*math.sin(q.life_time*240))*v.g_ws-18*v.g_warc+(-87+1.0*math.cos(q.life_time*360))*v.g_hs+18*v.g_harc))+((-12+3*math.sin(q.life_time*360+180))*v.g_ci))+(-6*v.g_503-14*v.g_503arc))+(-78*v.g_ag)",
             "(((16*v.g_ws-6*v.g_hs))+(-8*v.g_ci))+(-28*v.g_ag)",
             "((((4*v.g_ws-10*v.g_warc-10*v.g_hs))+((-26-4*math.sin(q.life_time*360))*v.g_ci))+(-124*v.g_503))+(22*v.g_ag)"
-          ]
+          ],
+          "scale": "math.max(0.5,1+(v.roaming.gemini_arm_delta??0))/math.max(0.5,1+(v.roaming.gemini_torso_delta??0))"
         },
         "LeftForeArm": {
           "rotation": [
@@ -24169,14 +24171,16 @@
             "((-(math.max(0,(1.4*math.sin(q.life_time*240-45)+3.5*v.g_warc)*v.g_ws)*0.55)*(0.75+0.25*v.g_cd)+(-50.8+v.g_cang+1.5*math.cos(q.life_time*360)+3.2*math.sin(q.life_time*360+25))*v.g_hs))+(-(math.max(0,2.6*math.sin(q.life_time*360-45))*0.55*v.g_ci)*(0.75+0.25*v.g_cd))",
             0,
             "(1.4*math.cos(q.life_time*360))*v.g_hs"
-          ]
+          ],
+          "scale": "(v.roaming.gemini_hide_drawstring??0)==0"
         },
         "DrawstringRightClearance": {
           "rotation": [
             "((-(math.max(0,(1.4*math.sin(q.life_time*240-45)+3.5*v.g_warc)*v.g_ws)*0.55)*(0.75+0.25*v.g_cd)+(-50.8+v.g_cang+1.5*math.cos(q.life_time*360)+3.2*math.sin(q.life_time*360+25))*v.g_hs))+(-(math.max(0,2.6*math.sin(q.life_time*360-45))*0.55*v.g_ci)*(0.75+0.25*v.g_cd))",
             0,
             "(-1.4*math.cos(q.life_time*360))*v.g_hs"
-          ]
+          ],
+          "scale": "(v.roaming.gemini_hide_drawstring??0)==0"
         },
         "Monocle": {
           "scale": "(v.roaming.gemini_glasses??0)==3"
@@ -24187,6 +24191,15 @@
             "v.g_ws=math.clamp(ysm.second_order('gemini_wsit',v.gemini_wsit_on??0,2.2,0.88,0),0,1.05);v.g_warc=math.sin(math.clamp(v.g_ws,0,1)*180);v.g_hs=math.clamp(ysm.second_order('gemini_hiss',v.gemini_hiss_tail??0,2.8,0.84,0),0,1.06);v.g_harc=math.sin(math.clamp(v.g_hs,0,1)*180);v.g_ci=math.clamp(ysm.second_order('gemini_ciallo',v.gemini_ciallo_on??0,3.0,0.78,0),0,1.08);v.g_carc=math.sin(math.clamp(v.g_ci,0,1)*180);v.g_ag=math.clamp(ysm.second_order('gemini_ag',v.gemini_ag_on??0,2.2,0.72,0),0,1.08);v.g_agcp=math.sin(q.life_time*165-70)*3.2*v.g_ag*(v.g_cj??0.65);v.g_503=math.clamp(ysm.second_order('gemini_503',v.gemini_503_on??0,2.4,0.68,0),0,1.08);v.g_503arc=math.sin(math.clamp(v.g_503,0,1)*180);v.g_503d=(v.g_503arc*22.0)*(v.g_cj??0.65);v.g_503cp=math.clamp(ysm.second_order('gemini_503_cp',v.g_503d,3.0,0.22,0),-15,15);v.g_503csq=math.clamp(ysm.second_order('gemini_503_csq',v.g_503d*0.008,3.0,0.22,0),-0.08,0.08);v.g_503cpy=math.clamp(ysm.second_order('gemini_503_cpy',-v.g_503d*0.012,3.0,0.22,0),-0.14,0.14);v.g_503cr=math.clamp(ysm.second_order('gemini_503_cr',v.g_503arc*3.5*(v.g_cj??0.65),2.8,0.26,0),-6,6);((-9.05*v.g_ws-0.45*v.g_warc+0.04*math.sin(q.life_time*240)*v.g_ws)+(-5.42-0.08*math.cos(q.life_time*360))*v.g_hs-0.35*v.g_harc+(-0.08+0.12*math.abs(math.sin(q.life_time*180)))*v.g_ci+(-8.65*v.g_503-0.5*v.g_503arc)+(5.8+1.15*math.sin(q.life_time*165))*v.g_ag)",
             "((-0.60+0.10*math.cos(q.life_time*360))*v.g_hs+4.0*v.g_503)"
           ]
+        },
+        "ysmGlow_BodyGemini": {
+          "scale": "(v.roaming.gemini_hide_logo??0)==0"
+        },
+        "EarRightWind": {
+          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
+        },
+        "EarLeftWind": {
+          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
         }
       },
       "animation_length": 1
@@ -24204,16 +24217,16 @@
         },
         "Body": {
           "scale": [
-            "v.g_eye=(v.gemini_hurt_cry??0)?4:(((v.roaming.gemini_eye??0)!=0)?(v.roaming.gemini_eye??0):(v.g_def_eye??0));v.g_mouth=((v.roaming.gemini_mouth??0)!=0)?(v.roaming.gemini_mouth??0):(v.g_def_mouth??0);v.g_brow=((v.roaming.gemini_brow??0)!=0)?(v.roaming.gemini_brow??0):(v.g_def_brow??0);v.g_acc=((v.roaming.gemini_expr_acc??0)!=0)?(v.roaming.gemini_expr_acc??0):(v.g_def_acc??0);v.g_show_r=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==8);v.g_show_l=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6);1",
-            "1/math.max(0.5,1+(v.roaming.gemini_leg_delta??0))",
-            1
+            "v.g_eye=(v.gemini_hurt_cry??0)?4:(((v.roaming.gemini_eye??0)!=0)?(v.roaming.gemini_eye??0):(v.g_def_eye??0));v.g_mouth=((v.roaming.gemini_mouth??0)!=0)?(v.roaming.gemini_mouth??0):(v.g_def_mouth??0);v.g_brow=((v.roaming.gemini_brow??0)!=0)?(v.roaming.gemini_brow??0):(v.g_def_brow??0);v.g_acc=((v.roaming.gemini_expr_acc??0)!=0)?(v.roaming.gemini_expr_acc??0):(v.g_def_acc??0);v.g_show_r=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==8);v.g_show_l=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6);math.max(0.5,1+(v.roaming.gemini_torso_delta??0))",
+            "math.max(0.5,1+(v.roaming.gemini_torso_delta??0))/math.max(0.5,1+(v.roaming.gemini_leg_delta??0))",
+            "math.max(0.5,1+(v.roaming.gemini_torso_delta??0))"
           ]
         },
         "AllHead": {
           "scale": [
-            "(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))",
-            "1+(v.roaming.gemini_head_delta??0)",
-            "(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_width_delta??0))"
+            "(1+(v.roaming.gemini_head_delta??0))/(math.max(0.5,1+(v.roaming.gemini_width_delta??0))*math.max(0.5,1+(v.roaming.gemini_torso_delta??0)))",
+            "(1+(v.roaming.gemini_head_delta??0))/math.max(0.5,1+(v.roaming.gemini_torso_delta??0))",
+            "(1+(v.roaming.gemini_head_delta??0))/(math.max(0.5,1+(v.roaming.gemini_width_delta??0))*math.max(0.5,1+(v.roaming.gemini_torso_delta??0)))"
           ]
         }
       }

@@ -102,6 +102,16 @@
             "value": "v.roaming.gemini_no_blink"
           },
           {
+            "type": "checkbox",
+            "title": "隐藏胸口字样",
+            "value": "v.roaming.gemini_hide_logo"
+          },
+          {
+            "type": "checkbox",
+            "title": "隐藏帽绳",
+            "value": "v.roaming.gemini_hide_drawstring"
+          },
+          {
             "type": "radio",
             "title": "眼镜配饰",
             "description": "Nerd 动作会自动佩戴黑框眼镜",
@@ -232,11 +242,59 @@
             "step": 0.05
           },
           {
+            "type": "range",
+            "title": "手臂比例",
+            "value": "v.roaming.gemini_arm_delta",
+            "min": -0.25,
+            "max": 0.35,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "猫耳大小",
+            "value": "v.roaming.gemini_ear_delta",
+            "min": -0.4,
+            "max": 0.5,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "猫尾大小",
+            "value": "v.roaming.gemini_tail_delta",
+            "min": -0.4,
+            "max": 0.6,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "胸摇强度",
+            "value": "v.roaming.gemini_jiggle_delta",
+            "min": -1.0,
+            "max": 1.0,
+            "step": 0.1
+          },
+          {
+            "type": "range",
+            "title": "躯干大小",
+            "value": "v.roaming.gemini_torso_delta",
+            "min": -0.25,
+            "max": 0.35,
+            "step": 0.05
+          },
+          {
+            "type": "range",
+            "title": "手持物大小",
+            "value": "v.roaming.gemini_hand_item_delta",
+            "min": -0.5,
+            "max": 1.0,
+            "step": 0.05
+          },
+          {
             "type": "radio",
             "title": "一键还原默认",
             "value": "v.roaming.gemini_reset_all",
             "labels": {
-              "点击还原": "v.roaming.gemini_star_headdress=0;v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_reset_all=0;"
+              "点击还原": "v.roaming.gemini_star_headdress=0;v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_hide_logo=0;v.roaming.gemini_hide_drawstring=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_arm_delta=0;v.roaming.gemini_ear_delta=0;v.roaming.gemini_tail_delta=0;v.roaming.gemini_jiggle_delta=0;v.roaming.gemini_torso_delta=0;v.roaming.gemini_hand_item_delta=0;v.roaming.gemini_reset_all=0;"
             }
           }
         ]
