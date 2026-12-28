@@ -63,5 +63,8 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.labels.舔嘴唇": "Lick Lips",
   "properties.extra_animation_buttons.gemini_settings.config_forms.7.labels.死鱼眼": "Deadpan",
   "properties.extra_animation_buttons.gemini_settings.config_forms.3.labels.单片眼镜": "Monocle",
-  "properties.extra_animation.extra24": "Drawing"
+  "properties.extra_animation.extra24": "Drawing",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.14.title": "Reset to Default",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.5.labels.黑眼圈": "Dark Circles",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.14.labels.点击还原": "Reset All"
 }

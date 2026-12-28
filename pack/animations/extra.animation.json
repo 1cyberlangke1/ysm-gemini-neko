@@ -2246,9 +2246,6 @@
             ]
           }
         },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
         "EyeLeft": {
           "scale": [
             1.0,
@@ -2256,19 +2253,12 @@
             1.0
           ]
         },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.3",
             0.0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
+          ]
         },
         "EyeRight": {
           "scale": [
@@ -2277,25 +2267,12 @@
             1.0
           ]
         },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeRightLash": {
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.3",
             0.0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
+          ]
         },
         "HoodieHem": {
           "rotation": [
@@ -2608,33 +2585,6 @@
             0.0,
             -3.5
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?(0):1"
         },
         "RightAnkleFabric": {
           "rotation": [
@@ -3190,18 +3140,6 @@
             ]
           }
         },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "ChestVolume": {
           "rotation": {
             "0.0": [
@@ -3571,49 +3509,11 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_mouth=99;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -11792,42 +11692,19 @@
             ]
           }
         },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "EyeLeftLash": {
           "position": [
             0,
             0,
             0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
+          ]
         },
         "EyeRightLash": {
           "position": [
             0,
             0,
             0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
+          ]
         },
         "LeftArm": {
           "rotation": {
@@ -12006,33 +11883,6 @@
             0.0,
             10.0
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):1"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -12375,18 +12225,6 @@
               -0.0
             ]
           }
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "EyeLeft": {
           "scale": [
@@ -12771,49 +12609,11 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_eye=9;v.g_def_mouth=6;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -13291,46 +13091,19 @@
             ]
           }
         },
-        "ExprBlush": {
-          "scale": [
-            "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):(1.14+0.05*math.sin(q.anim_time*257.1429))",
-            "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):(1.12+0.05*math.sin(q.anim_time*257.1429))",
-            1.0
-          ]
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.17",
             0.0
           ]
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.17",
             0.0
           ]
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "LeftArm": {
           "rotation": {
@@ -13439,33 +13212,6 @@
             0.0,
             18.0
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):1"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -13668,18 +13414,6 @@
               -0.0
             ]
           }
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):(1.04+0.10*math.sin(q.anim_time*514.2857))"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):(1.04+0.10*math.sin(q.anim_time*514.2857))"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "ChestVolume": {
           "rotation": {
@@ -14294,83 +14028,35 @@
             0.0,
             0.0,
             0.0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==3)"
+          ]
         },
         "BrowRight": {
           "position": [
             0.0,
             0.0,
             0.0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==3)"
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
+          ]
         },
         "BrowRightSad": {
           "position": [
             0.0,
             -0.06,
             0.0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
+          ]
         },
         "BrowLeftSad": {
           "position": [
             0.0,
             -0.06,
             0.0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
+          ]
         },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_mouth=6;v.g_def_brow=2;v.g_def_acc=1;v.g_blush_pulse=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -15023,42 +14709,19 @@
             ]
           }
         },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             0.0,
             0.0
           ]
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             0.0,
             0.0
           ]
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "LeftArm": {
           "rotation": {
@@ -15209,33 +14872,6 @@
             6.0,
             6.0
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):1"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "PropHeart": {
           "position": {
@@ -15772,18 +15408,6 @@
             ]
           }
         },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "RightHandLocator": {
           "scale": [
             "v.gemini_hide_hand=1;return 0;",
@@ -16181,49 +15805,11 @@
           ]
         },
         "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_mouth=1;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       },
       "timeline": {
@@ -17843,24 +17429,6 @@
             ]
           }
         },
-        "BrowLeft": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0"
-        },
-        "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):0"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):1"
-        },
-        "BrowRight": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0"
-        },
-        "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):0"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):1"
-        },
         "EarLeft": {
           "rotation": {
             "0.0": [
@@ -18168,33 +17736,6 @@
               -12.0
             ]
           }
-        },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):1"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "LeftArm": {
           "rotation": {
@@ -18664,33 +18205,6 @@
             0.0,
             6.0
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):1"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "RightArm": {
           "rotation": {
@@ -19315,18 +18829,6 @@
             ]
           }
         },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "ChestVolume": {
           "rotation": {
             "0.0": [
@@ -19681,47 +19183,12 @@
             ]
           }
         },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_eye=4;v.g_def_mouth=3;v.g_def_brow=2;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -20087,32 +19554,18 @@
           }
         },
         "BrowLeft": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0",
           "position": [
             0.0,
             0.0,
             0.0
           ]
-        },
-        "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
         },
         "BrowRight": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0",
           "position": [
             0.0,
             0.0,
             0.0
           ]
-        },
-        "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
         },
         "EarLeft": {
           "rotation": [
@@ -20128,39 +19581,19 @@
             -5.0
           ]
         },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.1",
             0.0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
+          ]
         },
         "EyeRightLash": {
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.1",
             0.0
-          ],
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
+          ]
         },
         "LeftArm": {
           "rotation": {
@@ -20875,33 +20308,6 @@
               0.0
             ]
           }
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?(0):1"
         },
         "PropPebble": {
           "position": {
@@ -22089,18 +21495,6 @@
             ]
           }
         },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "RightHandLocator": {
           "scale": [
             "v.gemini_hide_hand=1;return 0;",
@@ -22884,46 +22278,11 @@
           }
         },
         "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_mouth=99;v.g_def_brow=1;0",
+            0,
+            0
+          ]
         }
       },
       "sound_effects": {
@@ -28108,278 +27467,12 @@
             ]
           }
         },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):1"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "EyeStyleHappy": {
-          "scale": {
-            "0.0": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 0,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeRightWhite": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeLeftWhite": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeRightIris": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeLeftIris": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeRightLash": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeLeftLash": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
         "EyeLidCrease": {
-          "scale": {
-            "0.0": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.765": {
-              "post": 1,
-              "lerp_mode": "linear"
-            },
-            "0.769": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.534": {
-              "post": 0,
-              "lerp_mode": "linear"
-            },
-            "1.54": {
-              "post": 1,
-              "lerp_mode": "linear"
-            }
-          }
-        },
-        "EyeStyleCry": {
-          "scale": {
-            "0.0": 0,
-            "0.765": 0,
-            "0.769": 0,
-            "1.534": 0,
-            "1.54": 0
-          }
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": {
-            "0.0": 0,
-            "0.765": 0,
-            "0.769": 0,
-            "1.534": 0,
-            "1.54": 0
-          }
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": {
-            "0.0": 0,
-            "0.765": 0,
-            "0.769": 0,
-            "1.534": 0,
-            "1.54": 0
-          }
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": {
-            "0.0": 0,
-            "0.765": 0,
-            "0.769": 0,
-            "1.534": 0,
-            "1.54": 0
-          }
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": {
-            "0.0": 0,
-            "0.765": 0,
-            "0.769": 0,
-            "1.534": 0,
-            "1.54": 0
-          }
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_eye=((q.anim_time>=0.769)&&(q.anim_time<1.54))?1:0;v.g_def_mouth=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -28584,14 +27677,7 @@
             1
           ]
         },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0,
             0,
@@ -28599,50 +27685,13 @@
           ]
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0,
             0,
             0
           ]
         },
-        "EyeLeftIris": {
-          "scale": [
-            0.76,
-            0.88,
-            1
-          ]
-        },
-        "EyeRightIris": {
-          "scale": [
-            0.76,
-            0.88,
-            1
-          ]
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "BrowLeft": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0",
           "position": [
             0,
             0,
@@ -28650,7 +27699,6 @@
           ]
         },
         "BrowRight": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==3):0",
           "position": [
             0,
             0,
@@ -28658,7 +27706,6 @@
           ]
         },
         "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1",
           "position": [
             0,
             -0.1,
@@ -28671,7 +27718,6 @@
           ]
         },
         "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==1):1",
           "position": [
             0,
             -0.1,
@@ -28682,81 +27728,6 @@
             0,
             -8
           ]
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)!=0)?((v.roaming.gemini_brow??0)==2):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):1"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):0"
-        },
-        "ExprAngry": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==2):1"
-        },
-        "ExprAwkward": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==3):0"
-        },
-        "ExprSweat": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==4):0"
-        },
-        "ExprDark": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==5):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
         },
         "All": {
           "position": [
@@ -28863,20 +27834,12 @@
             0
           ]
         },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_mouth=7;v.g_def_brow=1;v.g_def_acc=2;0",
+            0,
+            0
+          ]
         }
       },
       "loop": true
@@ -40507,218 +39470,31 @@
             "math.sin(q.life_time*380-174)*3.0"
           ]
         },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "BrowLeft": {
-          "scale": "((v.roaming.gemini_brow??0)==0)?0:((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowRight": {
-          "scale": "((v.roaming.gemini_brow??0)==0)?0:((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):1"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthTaunt": {
-          "scale": 0
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+          "position": [
+            "v.g_def_eye=6;v.g_def_mouth=8;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       }
     },
     "extra18": {
       "loop": true,
       "bones": {
-        "EyeStyleAwesome": {
-          "scale": "(v.g_eye==0)||(v.g_eye==7)"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&(!(v.gemini_hurt_cry??0))):0"
-        },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&(!(v.gemini_hurt_cry??0))):0",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&(!(v.gemini_hurt_cry??0))):0",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=4)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==11):1"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "BrowLeft": {
           "position": [
@@ -40748,23 +39524,12 @@
             1
           ]
         },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_eye=7;v.g_def_mouth=11;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -40865,62 +39630,12 @@
             0
           ]
         },
-        "BrowLeft": {
-          "scale": "((v.roaming.gemini_brow??0)==0)?0:((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowRight": {
-          "scale": "((v.roaming.gemini_brow??0)==0)?0:((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "MouthNerd": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==12):1"
-        },
-        "MouthAwesome": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==11):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthTaunt": {
-          "scale": 0
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_mouth=12;v.g_def_brow=2;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -42861,111 +41576,19 @@
             0
           ]
         },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):1",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
         },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):1"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "CatTailBase": {
           "rotation": [
@@ -43142,20 +41765,12 @@
             1
           ]
         },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_eye=8;v.g_def_mouth=1;v.g_def_acc=1;v.g_def_rsparkle=1;0",
+            0,
+            0
+          ]
         }
       },
       "animation_length": 1.2,
@@ -43181,114 +41796,21 @@
             0,
             0,
             0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==3)"
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
+          ]
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0"
         },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0)))):0",
           "position": [
             0,
             0,
             0
           ]
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):1"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):1"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "CatTailBase": {
           "rotation": [
@@ -43449,8 +41971,7 @@
             0,
             0,
             0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==3)"
+          ]
         },
         "EyeRight": {
           "scale": [
@@ -43466,35 +41987,12 @@
             1
           ]
         },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):1"
-        },
-        "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==2)"
-        },
-        "ExprSweat": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==2):0"
-        },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_eye=10;v.g_def_mouth=2;v.g_def_acc=1;0",
+            0,
+            0
+          ]
         }
       }
     },
@@ -43798,42 +42296,19 @@
             ]
           }
         },
-        "ExprBlush": {
-          "scale": "((v.roaming.gemini_expr_acc??0)!=0)?((v.roaming.gemini_expr_acc??0)==1):0"
-        },
-        "EyeLeftIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
         "EyeLeftLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.22",
             0.0
           ]
-        },
-        "EyeLeftWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=8)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeRightIris": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
         },
         "EyeRightLash": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1",
           "position": [
             0.0,
             "((v.roaming.gemini_eye??0)!=0)?0:-0.22",
             0.0
           ]
-        },
-        "EyeRightWhite": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&((v.roaming.gemini_eye??0)!=11)&&((v.roaming.gemini_eye??0)!=4)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "EyeStyleCry": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==4)||(v.gemini_hurt_cry??0)):0"
-        },
-        "EyeStyleHappy": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==1)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "LeftArm": {
           "rotation": [
@@ -43855,33 +42330,6 @@
             0,
             0
           ]
-        },
-        "MouthCry": {
-          "scale": 0
-        },
-        "MouthDrool": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==6):0"
-        },
-        "MouthFlat": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==4):1"
-        },
-        "MouthHappy": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==1):0"
-        },
-        "MouthPout": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==3):0"
-        },
-        "MouthSmile": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==8):0"
-        },
-        "MouthSmugOpt": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==5):0"
-        },
-        "MouthSurprise": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==2):0"
-        },
-        "MouthTaunt": {
-          "scale": 0
         },
         "RightArm": {
           "rotation": [
@@ -43910,18 +42358,6 @@
             0,
             "v.gemini_ag_on=1;0"
           ]
-        },
-        "ysmGlow_EyeLeftHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeLeftStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeRightHeart": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==3)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "ysmGlow_EyeRightStar": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==2)&&(!(v.gemini_hurt_cry??0))):0"
         },
         "ChestVolume": {
           "rotation": {
@@ -44536,64 +42972,14 @@
             0,
             0,
             0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==3)"
+          ]
         },
         "BrowRight": {
           "position": [
             0,
             0,
             0
-          ],
-          "scale": "((v.roaming.gemini_brow??0)==0)||((v.roaming.gemini_brow??0)==3)"
-        },
-        "EyeLidCrease": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)!=1)&&((v.roaming.gemini_eye??0)!=7)&&((v.roaming.gemini_eye??0)!=9)&&((v.roaming.gemini_eye??0)!=10)&&(!(v.gemini_hurt_cry??0))):1"
-        },
-        "MouthHiss": {
-          "scale": "((v.roaming.gemini_mouth??0)!=0)?((v.roaming.gemini_mouth??0)==7):0"
-        },
-        "MouthCaret": {
-          "scale": "(v.roaming.gemini_mouth??0)==9"
-        },
-        "MouthThree": {
-          "scale": "(v.roaming.gemini_mouth??0)==10"
-        },
-        "ysmGlow_EyeRightSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "ysmGlow_EyeLeftSparkle": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==6)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "EyeStyleAwesome": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?(((v.roaming.gemini_eye??0)==7)&&(!(v.gemini_hurt_cry??0))):0"
-        },
-        "MouthAwesome": {
-          "scale": "(v.roaming.gemini_mouth??0)==11"
-        },
-        "MouthNerd": {
-          "scale": "(v.roaming.gemini_mouth??0)==12"
-        },
-        "EyeStyleWink": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==8)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "EyeStyleBlank": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==9)&&(!(v.gemini_hurt_cry??0)))):0"
-        },
-        "BrowRightAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowLeftAngry": {
-          "scale": "((v.roaming.gemini_brow??0)==1)"
-        },
-        "BrowRightSad": {
-          "scale": "((v.roaming.gemini_brow??0)==2)"
-        },
-        "BrowLeftSad": {
-          "scale": "((v.roaming.gemini_brow??0)==2)"
-        },
-        "EyeStyleDead": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==10)&&(!(v.gemini_hurt_cry??0)))):0"
+          ]
         },
         "Head": {
           "rotation": [
@@ -44707,14 +43093,12 @@
             0
           ]
         },
-        "MouthLick": {
-          "scale": "(v.roaming.gemini_mouth??0)==13"
-        },
-        "ExprBlushCenter": {
-          "scale": "(v.roaming.gemini_expr_acc??0)==7"
-        },
-        "EyeStyleDeadpan": {
-          "scale": "((v.gemini_hurt_cry??0)||((v.roaming.gemini_eye??0)!=0))?((((v.roaming.gemini_eye??0)==11)&&(!(v.gemini_hurt_cry??0)))):0"
+        "EyeLidCrease": {
+          "position": [
+            "v.g_def_mouth=4;0",
+            0,
+            0
+          ]
         }
       }
     },

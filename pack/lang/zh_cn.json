@@ -63,5 +63,8 @@
   "properties.extra_animation_buttons.gemini_settings.config_forms.8.labels.舔嘴唇": "舔嘴唇",
   "properties.extra_animation_buttons.gemini_settings.config_forms.7.labels.死鱼眼": "死鱼眼",
   "properties.extra_animation_buttons.gemini_settings.config_forms.3.labels.单片眼镜": "单片眼镜",
-  "properties.extra_animation.extra24": "绘画"
+  "properties.extra_animation.extra24": "绘画",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.14.title": "一键还原默认",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.5.labels.黑眼圈": "黑眼圈",
+  "properties.extra_animation_buttons.gemini_settings.config_forms.14.labels.点击还原": "点击还原"
 }

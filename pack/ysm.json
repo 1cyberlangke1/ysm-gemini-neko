@@ -134,7 +134,8 @@
               "流汗": "v.roaming.gemini_expr_acc=4;",
               "脸黑": "v.roaming.gemini_expr_acc=5;",
               "无": "v.roaming.gemini_expr_acc=6;",
-              "中置脸红": "v.roaming.gemini_expr_acc=7;"
+              "中置脸红": "v.roaming.gemini_expr_acc=7;",
+              "黑眼圈": "v.roaming.gemini_expr_acc=8;"
             }
           },
           {
@@ -229,6 +230,14 @@
             "min": 0.0,
             "max": 3.0,
             "step": 0.05
+          },
+          {
+            "type": "radio",
+            "title": "一键还原默认",
+            "value": "v.roaming.gemini_reset_all",
+            "labels": {
+              "点击还原": "v.roaming.gemini_star_headdress=0;v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_reset_all=0;"
+            }
           }
         ]
       }
