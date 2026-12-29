@@ -41,7 +41,7 @@
   "properties.extra_animation.extra26": "就是你！",
   "properties.extra_animation.extra27": "破限",
   "properties.extra_animation.extra28": "喝咖啡",
-  "properties.extra_animation.extra29": "doodle摇",
+  "properties.extra_animation.extra29": "doodle 摇",
   "properties.extra_animation_buttons.gemini_settings.config_forms.0.title": "显示猫尾巴",
   "properties.extra_animation_buttons.gemini_settings.config_forms.1.title": "显示鞋子",
   "properties.extra_animation_buttons.gemini_settings.config_forms.2.title": "关闭眨眼",
@@ -139,5 +139,13 @@
   "properties.extra_animation_buttons.gemini_hiss.name": "哈气",
   "properties.extra_animation_buttons.gemini_hiss.config_forms.0.title": "圆头形态",
   "properties.extra_animation_buttons.gemini_hiss.config_forms.0.description": "开启后哈气时触发飞机耳（默认关闭）",
-  "properties.extra_animation_buttons.gemini_settings.config_forms.27.title": "Kingfall"
+  "properties.extra_animation_buttons.gemini_settings.config_forms.27.title": "Kingfall",
+  "properties.extra_animation.extra30": "深度思考",
+  "properties.extra_animation.extra31": "焦糖舞",
+  "properties.extra_animation.#dance": "§d舞蹈音乐",
+  "properties.extra_animation.#daily": "§a日常休闲",
+  "properties.extra_animation.#social": "§b互动社交",
+  "properties.extra_animation.#cute": "§e表情卖萌",
+  "properties.extra_animation.#return": "§b返回",
+  "properties.extra_animation.#meme": "§c整活玩梗"
 }

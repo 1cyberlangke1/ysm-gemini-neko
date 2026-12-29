@@ -59,12 +59,26 @@ for b in m:
                     errors.append(f"ysmGlow bone '{b['name']}' UV ({x0},{y0},{x1-x0},{y1-y0}) has NO LabPBR emissive in pixel_s.png!")
                     break
 
-# 6. Check all extra_animation keys exist in extra.animation.json or main.animation.json
+# 6. Check all extra_animation and extra_animation_classify keys exist
 all_anim_keys = set(ea.keys()) | set(ma.keys())
+classify_list = ysm.get("properties", {}).get("extra_animation_classify", [])
+classify_ids = {c.get("id") for c in classify_list if isinstance(c, dict) and c.get("id")}
 for k, v in ysm.get("properties", {}).get("extra_animation", {}).items():
-    if not v or k == "extra2": continue
-    if k not in all_anim_keys:
+    if not v or k == "extra2" or k == "#return": continue
+    if k.startswith("#"):
+        if k[1:] not in classify_ids:
+            errors.append(f"ysm.json extra_animation folder '{k}' missing in extra_animation_classify!")
+    elif k not in all_anim_keys:
         errors.append(f"ysm.json extra_animation '{k}' not found in animations!")
+for c in classify_list:
+    cid = c.get("id", "?")
+    for k, v in c.get("extra_animation", {}).items():
+        if not v or k == "extra2" or k == "#return": continue
+        if k.startswith("#"):
+            if k[1:] not in classify_ids:
+                errors.append(f"ysm.json classify '{cid}' nested folder '{k}' missing!")
+        elif k not in all_anim_keys:
+            errors.append(f"ysm.json classify '{cid}' animation '{k}' not found in animations!")
 
 if errors:
     print(f"CHECK FAILED ({len(errors)} issues):")

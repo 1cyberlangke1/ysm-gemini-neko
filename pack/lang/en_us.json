@@ -139,5 +139,13 @@
   "properties.extra_animation_buttons.gemini_hiss.name": "Hiss",
   "properties.extra_animation_buttons.gemini_hiss.config_forms.0.title": "Round Head Mode",
   "properties.extra_animation_buttons.gemini_hiss.config_forms.0.description": "Fold ears into airplane ears while hissing (off by default)",
-  "properties.extra_animation_buttons.gemini_settings.config_forms.27.title": "Kingfall"
+  "properties.extra_animation_buttons.gemini_settings.config_forms.27.title": "Kingfall",
+  "properties.extra_animation.extra30": "Deep Think",
+  "properties.extra_animation.extra31": "Caramelldansen",
+  "properties.extra_animation.#dance": "§dDance & Music",
+  "properties.extra_animation.#daily": "§aDaily & Idle",
+  "properties.extra_animation.#social": "§bSocial & Emotes",
+  "properties.extra_animation.#cute": "§eExpressions & Cute",
+  "properties.extra_animation.#return": "§bBack",
+  "properties.extra_animation.#meme": "§cMemes & Fun"
 }

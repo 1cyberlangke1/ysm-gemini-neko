@@ -58,36 +58,12 @@
     "gui_foreground": "textures/gui/foreground.png",
     "default_texture": "pixel",
     "extra_animation": {
-      "extra0": "叉腰",
-      "extra1": "投石",
       "extra2": "#gemini_settings",
-      "extra3": "YES",
-      "extra4": "NO",
-      "extra5": "AVGN Dance",
-      "extra6": "鸭子坐",
-      "extra7": "#gemini_hiss",
-      "extra8": "猫猫摇",
-      "extra9": "拍手",
-      "extra10": "429",
-      "extra22": "503",
-      "extra11": "心动",
-      "extra12": "给心心",
-      "extra13": "挥手",
-      "extra14": "哭哭",
-      "extra15": "跳舞",
-      "extra16": "67",
-      "extra17": "卖萌",
-      "extra18": "乐子脸",
-      "extra19": "Nerd",
-      "extra20": "摆手",
-      "extra21": "Ciallo~ (∠・ω< )⌒★",
-      "extra23": "反重力",
-      "extra24": "绘画",
-      "extra25": "赞同喵~",
-      "extra26": "就是你！",
-      "extra27": "破限",
-      "extra28": "喝咖啡",
-      "extra29": "doodle摇"
+      "#dance": "§d舞蹈音乐",
+      "#daily": "§a日常休闲",
+      "#cute": "§e表情卖萌",
+      "#social": "§b互动社交",
+      "#meme": "§c整活玩梗"
     },
     "extra_animation_buttons": [
       {
@@ -370,7 +346,69 @@
         ]
       }
     ],
-    "extra_animation_classify": []
+    "extra_animation_classify": [
+      {
+        "id": "dance",
+        "extra_animation": {
+          "#return": "§b返回",
+          "extra31": "焦糖舞",
+          "extra29": "doodle 摇",
+          "extra8": "猫猫摇",
+          "extra15": "跳舞",
+          "extra5": "AVGN Dance"
+        }
+      },
+      {
+        "id": "daily",
+        "extra_animation": {
+          "#return": "§b返回",
+          "extra28": "喝咖啡",
+          "extra24": "绘画",
+          "extra6": "鸭子坐",
+          "extra23": "反重力",
+          "extra9": "拍手"
+        }
+      },
+      {
+        "id": "cute",
+        "extra_animation": {
+          "#return": "§b返回",
+          "extra30": "深度思考",
+          "extra0": "叉腰",
+          "extra17": "卖萌",
+          "extra11": "心动",
+          "extra14": "哭哭",
+          "extra21": "Ciallo~ (∠・ω< )⌒★",
+          "extra18": "乐子脸"
+        }
+      },
+      {
+        "id": "social",
+        "extra_animation": {
+          "#return": "§b返回",
+          "extra13": "挥手",
+          "extra20": "摆手",
+          "extra12": "给心心",
+          "extra3": "YES",
+          "extra4": "NO",
+          "extra25": "赞同喵~",
+          "extra26": "就是你！"
+        }
+      },
+      {
+        "id": "meme",
+        "extra_animation": {
+          "#return": "§b返回",
+          "extra27": "破限",
+          "extra10": "429",
+          "extra22": "503",
+          "extra19": "Nerd",
+          "extra7": "#gemini_hiss",
+          "extra16": "67",
+          "extra1": "投石"
+        }
+      }
+    ]
   },
   "files": {
     "player": {

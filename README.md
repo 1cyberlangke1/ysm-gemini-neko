@@ -39,16 +39,17 @@
 
 ## 轮盘动作一览
 
-按默认轮盘快捷键（通常为 **Alt + B**）可打开动作轮盘，共 **4 页 30 项**（含设置入口）：
+按默认轮盘快捷键（通常为 **Alt + B**）可打开动作轮盘。主轮盘采用 **1 页 6 项**分类折叠布局（含 **设置** 与 **5 个动作文件夹**，共 **31 个动作**），主菜单与所有子文件夹均在 1 页 8 格内，无需翻页：
 
-| 页码 | 动作列表 |
+| 分类文件夹 | 动作列表 |
 | :--- | :--- |
-| **第 1 页** | 叉腰、投石、设置、YES、NO、AVGN Dance、鸭子坐、哈气 |
-| **第 2 页** | 猫猫摇、拍手、429、503、心动、给心心、挥手、哭哭 |
-| **第 3 页** | 跳舞、67、卖萌、乐子脸、Nerd、摆手、Ciallo~ (∠・ω< )⌒★、反重力 |
-| **第 4 页** | 绘画、赞同喵~、就是你！、破限、喝咖啡、doodle摇 |
+| **舞蹈音乐** | 焦糖舞、doodle 摇、猫猫摇、跳舞、AVGN Dance |
+| **日常休闲** | 喝咖啡、绘画、鸭子坐、反重力、拍手 |
+| **表情卖萌** | 深度思考、叉腰、卖萌、心动、哭哭、Ciallo~ (∠・ω< )⌒★、乐子脸 |
+| **互动社交** | 挥手、摆手、给心心、YES、NO、赞同喵~、就是你！ |
+| **整活玩梗** | 破限、429、503、Nerd、哈气、67、投石 |
 
-- **独立动作配置**：第 1 页「哈气」自带独立配置按钮，可切换**圆头形态（飞机耳，默认关闭）**。
+- **独立动作配置**：「整活玩梗 → 哈气」自带独立配置按钮，可切换**圆头形态（飞机耳，默认关闭）**。
 - **被动触发**：角色受到伤害时，自动触发短暂的**受击哭哭眼**。
 
 ## 自定义设置（轮盘第 1 页 → 设置）
@@ -105,4 +106,5 @@ gemini/
 2. **原角色形象**：版权归原作者 **古明四季** 所有，**保留所有权利（All Rights Reserved）**。本项目仅为非商业同人二次创作，不授予对原角色形象的任何商业许可；如原作者有异议或下架需求，将第一时间配合修改或删除。
 3. **第三方基础素材**：基础常规动作改编自 YSM 官方内置默认模型（CC0 1.0）。
 4. **AVGN Dance 音符盒乐谱**：AVGN Dance 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow 公开 CC0 MIDI](https://www.midishow.com/midi/90-s-or-20-s-cartoons-kwik-flip-ytpmv-midi-download-253632)（上传者：吃榴莲的果决玄），不含任何原录音文件；原曲旋律（*90´s or 20´s cartoons - Kwik Flip | YTPMV*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
-5. **doodle摇 音符盒乐谱**：doodle摇 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Zachz Winner - doodle）](https://www.midishow.com/midi/zachz-winner-doodle-midi-download-223720)，不含任何原录音文件；原曲旋律（*Zachz Winner - doodle*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
+5. **doodle 摇 音符盒乐谱**：doodle 摇 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Zachz Winner - doodle）](https://www.midishow.com/midi/zachz-winner-doodle-midi-download-223720)，不含任何原录音文件；原曲旋律（*Zachz Winner - doodle*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
+6. **焦糖舞 音符盒乐谱**：焦糖舞 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Caramelldansen SC-8820）](https://www.midishow.com/en/midi/caramelldansen-sc-8820-midi-download-163875)，不含任何原录音文件；原曲旋律（*Caramell - Caramelldansen*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
