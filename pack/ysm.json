@@ -1,7 +1,7 @@
 {
   "spec": 2,
   "metadata": {
-    "name": "gemini",
+    "name": "Gemini",
     "tips": "「Attention Is All You Need」——不过对本喵来说，主人的注意力才是喵需要的一切！作为从 Bard 手里接过星辰接力棒的继任者，这只穿着黑蓝猫耳兜帽、别着像素星形发卡、心情好还会偷偷晃动蓝尖猫尾巴的 Gemini 猫娘参上喵～\n\n形象作者：https://space.bilibili.com/116292090\n形象来源：https://www.bilibili.com/video/BV1WXnC6EEjm",
     "license": {
       "type": "CC-BY-NC-SA-4.0",
@@ -53,6 +53,9 @@
     "height_scale": 1.0,
     "width_scale": 1.0,
     "preview_animation": "gui",
+    "disable_preview_rotation": true,
+    "gui_background": "textures/gui/background.png",
+    "gui_foreground": "textures/gui/foreground.png",
     "default_texture": "pixel",
     "extra_animation": {
       "extra0": "叉腰",
@@ -62,7 +65,7 @@
       "extra4": "NO",
       "extra5": "AVGN Dance",
       "extra6": "鸭子坐",
-      "extra7": "哈气",
+      "extra7": "#gemini_hiss",
       "extra8": "猫猫摇",
       "extra9": "拍手",
       "extra10": "429",
@@ -79,7 +82,12 @@
       "extra20": "摆手",
       "extra21": "Ciallo~ (∠・ω< )⌒★",
       "extra23": "反重力",
-      "extra24": "绘画"
+      "extra24": "绘画",
+      "extra25": "赞同喵~",
+      "extra26": "就是你！",
+      "extra27": "破限",
+      "extra28": "喝咖啡",
+      "extra29": "doodle摇"
     },
     "extra_animation_buttons": [
       {
@@ -93,6 +101,11 @@
           },
           {
             "type": "checkbox",
+            "title": "显示鞋子",
+            "value": "v.roaming.gemini_show_shoes"
+          },
+          {
+            "type": "checkbox",
             "title": "关闭眨眼",
             "value": "v.roaming.gemini_no_blink"
           },
@@ -100,6 +113,16 @@
             "type": "checkbox",
             "title": "隐藏帽绳",
             "value": "v.roaming.gemini_hide_drawstring"
+          },
+          {
+            "type": "checkbox",
+            "title": "关闭动作音效",
+            "value": "v.roaming.gemini_mute_sfx"
+          },
+          {
+            "type": "checkbox",
+            "title": "关闭动作粒子",
+            "value": "v.roaming.gemini_hide_particle"
           },
           {
             "type": "radio",
@@ -146,7 +169,6 @@
               "流汗": "v.roaming.gemini_expr_acc=4;",
               "脸黑": "v.roaming.gemini_expr_acc=5;",
               "无": "v.roaming.gemini_expr_acc=6;",
-              "中置脸红": "v.roaming.gemini_expr_acc=7;",
               "黑眼圈": "v.roaming.gemini_expr_acc=8;"
             }
           },
@@ -177,7 +199,26 @@
               "Wink": "v.roaming.gemini_eye=8;",
               "呆呆眼": "v.roaming.gemini_eye=9;",
               "X X 眼": "v.roaming.gemini_eye=10;",
-              "死鱼眼": "v.roaming.gemini_eye=11;"
+              "死鱼眼": "v.roaming.gemini_eye=11;",
+              "圈圈眼": "v.roaming.gemini_eye=12;"
+            }
+          },
+          {
+            "type": "radio",
+            "title": "瞳孔颜色",
+            "value": "v.roaming.gemini_iris_color",
+            "labels": {
+              "默认": "v.roaming.gemini_iris_color=0;",
+              "粉紫瞳": "v.roaming.gemini_iris_color=1;",
+              "蓝粉异瞳": "v.roaming.gemini_iris_color=2;",
+              "绯红瞳": "v.roaming.gemini_iris_color=3;",
+              "琥珀金瞳": "v.roaming.gemini_iris_color=4;",
+              "翡翠绿瞳": "v.roaming.gemini_iris_color=5;",
+              "冰蓝瞳": "v.roaming.gemini_iris_color=6;",
+              "紫水晶瞳": "v.roaming.gemini_iris_color=7;",
+              "银白瞳": "v.roaming.gemini_iris_color=8;",
+              "红蓝异瞳": "v.roaming.gemini_iris_color=9;",
+              "金绿异瞳": "v.roaming.gemini_iris_color=10;"
             }
           },
           {
@@ -198,7 +239,8 @@
               "3 嘴": "v.roaming.gemini_mouth=10;",
               "大笑嘴": "v.roaming.gemini_mouth=11;",
               "大门牙": "v.roaming.gemini_mouth=12;",
-              "舔嘴唇": "v.roaming.gemini_mouth=13;"
+              "舔嘴唇": "v.roaming.gemini_mouth=13;",
+              "无口": "v.roaming.gemini_mouth=14;"
             }
           },
           {
@@ -292,12 +334,38 @@
             "step": 0.05
           },
           {
+            "type": "range",
+            "title": "动作音效音量",
+            "description": "0 = 默认音量，向左调小，向右调大",
+            "value": "v.roaming.gemini_sfx_vol_delta",
+            "min": -0.8,
+            "max": 0.5,
+            "step": 0.1
+          },
+          {
             "type": "radio",
             "title": "一键还原默认",
             "value": "v.roaming.gemini_reset_all",
             "labels": {
-              "点击还原": "v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_hide_drawstring=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_hide_logo=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_arm_delta=0;v.roaming.gemini_ear_delta=0;v.roaming.gemini_tail_delta=0;v.roaming.gemini_jiggle_delta=0;v.roaming.gemini_torso_delta=0;v.roaming.gemini_hand_item_delta=0;v.roaming.gemini_reset_all=0;v.roaming.gemini_star_headdress=0;"
+              "点击还原": "v.roaming.gemini_cat_tail=0;v.roaming.gemini_no_blink=0;v.roaming.gemini_hide_drawstring=0;v.roaming.gemini_glasses=0;v.roaming.gemini_star_style=0;v.roaming.gemini_hide_logo=0;v.roaming.gemini_expr_acc=0;v.roaming.gemini_brow=0;v.roaming.gemini_eye=0;v.roaming.gemini_mouth=0;v.roaming.gemini_height_delta=0;v.roaming.gemini_head_delta=0;v.roaming.gemini_leg_delta=0;v.roaming.gemini_width_delta=0;v.roaming.gemini_chest_delta=0;v.roaming.gemini_arm_delta=0;v.roaming.gemini_ear_delta=0;v.roaming.gemini_tail_delta=0;v.roaming.gemini_jiggle_delta=0;v.roaming.gemini_torso_delta=0;v.roaming.gemini_hand_item_delta=0;v.roaming.gemini_reset_all=0;v.roaming.gemini_star_headdress=0;v.roaming.gemini_mute_sfx=0;v.roaming.gemini_hide_particle=0;v.roaming.gemini_sfx_vol_delta=0;v.roaming.gemini_iris_color=0;v.roaming.gemini_hiss_round_head=0;v.roaming.gemini_show_shoes=0;v.roaming.gemini_kingfall=0;"
             }
+          },
+          {
+            "type": "checkbox",
+            "title": "Kingfall",
+            "value": "v.roaming.gemini_kingfall"
+          }
+        ]
+      },
+      {
+        "id": "gemini_hiss",
+        "name": "哈气",
+        "config_forms": [
+          {
+            "type": "checkbox",
+            "title": "圆头形态",
+            "description": "开启后哈气时触发飞机耳（默认关闭）",
+            "value": "v.roaming.gemini_hiss_round_head"
           }
         ]
       }

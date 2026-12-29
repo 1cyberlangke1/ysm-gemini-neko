@@ -30,3 +30,6 @@
 ## 3. 第三方基础素材说明
 
 - **基础动作骨架与常规动画**：改编自 Yes Steve Model（YSM）官方内置默认模型（CC0 1.0）。
+- **AVGN Dance 原版音符盒乐谱（xtra5）**：基于公开 CC0 MIDI 扒谱文件改编为 Minecraft 原版音符盒（minecraft:block.note_block.*）时间轴事件，不含原录音文件。
+  - MIDI 来源：https://www.midishow.com/midi/90-s-or-20-s-cartoons-kwik-flip-ytpmv-midi-download-253632 （上传者：**吃榴莲的果决玄**，声明 CC0 自由使用）
+  - 原曲旋律（*90´s or 20´s cartoons - Kwik Flip | YTPMV*）著作权归原作者所有，不适用本仓库 CC BY-NC-SA 4.0 许可，仅限非商业同人交流；如原作者有异议或下架需求，将第一时间配合修改或删除。
