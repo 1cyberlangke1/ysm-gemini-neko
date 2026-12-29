@@ -43,7 +43,7 @@
 
 | 分类文件夹 | 动作列表 |
 | :--- | :--- |
-| **舞蹈音乐** | 焦糖舞、doodle 摇、猫猫摇、跳舞、AVGN Dance |
+| **舞蹈音乐** | 焦糖舞、doodle 摇、Doomer dance、跳舞、AVGN Dance |
 | **日常休闲** | 喝咖啡、绘画、鸭子坐、反重力、拍手 |
 | **表情卖萌** | 深度思考、叉腰、卖萌、心动、哭哭、Ciallo~ (∠・ω< )⌒★、乐子脸 |
 | **互动社交** | 挥手、摆手、给心心、YES、NO、赞同喵~、就是你！ |
@@ -108,3 +108,4 @@ gemini/
 4. **AVGN Dance 音符盒乐谱**：AVGN Dance 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow 公开 CC0 MIDI](https://www.midishow.com/midi/90-s-or-20-s-cartoons-kwik-flip-ytpmv-midi-download-253632)（上传者：吃榴莲的果决玄），不含任何原录音文件；原曲旋律（*90´s or 20´s cartoons - Kwik Flip | YTPMV*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
 5. **doodle 摇 音符盒乐谱**：doodle 摇 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Zachz Winner - doodle）](https://www.midishow.com/midi/zachz-winner-doodle-midi-download-223720)，不含任何原录音文件；原曲旋律（*Zachz Winner - doodle*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
 6. **焦糖舞 音符盒乐谱**：焦糖舞 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Caramelldansen SC-8820）](https://www.midishow.com/en/midi/caramelldansen-sc-8820-midi-download-163875)，不含任何原录音文件；原曲旋律（*Caramell - Caramelldansen*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
+7. **Doomer dance 音符盒乐谱**：Doomer dance 动作内置的 Minecraft 原版音符盒演奏乐谱改编自 [MidiShow MIDI（Doomer - ドゥーマー）](https://www.midishow.com/midi/doomer-midi-download-232559)，不含任何原录音文件；原曲旋律（*東京真中 - ドゥーマー feat. 重音テト*）著作权归原作者所有，不适用 CC BY-NC-SA 4.0，仅限非商业同人交流，如有异议将第一时间配合修改或删除。
