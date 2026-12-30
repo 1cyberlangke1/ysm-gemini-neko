@@ -24,8 +24,11 @@ def _wrap_val(cond: str, chibi_expr: Any, orig_val: Any) -> Any:
         return out
     if isinstance(orig_val, list):
         c_list = chibi_expr if isinstance(chibi_expr, list) else [chibi_expr] * len(orig_val)
-        return [f"({cond})?({c}):({o})" for c, o in zip(c_list, orig_val)]
+        return [_wrap_val(cond, c, o) for c, o in zip(c_list, orig_val)]
     c_scalar = chibi_expr[0] if isinstance(chibi_expr, list) else chibi_expr
+    if isinstance(orig_val, str) and ";" in orig_val:
+        prefix, tail = orig_val.rsplit(";", 1)
+        return f"{prefix};({cond})?({c_scalar}):({tail})"
     return f"({cond})?({c_scalar}):({orig_val})"
 
 
@@ -75,12 +78,42 @@ def _build_chibi_run_from_data() -> dict:
     }
 
 
+def _build_duang_molang() -> str:
+    """Build flat, readable Molang computing v.g_chibi_dq across all 10 states."""
+    st = "(v.g_chibi_state??0)"
+    spring_terms = [
+        f"({st}==3)*math.clamp(q.vertical_speed*0.018,-0.11,0.11)",
+        f"({st}==4)*math.clamp(q.vertical_speed*0.012,-0.08,0.08)",
+        f"({st}==5)*(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0))",
+        f"({st}==6)*(v.g_chibi_extra_pulse??0)",
+        f"({st}==7)*math.clamp(q.vertical_speed*0.012,-0.07,0.07)",
+        f"({st}==8)*(-0.085)",
+    ]
+    osc_terms = [
+        f"({st}==2)*(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)",
+        f"({st}==1)*(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env)",
+        f"({st}==4)*(0.038*math.sin(q.life_time*180))",
+        f"({st}==5)*(0.032*math.sin(q.life_time*220))",
+        f"({st}==7)*(0.055*math.sin(q.life_time*240))",
+        f"({st}==8)*(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env)",
+        f"({st}==9)*(0.055*math.sin(q.life_time*300))",
+        f"(({st}==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))*(0.022*math.sin(q.life_time*140))",
+    ]
+    return (
+        f"v.g_cdq_in={'+'.join(spring_terms)};"
+        f"v.g_cdq_osc={'+'.join(osc_terms)};"
+        f"v.g_chibi_dq=({CHIBI_COND})?math.clamp("
+        f"ysm.second_order('gemini_chibi_duang',v.g_cdq_in,3.0,0.28,0)+v.g_cdq_osc,-0.11,0.11):0;"
+    )
+
+
 def _build_standalone_chibi_animations() -> Dict[str, dict]:
     v_sig = "(q.vertical_speed/(math.abs(q.vertical_speed)+0.0001)*(1-math.exp(-0.1*math.abs(q.vertical_speed)))*30)"
     pre_state_core = (
         "v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);"
         f"v.g_h_leg=({CHIBI_COND})?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)));"
         f"v.g_h_wid=({CHIBI_COND})?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)));"
+        f"{_build_duang_molang()}"
     )
     pre_state_expr = f"v.g_chibi_extra_pulse=0;{pre_state_core}return 0;"
     pre_state_extra_expr = f"v.g_chibi_extra_pulse=(q.anim_time<0.14)?0.11:0;{pre_state_core}return 0;"
@@ -154,13 +187,7 @@ def update_animations() -> None:
     # 1. Pure-scale uniform Q-version proportions in parallel2 (ONLY 3 bones touched; ZERO string hacks!)
     p2 = anims["parallel2"]["bones"]
     p2["All"]["scale"] = _wrap_val(CHIBI_COND, [0.72, 0.72, 0.72], p2["All"]["scale"])
-    body_sc = p2["Body"]["scale"]
-    prefix, tail = body_sc[0].rsplit(";", 1)
-    p2["Body"]["scale"] = [
-        f"{prefix};({CHIBI_COND})?1:({tail})",
-        f"({CHIBI_COND})?1:({body_sc[1]})",
-        f"({CHIBI_COND})?1:({body_sc[2]})",
-    ]
+    p2["Body"]["scale"] = _wrap_val(CHIBI_COND, [1, 1, 1], p2["Body"]["scale"])
     p2["AllHead"]["scale"] = _wrap_val(CHIBI_COND, [1.38, 1.38, 1.38], p2["AllHead"]["scale"])
 
     # 2. Lock solid flat chest in parallel1
@@ -196,35 +223,12 @@ def update_animations() -> None:
     if "MouthSmile" in p3 and "scale" in p3["MouthSmile"]:
         p3["MouthSmile"]["scale"] = _wrap_val(chibi_def_mouth, 0, p3["MouthSmile"]["scale"])
 
-    # Symmetric round volume-preserving Q-version duangduang (X==Z, zero sideways shear!) across ALL 10 states:
-    # 0=idle/sit/ride, 1=walk, 2=run, 3=jump, 4=fly, 5=elytra(+firework), 6=extra(wheel), 7=swim, 8=sneak, 9=ladder
+    # Symmetric round volume-preserving Q-version duangduang (v.g_chibi_dq computed in chibi_pre_state*)
     if "Head" in p3 and "scale" in p3["Head"]:
-        st = "(v.g_chibi_state??0)"
-        spring_in = (
-            f"({st}==3)?math.clamp(q.vertical_speed*0.018,-0.11,0.11):"
-            f"(({st}==4)?math.clamp(q.vertical_speed*0.012,-0.08,0.08):"
-            f"(({st}==5)?(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0)):"
-            f"(({st}==7)?math.clamp(q.vertical_speed*0.012,-0.07,0.07):"
-            f"(({st}==8)?-0.085:"
-            f"(({st}==6)?(v.g_chibi_extra_pulse??0):0)))))"
-        )
-        duang_init = (
-            f"v.g_chibi_dq=({CHIBI_COND})?math.clamp("
-            f"ysm.second_order('gemini_chibi_duang',{spring_in},3.0,0.28,0)"
-            f"+(({st}==2)?(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env):0)"
-            f"+(({st}==1)?(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env):0)"
-            f"+(({st}==4)?(0.038*math.sin(q.life_time*180)):0)"
-            f"+(({st}==5)?(0.032*math.sin(q.life_time*220)):0)"
-            f"+(({st}==7)?(0.055*math.sin(q.life_time*240)):0)"
-            f"+(({st}==8)?(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env):0)"
-            f"+(({st}==9)?(0.055*math.sin(q.life_time*300)):0)"
-            f"+((({st}==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))?(0.022*math.sin(q.life_time*140)):0)"
-            ",-0.11,0.11):0;"
-        )
         p3["Head"]["scale"] = [
-            f"{duang_init}1+v.g_cry_sq-0.5*v.g_chibi_dq",
-            "1-v.g_cry_sq+v.g_chibi_dq",
-            "1+0.55*v.g_cry_sq-0.5*v.g_chibi_dq",
+            "1+v.g_cry_sq-0.5*(v.g_chibi_dq??0)",
+            "1-v.g_cry_sq+(v.g_chibi_dq??0)",
+            "1+0.55*v.g_cry_sq-0.5*(v.g_chibi_dq??0)",
         ]
 
     chibi_face_adjust = {

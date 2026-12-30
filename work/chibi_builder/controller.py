@@ -12,10 +12,9 @@ from . import CHIBI_COND, CTRL_DIR, CTRL_P, LANG_EN_P, LANG_ZH_P, YSM_P
 
 def write_chibi_controllers() -> None:
     """Write clean YSM 2.6.0 animation controllers:
-    - player.post_main: routes idle/walk/run/jump cleanly between normal_* and chibi_*,
-      plus additive chibi_sneak_lift during Q-version sneak/sneaking!
+    - player.post_main: routes idle/walk/run/jump cleanly between normal_* and chibi_*.
     - player.pre_parallel_5: tracks ALL 10 action states (v.g_chibi_state = 0..9) via native ctrl.*,
-      and runs chibi_pre_state (unified v.g_fw_base, v.g_h_leg, v.g_h_wid).
+      and runs chibi_pre_state / chibi_pre_state_extra (unified v.g_fw_base, v.g_h_leg, v.g_h_wid, v.g_chibi_dq).
     - player.pre_parallel_6: drives Q-version > < eyes during sprint & 0.75s elytra firework boost
       via clean chibi_auto_happy_eye (ZERO string-patching of parallel2!).
     """
