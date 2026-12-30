@@ -222,7 +222,8 @@
               "大笑嘴": "v.roaming.gemini_mouth=11;",
               "大门牙": "v.roaming.gemini_mouth=12;",
               "舔嘴唇": "v.roaming.gemini_mouth=13;",
-              "无口": "v.roaming.gemini_mouth=14;"
+              "无口": "v.roaming.gemini_mouth=14;",
+              "哇哦嘴": "v.roaming.gemini_mouth=15;"
             }
           },
           {
@@ -374,7 +375,9 @@
           "extra24": "绘画",
           "extra6": "鸭子坐",
           "extra23": "反重力",
-          "extra9": "拍手"
+          "extra9": "拍手",
+          "extra34": "哇奥",
+          "extra25": "赞同喵~"
         }
       },
       {
@@ -385,7 +388,7 @@
           "extra0": "叉腰",
           "extra17": "卖萌",
           "extra11": "心动",
-          "extra14": "哭哭",
+          "extra12": "给心心",
           "extra21": "Ciallo~ (∠・ω< )⌒★",
           "extra18": "乐子脸"
         }
@@ -396,11 +399,11 @@
           "#return": "§b返回",
           "extra13": "挥手",
           "extra20": "摆手",
-          "extra12": "给心心",
+          "extra14": "哭哭",
           "extra3": "YES",
           "extra4": "NO",
-          "extra25": "赞同喵~",
-          "extra26": "就是你！"
+          "extra26": "就是你！",
+          "extra35": "尴尬"
         }
       },
       {

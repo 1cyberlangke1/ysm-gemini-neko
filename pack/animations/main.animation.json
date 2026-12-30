@@ -21075,6 +21075,9 @@
         },
         "ysmGlow_EyeLeftIrisSilver": {
           "scale": "v.g_iris==8"
+        },
+        "MouthWoah": {
+          "scale": "v.g_mouth==15"
         }
       }
     },
