@@ -21078,6 +21078,12 @@
         },
         "MouthWoah": {
           "scale": "v.g_mouth==15"
+        },
+        "EyeRightLidCover": {
+          "scale": "v.g_show_r==0"
+        },
+        "EyeLeftLidCover": {
+          "scale": "v.g_show_l==0"
         }
       }
     },
