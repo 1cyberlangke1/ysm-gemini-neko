@@ -72,6 +72,13 @@
         "config_forms": [
           {
             "type": "checkbox",
+            "title": "INT2",
+            "description": "切换到 Q 版",
+            "value": "v.roaming.gemini_chibi",
+            "default": false
+          },
+          {
+            "type": "checkbox",
             "title": "显示猫尾巴",
             "value": "v.roaming.gemini_cat_tail"
           },

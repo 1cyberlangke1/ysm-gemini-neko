@@ -80,6 +80,38 @@ for c in classify_list:
         elif k not in all_anim_keys:
             errors.append(f"ysm.json classify '{cid}' animation '{k}' not found in animations!")
 
+# 7. Check lang/zh_cn.json & lang/en_us.json config_forms[i] indices strictly match ysm.json
+for btn in ysm.get("properties", {}).get("extra_animation_buttons", []):
+    bid = btn.get("id", "")
+    forms = btn.get("config_forms", [])
+    for lang_name in ("zh_cn.json", "en_us.json"):
+        lp = PACK / "lang" / lang_name
+        if not lp.exists():
+            continue
+        ld = json.loads(lp.read_text(encoding="utf-8"))
+        for idx, form in enumerate(forms):
+            key = f"properties.extra_animation_buttons.{bid}.config_forms.{idx}.title"
+            if key not in ld:
+                errors.append(f"lang/{lang_name} missing key '{key}' for ysm.json title '{form.get('title')}'")
+            elif lang_name == "zh_cn.json" and ld[key] != form.get("title"):
+                errors.append(
+                    f"lang/zh_cn.json index mismatch at {key}: lang='{ld[key]}' vs ysm='{form.get('title')}'"
+                )
+
+# 8. Check no Molang string accidentally contains a stringified Python dict
+def _scan_molang_dicts(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            _scan_molang_dicts(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            _scan_molang_dicts(v, f"{path}[{i}]")
+    elif isinstance(obj, str):
+        if "{'" in obj or "{'0.0'" in obj or "'post':" in obj:
+            errors.append(f"animations/main.animation.json stringified dict inside Molang at {path}")
+
+_scan_molang_dicts(ma, "animations")
+
 if errors:
     print(f"CHECK FAILED ({len(errors)} issues):")
     for e in errors:
