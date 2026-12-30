@@ -20332,7 +20332,7 @@
             0
           ],
           "rotation": [
-            "(-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,3))+(-68+11*math.sin(q.life_time*165+18))*(v.g_ag??0)",
+            "(-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_right_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,0))+(-68+11*math.sin(q.life_time*165+18))*(v.g_ag??0)",
             0,
             "(math.clamp(ysm.second_order('gemini_cord_right_up_r',ysm.input_horizontal*1.8,2.1,0.50,0.0),-3.5,3.5))+(15+7*math.cos(q.life_time*135+25))*(v.g_ag??0)"
           ],
@@ -20356,7 +20356,7 @@
             0
           ],
           "rotation": [
-            "(-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,3))+(-68+11*math.sin(q.life_time*165+-18))*(v.g_ag??0)",
+            "(-(v.g_ceff??0)+math.clamp(ysm.second_order('gemini_cord_left_up_p',-ysm.ground_speed2*0.6,2.2,0.55,0.0),-5,0))+(-68+11*math.sin(q.life_time*165+-18))*(v.g_ag??0)",
             0,
             "(math.clamp(ysm.second_order('gemini_cord_left_up_r',ysm.input_horizontal*-1.8,2.1,0.50,0.0),-3.5,3.5))+(-15+7*math.cos(q.life_time*135+-25))*(v.g_ag??0)"
           ],
