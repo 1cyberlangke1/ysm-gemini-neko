@@ -20825,7 +20825,7 @@
         },
         "Body": {
           "scale": [
-            "v.g_eye=(v.gemini_hurt_cry??0)?4:(((v.roaming.gemini_eye??0)!=0)?(v.roaming.gemini_eye??0):(v.g_def_eye??0));v.g_mouth=((v.roaming.gemini_mouth??0)!=0)?(v.roaming.gemini_mouth??0):(v.g_def_mouth??0);v.g_brow=((v.roaming.gemini_brow??0)!=0)?(v.roaming.gemini_brow??0):(v.g_def_brow??0);v.g_acc=((v.roaming.gemini_expr_acc??0)!=0)?(v.roaming.gemini_expr_acc??0):(v.g_def_acc??0);v.g_no_blink_swirl=(v.g_eye==12)||(v.g_def_no_blink??0);v.g_iris=((v.roaming.gemini_iris_color??0)!=0)?(v.roaming.gemini_iris_color??0):(v.g_def_iris??0);v.g_show_r=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==8)||(v.g_eye==12);v.g_show_l=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==12);math.max(0.5,1.06+(v.roaming.gemini_torso_delta??0))",
+            "v.g_eye=(v.gemini_hurt_cry??0)?4:(((v.roaming.gemini_eye??0)!=0)?(v.roaming.gemini_eye??0):(v.g_def_eye??0));v.g_mouth=((v.roaming.gemini_mouth??0)!=0)?(v.roaming.gemini_mouth??0):(v.g_def_mouth??0);v.g_brow=((v.roaming.gemini_brow??0)!=0)?(v.roaming.gemini_brow??0):(v.g_def_brow??0);v.g_acc=((v.roaming.gemini_expr_acc??0)!=0)?(v.roaming.gemini_expr_acc??0):(v.g_def_acc??0);v.g_no_blink_swirl=(v.g_eye==12)||(v.g_def_no_blink??0);v.g_iris=((v.roaming.gemini_iris_color??0)!=0)?(v.roaming.gemini_iris_color??0):(v.g_def_iris??0);v.g_show_r=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==8)||(v.g_eye==12);v.g_show_l=(v.g_eye==0)||(v.g_eye==2)||(v.g_eye==3)||(v.g_eye==5)||(v.g_eye==6)||(v.g_eye==12);v.g_cry_w=math.clamp(ysm.second_order('gemini_cry_env',(v.g_eye==4)?1:0,2.2,0.72,0),0,1.08);v.g_cry_tr=math.clamp(ysm.second_order('gemini_cry_tr',(v.g_eye==4)?1:0,3.6,0.36,0)-v.g_cry_w,-0.6,0.6);v.g_cry_sq=math.clamp(v.g_cry_tr*0.14+0.026*math.sin(q.life_time*420)*v.g_cry_w,-0.10,0.10);v.g_cry_sq2=math.clamp(v.g_cry_tr*0.10+0.022*math.sin(q.life_time*420-45)*v.g_cry_w,-0.09,0.09);math.max(0.5,1.06+(v.roaming.gemini_torso_delta??0))",
             "math.max(0.5,1.06+(v.roaming.gemini_torso_delta??0))/math.max(0.5,(0.97+(v.roaming.gemini_leg_delta??0)))",
             "math.max(0.5,1.06+(v.roaming.gemini_torso_delta??0))"
           ]
@@ -20941,7 +20941,16 @@
           "scale": "v.g_eye==3"
         },
         "EyeStyleCry": {
-          "scale": "v.g_eye==4"
+          "scale": [
+            "(v.g_eye==4)*(1+0.6*v.g_cry_sq2)",
+            "(v.g_eye==4)*(1-0.7*v.g_cry_sq2)",
+            "(v.g_eye==4)"
+          ],
+          "position": [
+            0,
+            "-0.45*v.g_cry_sq2",
+            0
+          ]
         },
         "ysmGlow_EyeRightSparkle": {
           "scale": "(v.g_eye==6)||((v.g_eye==8)&&(v.g_def_rsparkle??0))"
@@ -20974,7 +20983,11 @@
           "scale": "v.g_mouth==2"
         },
         "MouthPout": {
-          "scale": "v.g_mouth==3"
+          "scale": [
+            "(v.g_mouth==3)*(1+0.65*v.g_cry_sq2)",
+            "(v.g_mouth==3)*(1-0.8*v.g_cry_sq2)",
+            "(v.g_mouth==3)"
+          ]
         },
         "MouthFlat": {
           "scale": "v.g_mouth==4"
@@ -21084,6 +21097,51 @@
         },
         "EyeLeftLidCover": {
           "scale": "v.g_show_l==0"
+        },
+        "Head": {
+          "scale": [
+            "1+v.g_cry_sq",
+            "1-v.g_cry_sq",
+            "1+0.55*v.g_cry_sq"
+          ]
+        },
+        "CheekRight": {
+          "scale": [
+            "1+1.1*v.g_cry_sq2",
+            "1-0.75*v.g_cry_sq2",
+            "1+0.75*v.g_cry_sq2"
+          ]
+        },
+        "CheekLeft": {
+          "scale": [
+            "1+1.1*v.g_cry_sq2",
+            "1-0.75*v.g_cry_sq2",
+            "1+0.75*v.g_cry_sq2"
+          ]
+        },
+        "EarRightWind": {
+          "rotation": [
+            "(-22-6*v.g_harc+1.8*math.sin(q.life_time*720))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)+8*v.g_cry_w+10*v.g_cry_tr+1.2*math.sin(q.life_time*420-45)*v.g_cry_w",
+            "(18+4*v.g_harc)*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)-4*v.g_cry_w",
+            "(52+10*v.g_harc+2.8*math.sin(q.life_time*720+45))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)-22*v.g_cry_w-16*v.g_cry_tr-2.5*math.sin(q.life_time*420-45)*v.g_cry_w"
+          ],
+          "position": [
+            0,
+            "-0.10*v.g_cry_w-0.08*v.g_cry_tr",
+            0
+          ]
+        },
+        "EarLeftWind": {
+          "rotation": [
+            "(-22-6*v.g_harc+1.8*math.sin(q.life_time*720+90))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)+8*v.g_cry_w+10*v.g_cry_tr+1.2*math.sin(q.life_time*420-45)*v.g_cry_w",
+            "(-18-4*v.g_harc)*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)+4*v.g_cry_w",
+            "(-52-10*v.g_harc-2.8*math.sin(q.life_time*720+45))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)+22*v.g_cry_w+16*v.g_cry_tr+2.5*math.sin(q.life_time*420-45)*v.g_cry_w"
+          ],
+          "position": [
+            0,
+            "-0.10*v.g_cry_w-0.08*v.g_cry_tr",
+            0
+          ]
         }
       }
     },
