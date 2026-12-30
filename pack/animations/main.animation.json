@@ -20648,20 +20648,10 @@
           "scale": "(v.roaming.gemini_hide_logo??0)==0"
         },
         "EarRightWind": {
-          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))",
-          "rotation": [
-            "(-22-6*v.g_harc+1.8*math.sin(q.life_time*720))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)",
-            "(18+4*v.g_harc)*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)",
-            "(52+10*v.g_harc+2.8*math.sin(q.life_time*720+45))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)"
-          ]
+          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
         },
         "EarLeftWind": {
-          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))",
-          "rotation": [
-            "(-22-6*v.g_harc+1.8*math.sin(q.life_time*720+90))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)",
-            "(-18-4*v.g_harc)*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)",
-            "(-52-10*v.g_harc-2.8*math.sin(q.life_time*720+45))*v.g_hs*((v.roaming.gemini_hiss_round_head??0)!=0)"
-          ]
+          "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
         },
         "RightHandScale": {
           "scale": "(0.56/math.max(0.5,1+(v.roaming.gemini_arm_delta??0)))*math.max(0.2,1+(v.roaming.gemini_hand_item_delta??0))*(1-(v.gemini_hide_hand??0))"
