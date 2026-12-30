@@ -1,0 +1,736 @@
+{
+  "format_version": "1.19.0",
+  "animation_controllers": {
+    "player.post_main": {
+      "initial_state": "passthrough",
+      "states": {
+        "passthrough": {
+          "animations": [
+            "chibi_empty"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "normal_idle": {
+          "animations": [
+            "normal_idle"
+          ],
+          "transitions": [
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "normal_walk": {
+          "animations": [
+            "normal_walk"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "normal_run": {
+          "animations": [
+            "normal_run"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "normal_jump": {
+          "animations": [
+            "normal_jump"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "chibi_idle": {
+          "animations": [
+            "chibi_idle"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "chibi_walk": {
+          "animations": [
+            "chibi_walk"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "chibi_run": {
+          "animations": [
+            "chibi_run"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_jump": "!ctrl.playing_extra_animation && ctrl.jump && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        },
+        "chibi_jump": {
+          "animations": [
+            "chibi_jump"
+          ],
+          "transitions": [
+            {
+              "normal_idle": "!ctrl.playing_extra_animation && ctrl.idle && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_walk": "!ctrl.playing_extra_animation && ctrl.walk && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_run": "!ctrl.playing_extra_animation && ctrl.run && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "normal_jump": "!ctrl.playing_extra_animation && ctrl.jump && (!(v.roaming.gemini_chibi??0))"
+            },
+            {
+              "chibi_idle": "!ctrl.playing_extra_animation && ctrl.idle && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_walk": "!ctrl.playing_extra_animation && ctrl.walk && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "chibi_run": "!ctrl.playing_extra_animation && ctrl.run && (v.roaming.gemini_chibi??0)"
+            },
+            {
+              "passthrough": "ctrl.playing_extra_animation || (!ctrl.idle && !ctrl.walk && !ctrl.run && !ctrl.jump)"
+            }
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true
+        }
+      }
+    },
+    "player.pre_parallel_5": {
+      "initial_state": "other",
+      "states": {
+        "extra": {
+          "animations": [
+            "chibi_pre_state_extra"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=6;"
+          ],
+          "transitions": [
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "elytra": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=5;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "fly": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=4;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "swim": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=7;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "ladder": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=9;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "sneak": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=8;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=2;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "jump": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=3;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=1;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "other": "!ctrl.playing_extra_animation && !ctrl.elytra_fly && !ctrl.fly && !ctrl.swim && !ctrl.ladder_up && !ctrl.ladder_down && !ctrl.sneak && !ctrl.sneaking && !ctrl.run && !ctrl.jump && !ctrl.walk"
+            }
+          ]
+        },
+        "other": {
+          "animations": [
+            "chibi_pre_state"
+          ],
+          "on_entry": [
+            "v.g_chibi_state=0;"
+          ],
+          "transitions": [
+            {
+              "extra": "ctrl.playing_extra_animation"
+            },
+            {
+              "elytra": "!ctrl.playing_extra_animation && ctrl.elytra_fly"
+            },
+            {
+              "fly": "!ctrl.playing_extra_animation && ctrl.fly"
+            },
+            {
+              "swim": "!ctrl.playing_extra_animation && ctrl.swim"
+            },
+            {
+              "ladder": "!ctrl.playing_extra_animation && (ctrl.ladder_up || ctrl.ladder_down)"
+            },
+            {
+              "sneak": "!ctrl.playing_extra_animation && (ctrl.sneak || ctrl.sneaking)"
+            },
+            {
+              "run": "!ctrl.playing_extra_animation && ctrl.run"
+            },
+            {
+              "jump": "!ctrl.playing_extra_animation && ctrl.jump"
+            },
+            {
+              "walk": "!ctrl.playing_extra_animation && ctrl.walk"
+            }
+          ]
+        }
+      }
+    },
+    "player.pre_parallel_6": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "animations": [
+            "chibi_empty"
+          ],
+          "on_entry": [
+            "v.g_chibi_fw_eye=0;"
+          ],
+          "transitions": [
+            {
+              "fw_boost": "(v.roaming.gemini_chibi??0) && !ctrl.playing_extra_animation && ctrl.elytra_fly && ((ctrl.use('mainhand','$minecraft:firework_rocket')||ctrl.use('offhand','$minecraft:firework_rocket')) || ((ctrl.hold('mainhand','$minecraft:firework_rocket')||ctrl.hold('offhand','$minecraft:firework_rocket')) && (ysm.ground_speed2-(v.g_fw_base??ysm.ground_speed2))>3.0 && ysm.ground_speed2>12) || ((ysm.ground_speed2-(v.g_fw_base??ysm.ground_speed2))>6.5 && q.vertical_speed>-2.0))"
+            },
+            {
+              "run_happy": "(v.roaming.gemini_chibi??0) && !ctrl.playing_extra_animation && ctrl.run"
+            }
+          ]
+        },
+        "run_happy": {
+          "animations": [
+            "chibi_auto_happy_eye"
+          ],
+          "on_entry": [
+            "v.g_chibi_fw_eye=0;"
+          ],
+          "transitions": [
+            {
+              "fw_boost": "(v.roaming.gemini_chibi??0) && !ctrl.playing_extra_animation && ctrl.elytra_fly && ((ctrl.use('mainhand','$minecraft:firework_rocket')||ctrl.use('offhand','$minecraft:firework_rocket')) || ((ctrl.hold('mainhand','$minecraft:firework_rocket')||ctrl.hold('offhand','$minecraft:firework_rocket')) && (ysm.ground_speed2-(v.g_fw_base??ysm.ground_speed2))>3.0 && ysm.ground_speed2>12) || ((ysm.ground_speed2-(v.g_fw_base??ysm.ground_speed2))>6.5 && q.vertical_speed>-2.0))"
+            },
+            {
+              "ready": "!((v.roaming.gemini_chibi??0) && !ctrl.playing_extra_animation && ctrl.run)"
+            }
+          ]
+        },
+        "fw_boost": {
+          "animations": [
+            "chibi_fw_timer",
+            "chibi_auto_happy_eye"
+          ],
+          "on_entry": [
+            "v.g_chibi_fw_eye=1;"
+          ],
+          "on_exit": [
+            "v.g_chibi_fw_eye=0;"
+          ],
+          "transitions": [
+            {
+              "ready": "q.all_animations_finished || !ctrl.elytra_fly || ctrl.playing_extra_animation || (!(v.roaming.gemini_chibi??0))"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

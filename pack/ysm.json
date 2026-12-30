@@ -445,6 +445,9 @@
           "uv": "textures/pixel.png",
           "specular": "textures/pixel_s.png"
         }
+      ],
+      "animation_controllers": [
+        "controller/chibi.animation_controllers.json"
       ]
     },
     "language_path": "lang"
