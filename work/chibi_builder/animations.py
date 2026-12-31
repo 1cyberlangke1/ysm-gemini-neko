@@ -113,6 +113,17 @@ def _build_standalone_chibi_animations() -> Dict[str, dict]:
         "v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);"
         f"v.g_h_leg=({CHIBI_COND})?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)));"
         f"v.g_h_wid=({CHIBI_COND})?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)));"
+        f"v.g_flat_t=({CHIBI_COND})?1:math.clamp(-(v.roaming.gemini_chest_delta??0),0,1);"
+        "v.g_flat_s=1-v.g_flat_t;"
+        "v.g_flat=(v.g_flat_t>=0.99)?1:0;"
+        "v.g_cj=(v.g_cj??0)*v.g_flat_s;"
+        "v.g_cp=(v.g_cp??0)*v.g_flat_s;"
+        "v.g_csq=(v.g_csq??0)*v.g_flat_s;"
+        "v.g_cpy=(v.g_cpy??0)*v.g_flat_s;"
+        "v.g_croll=(v.g_croll??0)*v.g_flat_s;"
+        "v.g_cang=(v.g_flat_t>0)?(-10.5*v.g_flat_t):(v.g_cang??0);"
+        "v.g_cs=(v.g_flat_t>0)?(1-0.34*v.g_flat_t):(v.g_cs??1);"
+        "v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;"
         f"{_build_duang_molang()}"
     )
     pre_state_expr = f"v.g_chibi_extra_pulse=0;{pre_state_core}return 0;"
@@ -190,14 +201,55 @@ def update_animations() -> None:
     p2["Body"]["scale"] = _wrap_val(CHIBI_COND, [1, 1, 1], p2["Body"]["scale"])
     p2["AllHead"]["scale"] = _wrap_val(CHIBI_COND, [1.38, 1.38, 1.38], p2["AllHead"]["scale"])
 
-    # 2. Lock solid flat chest in parallel1
+    # 2. Continuous flat-chest morphing via rigid +Z recession (ZERO non-uniform scale distortion!)
     p1 = anims["parallel1"]["bones"]
-    p1["ChestVolumeScale"]["scale"] = _wrap_val(CHIBI_COND, [1, 1, 1], p1["ChestVolumeScale"]["scale"])
-    p1["ChestVolume"]["rotation"] = _wrap_val(CHIBI_COND, [0, 0, 0], p1["ChestVolume"]["rotation"])
-    p1["ChestVolume"]["position"] = _wrap_val(CHIBI_COND, [0, 0, 0], p1["ChestVolume"]["position"])
-    p1["ChestPhysics"]["rotation"] = _wrap_val(CHIBI_COND, [0, 0, 0], p1["ChestPhysics"]["rotation"])
-    p1["ChestPhysics"]["position"] = _wrap_val(CHIBI_COND, [0, 0, 0], p1["ChestPhysics"]["position"])
-    p1["ChestPhysics"]["scale"] = _wrap_val(CHIBI_COND, [1, 1, 0.55], p1["ChestPhysics"]["scale"])
+    flat_full = "(v.g_flat??0)"
+    flat_t = "(v.g_flat_t??0)"
+    p1["ChestVolumeScale"]["scale"] = _wrap_val(flat_full, [1, 1, 1], p1["ChestVolumeScale"]["scale"])
+    p1["ChestVolume"]["rotation"] = _wrap_val(flat_full, [0, 0, 0], p1["ChestVolume"]["rotation"])
+    p1["ChestVolume"]["position"] = _wrap_val(flat_full, [0, 0, 0], p1["ChestVolume"]["position"])
+    p1["ChestPhysics"]["rotation"] = _wrap_val(flat_full, [0, 0, 0], p1["ChestPhysics"]["rotation"])
+    cp_pos = p1["ChestPhysics"]["position"]
+    p1["ChestPhysics"]["position"] = [
+        _wrap_val(flat_full, 0, cp_pos[0]),
+        _wrap_val(flat_full, 0, cp_pos[1]),
+        f"({flat_t}>0)?(0.62*{flat_t}):({cp_pos[2]})",
+    ]
+    cp_sc = p1["ChestPhysics"]["scale"]
+    p1["ChestPhysics"]["scale"] = [
+        f"({flat_full})?0:({cp_sc[0]})",
+        f"({flat_full})?0:({cp_sc[1]})",
+        f"({flat_full})?0:({cp_sc[2]})",
+    ]
+    p1["ChestDrape"] = {
+        "position": [0, 0, f"0.62*({flat_t})"],
+        "scale": f"(!({flat_full}))",
+    }
+    p1["ChestDrapeStatic"] = {"scale": f"({flat_t}<0.01)"}
+    p1["ChestFlatFront"] = {"scale": f"({flat_t}>0.01)"}
+    for ds_phys in ("DrawstringRightPhysics", "DrawstringLeftPhysics"):
+        if ds_phys in p1:
+            p1[ds_phys]["position"] = [0, 0, 0]
+    if "ysmGlow_BodyGemini" in p1 and "scale" in p1["ysmGlow_BodyGemini"]:
+        p1["ysmGlow_BodyGemini"]["scale"] = f"({flat_t}<0.01)&&({p1['ysmGlow_BodyGemini']['scale']})"
+    if "ysmGlow_BodyGemma" in p1 and "scale" in p1["ysmGlow_BodyGemma"]:
+        p1["ysmGlow_BodyGemma"]["scale"] = f"({flat_t}<0.01)&&({p1['ysmGlow_BodyGemma']['scale']})"
+    p1["ysmGlow_BodyGeminiFlat"] = {
+        "rotation": [f"25.0*(1-({flat_t}))", 0, 0],
+        "scale": f"({flat_t}>=0.01)&&((v.roaming.gemini_hide_logo??0)==0)",
+    }
+    p1["ysmGlow_BodyGemmaFlat"] = {
+        "rotation": [f"25.0*(1-({flat_t}))", 0, 0],
+        "scale": f"({flat_t}>=0.01)&&((v.roaming.gemini_hide_logo??0)==1)",
+    }
+
+    # Prevent lower hoodie drawstrings from swinging backward (+X) into the chest during jumping/landing
+    for ds_bn in ("DrawstringRightLower", "DrawstringLeftLower"):
+        if ds_bn in p1 and "rotation" in p1[ds_bn]:
+            r0 = str(p1[ds_bn]["rotation"][0])
+            r0 = r0.replace("math.clamp(q.vertical_speed*14,-12,14)", "math.clamp(q.vertical_speed*14,-14,0)")
+            r0 = r0.replace(",-48,50)", ", -48, (v.g_ceff??0))")
+            p1[ds_bn]["rotation"][0] = r0
 
     # 3. Single-owner parallel3 updates (zero parallel channel conflicts!) + universal 10-state Head.scale duangduang
     chibi_r = f"({CHIBI_COND})&&(v.g_show_r)"

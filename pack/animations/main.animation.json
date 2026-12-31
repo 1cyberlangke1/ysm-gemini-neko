@@ -18648,7 +18648,7 @@
         },
         "DrawstringRightLower": {
           "rotation": [
-            "(math.clamp(ysm.second_order('gemini_cord_right_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-12,14)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0),-48,50))+(-42+15*math.sin(q.life_time*165-55+18))*(v.g_ag??0)",
+            "(math.clamp(ysm.second_order('gemini_cord_right_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-14,0)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0), -48, (v.g_ceff??0)))+(-42+15*math.sin(q.life_time*165-55+18))*(v.g_ag??0)",
             0,
             "(math.clamp(ysm.second_order('gemini_cord_right_low_r',ysm.input_horizontal*9.0+math.sin(q.life_time*380+25)*math.clamp(q.ground_speed*2.4,0,8.5)*1,1.7,0.26,0.0),-14,14))+(10+9*math.cos(q.life_time*135-45+25))*(v.g_ag??0)"
           ],
@@ -18660,7 +18660,7 @@
         },
         "DrawstringLeftLower": {
           "rotation": [
-            "(math.clamp(ysm.second_order('gemini_cord_left_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-12,14)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0),-48,50))+(-42+15*math.sin(q.life_time*165-55+-18))*(v.g_ag??0)",
+            "(math.clamp(ysm.second_order('gemini_cord_left_low_p',(v.g_ceff??0)*(1-(v.gemini_hiss_tail??0))-33.7*(v.gemini_hiss_tail??0)+math.clamp(q.vertical_speed*14,-14,0)-math.clamp(q.ground_speed*2.8,0,10)+(v.g_cp??0)*0.35+2.8*math.sin(q.life_time*360+55)*(v.gemini_hiss_tail??0),1.9,0.32,0.0), -48, (v.g_ceff??0)))+(-42+15*math.sin(q.life_time*165-55+-18))*(v.g_ag??0)",
             0,
             "(math.clamp(ysm.second_order('gemini_cord_left_low_r',ysm.input_horizontal*-9.0+math.sin(q.life_time*380+-25)*math.clamp(q.ground_speed*2.4,0,8.5)*-1,1.7,0.26,0.0),-14,14))+(-10+9*math.cos(q.life_time*135-45+-25))*(v.g_ag??0)"
           ],
@@ -18672,19 +18672,19 @@
         },
         "ChestPhysics": {
           "rotation": [
-            "(v.roaming.gemini_chibi??0)?(0):(((v.g_cp??0)+(v.g_503cp??0))+(v.g_agcp??0))",
-            "(v.roaming.gemini_chibi??0)?(0):(0)",
-            "(v.roaming.gemini_chibi??0)?(0):((v.g_croll??0)+(v.g_503cr??0))"
+            "((v.g_flat??0))?(0):(((v.g_cp??0)+(v.g_503cp??0))+(v.g_agcp??0))",
+            "((v.g_flat??0))?(0):(0)",
+            "((v.g_flat??0))?(0):((v.g_croll??0)+(v.g_503cr??0))"
           ],
           "position": [
-            "(v.roaming.gemini_chibi??0)?(0):(0)",
-            "(v.roaming.gemini_chibi??0)?(0):((((v.g_cd??0)*0.06+(v.g_cpy??0))+(v.g_503cpy??0))+(-(v.g_agcp??0)*0.008))",
-            "(v.roaming.gemini_chibi??0)?(0):(-(v.g_cd??0)*0.04)"
+            "((v.g_flat??0))?(0):(0)",
+            "((v.g_flat??0))?(0):((((v.g_cd??0)*0.06+(v.g_cpy??0))+(v.g_503cpy??0))+(-(v.g_agcp??0)*0.008))",
+            "((v.g_flat_t??0)>0)?(0.62*(v.g_flat_t??0)):(-(v.g_cd??0)*0.04)"
           ],
           "scale": [
-            "(v.roaming.gemini_chibi??0)?(1):(1+(v.g_cd??0)*0.05)",
-            "(v.roaming.gemini_chibi??0)?(1):((1+(v.g_cd??0)*0.04+(v.g_csq??0))+(v.g_503csq??0))",
-            "(v.roaming.gemini_chibi??0)?(0.55):((1+(v.g_cd??0)*0.72-(v.g_csq??0))+(-(v.g_503csq??0)))"
+            "((v.g_flat??0))?0:(1+(v.g_cd??0)*0.05)",
+            "((v.g_flat??0))?0:((1+(v.g_cd??0)*0.04+(v.g_csq??0))+(v.g_503csq??0))",
+            "((v.g_flat??0))?0:((1+(v.g_cd??0)*0.72-(v.g_csq??0))+(-(v.g_503csq??0)))"
           ]
         },
         "MlgGlasses": {
@@ -18810,14 +18810,14 @@
         },
         "ChestVolume": {
           "rotation": [
-            "(v.roaming.gemini_chibi??0)?(0):(((((1.4*math.sin(q.life_time*240-45)+3.5*v.g_warc)*v.g_ws)+((4.2*math.sin(q.life_time*360)+1.2*math.sin(q.life_time*720+40)+4.0*v.g_harc)*v.g_hs))*(0.75+0.25*v.g_cd))+((2.6*math.sin(q.life_time*360-45)*v.g_ci)*(0.75+0.25*v.g_cd)))",
-            "(v.roaming.gemini_chibi??0)?(0):(0)",
-            "(v.roaming.gemini_chibi??0)?(0):((1.1*math.cos(q.life_time*360)*v.g_hs)*(0.75+0.25*v.g_cd))"
+            "((v.g_flat??0))?(0):(((((1.4*math.sin(q.life_time*240-45)+3.5*v.g_warc)*v.g_ws)+((4.2*math.sin(q.life_time*360)+1.2*math.sin(q.life_time*720+40)+4.0*v.g_harc)*v.g_hs))*(0.75+0.25*v.g_cd))+((2.6*math.sin(q.life_time*360-45)*v.g_ci)*(0.75+0.25*v.g_cd)))",
+            "((v.g_flat??0))?(0):(0)",
+            "((v.g_flat??0))?(0):((1.1*math.cos(q.life_time*360)*v.g_hs)*(0.75+0.25*v.g_cd))"
           ],
           "position": [
-            "(v.roaming.gemini_chibi??0)?(0):(0)",
-            "(v.roaming.gemini_chibi??0)?(0):(((((-0.02*math.sin(q.life_time*240-25)-0.04*v.g_warc)*v.g_ws)+((-0.055*math.sin(q.life_time*360+20)-0.015*math.sin(q.life_time*720))*v.g_hs))*(0.75+0.25*v.g_cd))+((-0.03*math.sin(q.life_time*360-25)*v.g_ci)*(0.75+0.25*v.g_cd)))",
-            "(v.roaming.gemini_chibi??0)?(0):(0)"
+            "((v.g_flat??0))?(0):(0)",
+            "((v.g_flat??0))?(0):(((((-0.02*math.sin(q.life_time*240-25)-0.04*v.g_warc)*v.g_ws)+((-0.055*math.sin(q.life_time*360+20)-0.015*math.sin(q.life_time*720))*v.g_hs))*(0.75+0.25*v.g_cd))+((-0.03*math.sin(q.life_time*360-25)*v.g_ci)*(0.75+0.25*v.g_cd)))",
+            "((v.g_flat??0))?(0):(0)"
           ]
         },
         "DrawstringLeftClearance": {
@@ -18847,7 +18847,7 @@
           ]
         },
         "ysmGlow_BodyGemini": {
-          "scale": "(v.roaming.gemini_hide_logo??0)==0"
+          "scale": "((v.g_flat_t??0)<0.01)&&((v.roaming.gemini_hide_logo??0)==0)"
         },
         "EarRightWind": {
           "scale": "math.max(0.4,1+(v.roaming.gemini_ear_delta??0))"
@@ -18863,9 +18863,9 @@
         },
         "ChestVolumeScale": {
           "scale": [
-            "(v.roaming.gemini_chibi??0)?(1):(1)",
-            "(v.roaming.gemini_chibi??0)?(1):(1+(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd))",
-            "(v.roaming.gemini_chibi??0)?(1):(1-(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd))"
+            "((v.g_flat??0))?(1):(1)",
+            "((v.g_flat??0))?(1):(1+(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd))",
+            "((v.g_flat??0))?(1):(1-(((0.008*math.sin(q.life_time*240-30)+0.015*v.g_warc)*v.g_ws)+(0.025*math.sin(q.life_time*360+15)*v.g_hs))*(0.75+0.25*v.g_cd))"
           ]
         },
         "StarGemma": {
@@ -18877,7 +18877,7 @@
           ]
         },
         "ysmGlow_BodyGemma": {
-          "scale": "(v.roaming.gemini_hide_logo??0)==1"
+          "scale": "((v.g_flat_t??0)<0.01)&&((v.roaming.gemini_hide_logo??0)==1)"
         },
         "RightShoe": {
           "scale": "(v.roaming.gemini_show_shoes??0)!=0"
@@ -19000,6 +19000,36 @@
             "1+0.12*(v.g_tk??0)",
             "1+0.12*(v.g_tk??0)"
           ]
+        },
+        "ChestDrape": {
+          "position": [
+            0,
+            0,
+            "0.62*((v.g_flat_t??0))"
+          ],
+          "scale": "(!((v.g_flat??0)))"
+        },
+        "ChestDrapeStatic": {
+          "scale": "((v.g_flat_t??0)<0.01)"
+        },
+        "ChestFlatFront": {
+          "scale": "((v.g_flat_t??0)>0.01)"
+        },
+        "ysmGlow_BodyGeminiFlat": {
+          "rotation": [
+            "25.0*(1-((v.g_flat_t??0)))",
+            0,
+            0
+          ],
+          "scale": "((v.g_flat_t??0)>=0.01)&&((v.roaming.gemini_hide_logo??0)==0)"
+        },
+        "ysmGlow_BodyGemmaFlat": {
+          "rotation": [
+            "25.0*(1-((v.g_flat_t??0)))",
+            0,
+            0
+          ],
+          "scale": "((v.g_flat_t??0)>=0.01)&&((v.roaming.gemini_hide_logo??0)==1)"
         }
       },
       "animation_length": 1
@@ -21498,7 +21528,7 @@
           "rotation": [
             0,
             0,
-            "v.g_chibi_extra_pulse=0;v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);v.g_h_leg=(v.roaming.gemini_chibi??0)?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)));v.g_h_wid=(v.roaming.gemini_chibi??0)?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)));v.g_cdq_in=((v.g_chibi_state??0)==3)*math.clamp(q.vertical_speed*0.018,-0.11,0.11)+((v.g_chibi_state??0)==4)*math.clamp(q.vertical_speed*0.012,-0.08,0.08)+((v.g_chibi_state??0)==5)*(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0))+((v.g_chibi_state??0)==6)*(v.g_chibi_extra_pulse??0)+((v.g_chibi_state??0)==7)*math.clamp(q.vertical_speed*0.012,-0.07,0.07)+((v.g_chibi_state??0)==8)*(-0.085);v.g_cdq_osc=((v.g_chibi_state??0)==2)*(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)+((v.g_chibi_state??0)==1)*(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env)+((v.g_chibi_state??0)==4)*(0.038*math.sin(q.life_time*180))+((v.g_chibi_state??0)==5)*(0.032*math.sin(q.life_time*220))+((v.g_chibi_state??0)==7)*(0.055*math.sin(q.life_time*240))+((v.g_chibi_state??0)==8)*(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env)+((v.g_chibi_state??0)==9)*(0.055*math.sin(q.life_time*300))+(((v.g_chibi_state??0)==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))*(0.022*math.sin(q.life_time*140));v.g_chibi_dq=(v.roaming.gemini_chibi??0)?math.clamp(ysm.second_order('gemini_chibi_duang',v.g_cdq_in,3.0,0.28,0)+v.g_cdq_osc,-0.11,0.11):0;return 0;"
+            "v.g_chibi_extra_pulse=0;v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);v.g_h_leg=(v.roaming.gemini_chibi??0)?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_leg_delta??0)));v.g_h_wid=(v.roaming.gemini_chibi??0)?0.72:math.max(0.4,(1+(v.roaming.gemini_height_delta??0))*(1+(v.roaming.gemini_width_delta??0)));v.g_flat_t=(v.roaming.gemini_chibi??0)?1:math.clamp(-(v.roaming.gemini_chest_delta??0),0,1);v.g_flat_s=1-v.g_flat_t;v.g_flat=(v.g_flat_t>=0.99)?1:0;v.g_cj=(v.g_cj??0)*v.g_flat_s;v.g_cp=(v.g_cp??0)*v.g_flat_s;v.g_csq=(v.g_csq??0)*v.g_flat_s;v.g_cpy=(v.g_cpy??0)*v.g_flat_s;v.g_croll=(v.g_croll??0)*v.g_flat_s;v.g_cang=(v.g_flat_t>0)?(-10.5*v.g_flat_t):(v.g_cang??0);v.g_cs=(v.g_flat_t>0)?(1-0.34*v.g_flat_t):(v.g_cs??1);v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;v.g_cdq_in=((v.g_chibi_state??0)==3)*math.clamp(q.vertical_speed*0.018,-0.11,0.11)+((v.g_chibi_state??0)==4)*math.clamp(q.vertical_speed*0.012,-0.08,0.08)+((v.g_chibi_state??0)==5)*(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0))+((v.g_chibi_state??0)==6)*(v.g_chibi_extra_pulse??0)+((v.g_chibi_state??0)==7)*math.clamp(q.vertical_speed*0.012,-0.07,0.07)+((v.g_chibi_state??0)==8)*(-0.085);v.g_cdq_osc=((v.g_chibi_state??0)==2)*(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)+((v.g_chibi_state??0)==1)*(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env)+((v.g_chibi_state??0)==4)*(0.038*math.sin(q.life_time*180))+((v.g_chibi_state??0)==5)*(0.032*math.sin(q.life_time*220))+((v.g_chibi_state??0)==7)*(0.055*math.sin(q.life_time*240))+((v.g_chibi_state??0)==8)*(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env)+((v.g_chibi_state??0)==9)*(0.055*math.sin(q.life_time*300))+(((v.g_chibi_state??0)==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))*(0.022*math.sin(q.life_time*140));v.g_chibi_dq=(v.roaming.gemini_chibi??0)?math.clamp(ysm.second_order('gemini_chibi_duang',v.g_cdq_in,3.0,0.28,0)+v.g_cdq_osc,-0.11,0.11):0;return 0;"
           ]
         }
       }
@@ -21510,7 +21540,7 @@
           "rotation": [
             0,
             0,
-            "v.g_chibi_extra_pulse=(q.anim_time<0.14)?0.11:0;v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);v.g_h_leg=(v.roaming.gemini_chibi??0)?0.72:(v.g_h_leg??1);v.g_h_wid=(v.roaming.gemini_chibi??0)?0.72:(v.g_h_wid??1);v.g_cdq_in=((v.g_chibi_state??0)==3)*math.clamp(q.vertical_speed*0.018,-0.11,0.11)+((v.g_chibi_state??0)==4)*math.clamp(q.vertical_speed*0.012,-0.08,0.08)+((v.g_chibi_state??0)==5)*(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0))+((v.g_chibi_state??0)==6)*(v.g_chibi_extra_pulse??0)+((v.g_chibi_state??0)==7)*math.clamp(q.vertical_speed*0.012,-0.07,0.07)+((v.g_chibi_state??0)==8)*(-0.085);v.g_cdq_osc=((v.g_chibi_state??0)==2)*(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)+((v.g_chibi_state??0)==1)*(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env)+((v.g_chibi_state??0)==4)*(0.038*math.sin(q.life_time*180))+((v.g_chibi_state??0)==5)*(0.032*math.sin(q.life_time*220))+((v.g_chibi_state??0)==7)*(0.055*math.sin(q.life_time*240))+((v.g_chibi_state??0)==8)*(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env)+((v.g_chibi_state??0)==9)*(0.055*math.sin(q.life_time*300))+(((v.g_chibi_state??0)==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))*(0.022*math.sin(q.life_time*140));v.g_chibi_dq=(v.roaming.gemini_chibi??0)?math.clamp(ysm.second_order('gemini_chibi_duang',v.g_cdq_in,3.0,0.28,0)+v.g_cdq_osc,-0.11,0.11):0;return 0;"
+            "v.g_chibi_extra_pulse=(q.anim_time<0.14)?0.11:0;v.g_fw_base=ysm.second_order('gemini_fw_base',ysm.ground_speed2,0.7,1.0,0);v.g_h_leg=(v.roaming.gemini_chibi??0)?0.72:(v.g_h_leg??1);v.g_h_wid=(v.roaming.gemini_chibi??0)?0.72:(v.g_h_wid??1);v.g_flat_t=(v.roaming.gemini_chibi??0)?1:math.clamp(-(v.roaming.gemini_chest_delta??0),0,1);v.g_flat_s=1-v.g_flat_t;v.g_flat=(v.g_flat_t>=0.99)?1:0;v.g_cj=(v.g_cj??0)*v.g_flat_s;v.g_cp=(v.g_cp??0)*v.g_flat_s;v.g_csq=(v.g_csq??0)*v.g_flat_s;v.g_cpy=(v.g_cpy??0)*v.g_flat_s;v.g_croll=(v.g_croll??0)*v.g_flat_s;v.g_cang=(v.g_flat_t>0)?(-10.5*v.g_flat_t):(v.g_cang??0);v.g_cs=(v.g_flat_t>0)?(1-0.34*v.g_flat_t):(v.g_cs??1);v.g_ceff=v.g_cang+math.max(0,-v.g_cp)*0.45+math.max(0,v.g_cp)*0.55;v.g_cdq_in=((v.g_chibi_state??0)==3)*math.clamp(q.vertical_speed*0.018,-0.11,0.11)+((v.g_chibi_state??0)==4)*math.clamp(q.vertical_speed*0.012,-0.08,0.08)+((v.g_chibi_state??0)==5)*(math.clamp(q.vertical_speed*0.010,-0.08,0.08)+((v.g_chibi_fw_eye??0)?0.11:0))+((v.g_chibi_state??0)==6)*(v.g_chibi_extra_pulse??0)+((v.g_chibi_state??0)==7)*math.clamp(q.vertical_speed*0.012,-0.07,0.07)+((v.g_chibi_state??0)==8)*(-0.085);v.g_cdq_osc=((v.g_chibi_state??0)==2)*(0.075*math.max(0,math.sin(q.modified_distance_moved*257.14))*v.gemini_run_env)+((v.g_chibi_state??0)==1)*(0.065*math.sin(q.modified_distance_moved*257.14)*v.gemini_walk_env)+((v.g_chibi_state??0)==4)*(0.038*math.sin(q.life_time*180))+((v.g_chibi_state??0)==5)*(0.032*math.sin(q.life_time*220))+((v.g_chibi_state??0)==7)*(0.055*math.sin(q.life_time*240))+((v.g_chibi_state??0)==8)*(0.050*math.sin(q.modified_distance_moved*257.14)*v.gemini_sneak_env)+((v.g_chibi_state??0)==9)*(0.055*math.sin(q.life_time*300))+(((v.g_chibi_state??0)==0)&&(q.ground_speed<0.1)&&(math.abs(q.vertical_speed)<0.1))*(0.022*math.sin(q.life_time*140));v.g_chibi_dq=(v.roaming.gemini_chibi??0)?math.clamp(ysm.second_order('gemini_chibi_duang',v.g_cdq_in,3.0,0.28,0)+v.g_cdq_osc,-0.11,0.11):0;return 0;"
           ]
         }
       }

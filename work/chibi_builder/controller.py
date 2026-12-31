@@ -159,6 +159,8 @@ def update_ysm_and_lang() -> None:
         },
     )
     for f in forms:
+        if f.get("value") == "v.roaming.gemini_chest_delta":
+            f["min"] = -1.0
         if f.get("type") == "button" and "一键还原默认" in str(f.get("title", "")):
             if "v.roaming.gemini_chibi=0;" not in f["value"]:
                 f["value"] = f["value"].rstrip(";") + ";v.roaming.gemini_chibi=0;"
