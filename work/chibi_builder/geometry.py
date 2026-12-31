@@ -257,7 +257,9 @@ def add_chibi_eye_bones(main_data: dict, uvs: Dict[str, Tuple[int, int, int, int
         skin_x = 0.0 if is_left else -1.98
         sclera_x = 0.44 if is_left else -1.82
         iris_x = 0.62 if is_left else -1.56
-        pupil_x = 1.08 if is_left else -1.38
+        # Keep specular highlight on the same light-source side (screen-left) for both eyes,
+        # never mirrored across the X axis.
+        pupil_x = 0.78 if is_left else -1.40
         lash_x = 0.42 if is_left else -1.86
         wing_x = 1.84 if is_left else -2.12
         ov_x = 0.64 if is_left else -1.54
@@ -294,7 +296,7 @@ def add_chibi_eye_bones(main_data: dict, uvs: Dict[str, Tuple[int, int, int, int
                 "parent": f"ChibiEye{side}",
                 "pivot": [piv_x, 20.75, -2.80],
                 "cubes": [
-                    _plane(pupil_x, 20.52, -2.802, 0.30, 0.50, uvs["pupil"], e, mirror_x=is_left),
+                    _plane(pupil_x, 20.62, -2.802, 0.28, 0.40, uvs["pupil"], e),
                 ],
             }
         )
